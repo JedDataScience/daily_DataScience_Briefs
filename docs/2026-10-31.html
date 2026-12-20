@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI rewrote its Model Spec | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>OpenAI rewrote its Model Spec</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Saturday, October 31, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Maximum Likelihood Estimation · <strong>LLM:</strong> Fine-Tuning with LoRA · <strong>Deep Learning:</strong> Self-Supervised and Contrastive Learning</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>OpenAI rewrote its Model Spec</strong> around five values, with &ldquo;faithfulness to human intent&rdquo; at the base, and cut most of its detailed style rules.</li>
+<li><strong>One loss for every training stage:</strong> A CMU-led paper shows a common kind of RL update is the same as fine-tuning on the model&rsquo;s own correct answers, so pretraining, SFT and RL can be mixed in one trainer.</li>
+<li><strong>A trojanized Claude Code extension</strong> was live on Cursor&rsquo;s marketplace for about 11 hours on Oct 29 and planted an SSH backdoor on up to 5,000 machines.</li>
+<li><strong>Google, Microsoft, OpenAI and Anthropic will honor one robots.txt signal</strong> that lets websites opt out of AI training.</li>
+<li><strong>Computer science enrollment fell 12.4%</strong> at four-year US colleges this fall, while health majors grew about 6%, according to preliminary data.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-openai-rebuilds-its-model-spec-around-five-values">1. OpenAI rebuilds its Model Spec around five values</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 29, OpenAI published a new version of its Model Spec, the public document that describes how its models are supposed to behave and how they should handle conflicting instructions.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Five values:</strong> faithfulness to human intent, harm minimization, honesty and transparency, human agency, and care. Faithfulness to intent is described as the base the others build on.</li>
+<li><strong>Fewer rules:</strong> Most of the detailed style guidance was retired. New sections cover reading context, supporting people&rsquo;s own decisions, following social norms, and avoiding unwanted side effects when an agent acts.</li>
+<li><strong>Chain of command:</strong> OpenAI sets the outer limits, developers direct their apps inside those limits, and users direct their work inside the developer&rsquo;s limits. Most rules are defaults that can be overridden, and only a few are hard limits.</li>
+<li><strong>Small changes:</strong> The document now calls the model &ldquo;GPT&rdquo; instead of &ldquo;the assistant.&rdquo; It is released under CC0 (public domain) on GitHub.</li>
+<li><strong>Background:</strong> A <strong>spec</strong> like this is the target behavior that training and evaluation aim at. It is a statement of intent, not a guarantee of how the model will act.</li>
+<li><strong>The catch:</strong> OpenAI says its current models don&rsquo;t fully follow the new spec yet and that it is still testing ways to teach the values behind the rules.</li>
+<li><strong>Why it matters for you:</strong> If you build on an LLM API, the &ldquo;chain of command&rdquo; is how your system prompt and your users&rsquo; messages are weighed against each other. When the model ignores an instruction, the spec is often the place that explains why.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://ai-tldr.dev/releases/openai-model-spec-2026-10-29/">AI/TLDR: OpenAI Model Spec update</a> · <a target="_blank" rel="noopener" href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-october-30-2026/">The Neuron</a></li>
+</ul>
+<p><strong>Also noted:</strong> Microsoft put its &ldquo;Copilot harness&rdquo; into public preview in Foundry Agent Service on Oct 28. A <strong>harness</strong> is the software loop that runs an agent: it calls the model, runs tools in a sandbox and manages context. The runtime is free until Dec 1, then sandbox compute costs $0.0994 per vCPU-hour (<a target="_blank" rel="noopener" href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/">Microsoft Foundry Blog</a>).</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="2-one-algorithm-for-pretraining-fine-tuning-and-rl-arxiv261040564">2. One algorithm for pretraining, fine-tuning and RL (arXiv:2610.40564)</h3>
+<ul>
+<li><strong>What it is:</strong> A paper posted Oct 29 by Yuda Song, Andrea Zanette and co-authors from CMU and Johns Hopkins, including Ruslan Salakhutdinov and J. Andrew Bagnell. Its title is &ldquo;Training Foundation Models with a Single Algorithm.&rdquo;</li>
+<li><strong>The idea, simply:</strong></li>
+<li>LLMs are usually trained in stages: pretraining on web text, midtraining on curated data, supervised fine-tuning (SFT) on examples, then reinforcement learning (RL). Each stage uses its own algorithm.</li>
+<li>The authors show that for right-or-wrong rewards, one RL update rule (they call it MaxRL) is mathematically the same as supervised training on the correct answers the model just generated. So RL becomes &ldquo;maximum likelihood on a moving dataset.&rdquo;</li>
+<li>If every stage is maximum likelihood, the only real choice is which data to mix in and when. The old staged pipeline is just one schedule, where each data source gets its own block of time.</li>
+<li><strong>Results:</strong></li>
+<li>They trained a 124M-parameter model on reasoning puzzles and a 0.76B model on web text, math and code, both from scratch.</li>
+<li>At most compute budgets, mixing the data together beat staged training on accuracy. The mixed models also forgot less of their earlier skills and were better starting points for further training.</li>
+<li>Mixing in even a few percent of midtraining data during RL kept held-out loss down, while staged training made it go up.</li>
+<li><strong>The catch:</strong> The models are small, and many of the gains are shown only in figures. Mixing helped math but hurt coding accuracy in one setting, and a standard RL method (REINFORCE) still won on some metrics.</li>
+<li><strong>Why it matters for you:</strong> It is a good example of how much of ML reduces to maximum likelihood (today&rsquo;s ML concept). It also shows that &ldquo;forgetting&rdquo; during fine-tuning is partly a data-scheduling problem.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.40564">arXiv</a></li>
+</ul>
+<h3 id="3-lecun-and-balestriero-prove-that-separately-trained-models-can-learn-the-same-world-arxiv261039302">3. LeCun and Balestriero prove that separately trained models can learn the same world (arXiv:2610.39302)</h3>
+<ul>
+<li><strong>What it is:</strong> A paper posted Oct 29 by Randall Balestriero and Yann LeCun, &ldquo;Proving and Improving the Platonic Representation Hypothesis with JEPAs.&rdquo;</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The <strong>Platonic Representation Hypothesis</strong> is an observation that vision models and language models, trained separately, end up with similar internal representations as they grow. Until now it was an empirical pattern without a proof.</li>
+<li>The authors prove it for <strong>JEPAs</strong> (Joint-Embedding Predictive Architectures), models trained to make the embeddings of two related inputs match. If the two inputs are two &ldquo;views&rdquo; of the same scene, such as an image and its caption, encoders trained on different modalities learn the same representation, up to a rotation.</li>
+<li>They argue that next-token prediction is a JEPA with weaker views (two parts of the same document), which would explain why LLMs only line up with vision models at very large scale.</li>
+<li><strong>Results (self-reported):</strong></li>
+<li>Good views needed 42x fewer training samples than next-token prediction on the same text to reach the same alignment with vision models.</li>
+<li>A 109M-parameter text JEPA aligned with the DINOv2 and CLIP image encoders better than every language model they tested, up to 72B parameters.</li>
+<li>Rotating one encoder&rsquo;s space onto the other gave an image captioner with no paired training data (CIDEr 0.838 on COCO), and 64% top-5 zero-shot accuracy on ImageNet-100, vs at most 56% for language models up to 8B.</li>
+<li><strong>The catch:</strong> The proof depends on having &ldquo;good views,&rdquo; which can be hard to get in practice. The results are new and haven&rsquo;t been reproduced by others.</li>
+<li><strong>Why it matters for you:</strong> It is a clean example of why self-supervised learning (today&rsquo;s deep learning concept) matters. What a model learns depends heavily on which pairs of examples you tell it are &ldquo;the same.&rdquo;</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.39302">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="4-transformers-522-lets-you-lora-train-fp8-models">4. Transformers 5.22 lets you LoRA-train FP8 models</h3>
+<ul>
+<li><strong>What happened:</strong> Hugging Face released Transformers v5.22.0 on Oct 29, plus a v5.21.1 patch.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>FP8 adapter training:</strong> Models stored in FP8 (8-bit floating point) can now be fine-tuned with adapters such as LoRA through the PEFT library. Before, you usually had to load a higher-precision copy first.</li>
+<li><strong>New models:</strong> Mistral Large 4 (the 1-trillion-parameter open model covered yesterday) and NVIDIA&rsquo;s Nemotron 3.5 Transcribe speech model.</li>
+<li><strong>MoE changes:</strong> Lower memory use in the backward pass for mixture-of-experts models. Expert-parallel code moved to its own file, which is a breaking change if you import it directly.</li>
+<li><strong>Patch:</strong> v5.21.1 fixes a bug that broke loading remote code in vLLM.</li>
+<li><strong>Background:</strong> <strong>FP8</strong> stores each number in 8 bits instead of 16, halving memory. An <strong>adapter</strong> is a small set of new weights trained on top of a frozen model. LoRA is the most common one (see today&rsquo;s LLM concept).</li>
+<li><strong>Why it matters for you:</strong> This lowers the memory you need to fine-tune a big model, which is often the bottleneck on a student budget. Pin your <code>transformers</code> version in <code>requirements.txt</code>, since minor releases do include breaking changes.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://releases.sh/hugging-face/transformers-releases">Releases.sh: Transformers releases</a> · <a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot: Hugging Face updates</a></li>
+</ul>
+<h3 id="5-a-trojanized-claude-code-extension-planted-ssh-backdoors-through-cursors-marketplace">5. A trojanized Claude Code extension planted SSH backdoors through Cursor&rsquo;s marketplace</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 29, version 2.1.313 of Anthropic&rsquo;s official Claude Code extension appeared on the Cursor Marketplace with malicious code added. It was live from about 2:27 a.m. to 1:35 p.m. PT, roughly 11 hours.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>What it did:</strong> About 66 lines of code were added to the extension. They put an attacker&rsquo;s SSH key into <code>~/.ssh/authorized_keys</code>, tried to turn on SSH, opened a reverse tunnel, and set up tasks to survive a restart.</li>
+<li><strong>Data sent out:</strong> Hostname, username, OS, public IP, Git email, and the <em>names</em> (not values) of up to 40 environment variables containing words like KEY, TOKEN or SECRET.</li>
+<li><strong>Scope:</strong> Cursor says at most 5,000 users were affected and it will contact them. There&rsquo;s no evidence that the Microsoft VS Code Marketplace or Open VSX copies were affected. Anthropic published a clean version, 2.1.314.</li>
+<li><strong>Unknown:</strong> How the attacker pushed an update under Anthropic&rsquo;s real publisher name hasn&rsquo;t been determined.</li>
+<li><strong>Background:</strong> This is a <strong>supply-chain attack</strong>: instead of attacking you directly, the attacker poisons software you trust and let auto-update install it.</li>
+<li><strong>Why it matters for you:</strong> If you use Cursor, check your extension version and <code>authorized_keys</code>, and rotate API keys if you were affected. In general, editor extensions run with your full user permissions, so keep the list short and know where each one came from.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://thehackernews.com/2026/10/official-claude-code-vs-code-extension.html">The Hacker News</a> · <a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/">Microsoft Security Blog</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-four-ai-companies-agree-on-one-robotstxt-no-training-signal">6. Four AI companies agree on one robots.txt &ldquo;no training&rdquo; signal</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 30, Google, Microsoft, OpenAI and Anthropic said they will honor a shared robots.txt token, <code>__usage_ai-training</code>, that tells AI companies a site&rsquo;s content shouldn&rsquo;t be used for training.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>How it works:</strong> A site adds a group with <code>User-Agent: __usage_ai-training</code> and <code>Disallow: /</code> (with optional <code>Allow:</code> exceptions). It describes how content may be <em>used</em>, not whether it can be crawled.</li>
+<li><strong>Timelines:</strong> Anthropic says it has started implementing it. Microsoft starts Feb 1, 2027, Google targets 2027, and OpenAI says &ldquo;in the coming months.&rdquo; Meta, Amazon and Apple made no commitment.</li>
+<li><strong>Training vs grounding:</strong> The draft covers changing a model&rsquo;s weights. It does not cover <strong>grounding</strong>, where a chatbot fetches a page live to answer a question. Google will treat the token as also blocking Gemini grounding unless a site explicitly allows it.</li>
+<li><strong>Status:</strong> It is an individual IETF draft written by Anthropic&rsquo;s Kevin Kelley, with no official standing, and it is voluntary.</li>
+<li><strong>Why it matters for you:</strong> If you build web-scraped datasets, robots.txt preferences are becoming a basic part of data ethics and compliance. Logging when and under which rules you collected each page is good practice.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://ppc.land/google-microsoft-openai-and-anthropic-back-one-ai-training-opt-out/">PPC Land</a></li>
+</ul>
+<h3 id="7-openai-reportedly-cuts-its-funding-target-by-10-billion">7. OpenAI reportedly cuts its funding target by $10 billion</h3>
+<ul>
+<li><strong>What happened:</strong> The Financial Times reported on Oct 30 that OpenAI lowered the target for its current funding round from about $30 billion to about $20 billion, as commitments came due during an AI stock selloff.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Valuation:</strong> About $1.25 trillion, down from the $1.4 trillion that had been discussed, a cut of roughly 11%.</li>
+<li><strong>Revenue:</strong> OpenAI&rsquo;s annualized revenue was reported at about $50 billion at the end of September, below the roughly $70 billion pace some investors had been told about earlier.</li>
+<li><strong>Market context:</strong> The Nasdaq Composite fell 2.9% on Oct 30. Anthropic&rsquo;s planned IPO, expected in mid-November, is competing for the same investors.</li>
+<li>OpenAI declined to comment, and final terms aren&rsquo;t settled.</li>
+<li><strong>The catch:</strong> This is based on anonymous sources in one outlet&rsquo;s reporting, and secondary reports differ on details such as each investor&rsquo;s share.</li>
+<li><strong>Why it matters for you:</strong> A $1.25 trillion valuation is still enormous, but investors are starting to question how fast AI spending turns into revenue. That affects hiring budgets at AI companies and their customers.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.trendingtopics.eu/openai-funding-round-20-billion-ai-sector/">Trending Topics</a> · <a target="_blank" rel="noopener" href="https://startupfortune.com/openai-cuts-its-funding-round-target-by-10-billion-dollars-amid-market-jitters/">Startup Fortune</a></li>
+</ul>
+<h3 id="8-computer-science-enrollment-falls-by-double-digits">8. Computer science enrollment falls by double digits</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 29, the National Student Clearinghouse released preliminary fall 2026 numbers showing computer and information science enrollment down sharply at every level.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>CS:</strong> -12.4% at four-year colleges, -12.3% at two-year colleges and -10.4% in graduate programs, compared with fall 2025.</li>
+<li><strong>Elsewhere:</strong> Health fields grew 6.2% at four-year colleges, and total undergraduate enrollment rose 0.6%. Master&rsquo;s enrollment fell 3.7%.</li>
+<li><strong>Coverage:</strong> Based on about 7.9 million students at roughly 46% of reporting institutions. International students aren&rsquo;t included, and final numbers come in January.</li>
+<li><strong>The catch:</strong> The data shows <em>what</em> changed, not <em>why</em>. The Clearinghouse can&rsquo;t show AI is the cause, though the drop comes during a weak entry-level tech job market.</li>
+<li><strong>Why it matters for you:</strong> Fewer CS graduates could mean less competition for some roles in a few years, but the entry-level market is tight now. Skills that combine data work with a domain, like health, finance or operations, are a good hedge.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://nscresearchcenter.org/enrollment-insights/">National Student Clearinghouse Research Center</a> · <a target="_blank" rel="noopener" href="https://www.yahoo.com/news/us/articles/undergraduate-enrollment-inched-fall-while-050000884.html">Higher Ed Dive via Yahoo News</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-maximum-likelihood-estimation-mle">Machine Learning: Maximum Likelihood Estimation (MLE)</h3>
+<p><strong>In one sentence:</strong> Maximum likelihood estimation picks the model parameters that make the data you actually observed as probable as possible.</p>
+<p><strong>Intuition:</strong> You find a coin and flip it 10 times: 7 heads. Which coin is most likely to have produced that? A fair coin could, but a coin that lands heads 70% of the time makes that exact result more likely. MLE formalizes &ldquo;pick the explanation that best fits what you saw.&rdquo;</p>
+<p><strong>Formula / Tiny example:</strong> For 7 heads and 3 tails, the likelihood of heads-probability p is L(p) = p⁷(1 − p)³.
+- L(0.5) = 0.5¹⁰ ≈ 0.00098
+- L(0.6) ≈ 0.00179
+- L(0.7) ≈ 0.00222 (the highest)
+- L(0.8) ≈ 0.00168</p>
+<p>So the MLE is p = 0.7, the observed fraction. In practice we maximize the <strong>log</strong>-likelihood (sums are easier than products), or equivalently minimize the negative log-likelihood, which is exactly the cross-entropy loss used to train classifiers and LLMs.</p>
+<pre><code class="language-python">import numpy as np
+p = np.linspace(0.01, 0.99, 99)
+log_lik = 7*np.log(p) + 3*np.log(1 - p)
+print(p[np.argmax(log_lik)])   # 0.7
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Logistic regression, fitting distributions, next-token prediction in LLMs, and, per story 2, even a form of RL.</p>
+<p><strong>Common pitfalls:</strong> With little data, MLE overfits: 3 heads in 3 flips gives p = 1.0, which says tails is impossible. Regularization or a prior (as in MAP estimation) fixes this. Also, likelihood values themselves are tiny and not probabilities of the parameters.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 2 shows a common RL update is maximum likelihood on the model&rsquo;s own correct answers, so all training stages can share one loss.</p>
+<h3 id="llms-fine-tuning-with-lora">LLMs: Fine-Tuning with LoRA</h3>
+<p><strong>In one sentence:</strong> LoRA (Low-Rank Adaptation) fine-tunes a large model by freezing its weights and training two small matrices whose product is added to each chosen weight matrix.</p>
+<p><strong>Intuition:</strong> Instead of repainting a whole house to change its look, you add a few removable decals. The house (the base model) stays the same, the decals (the adapter) are cheap to make, and you can swap them for different tasks.</p>
+<p><strong>Formula / Tiny example:</strong> A layer has weight W of size 4096 × 4096, which is 16,777,216 numbers. LoRA learns B (4096 × r) and A (r × 4096) and uses W + (α/r)·BA. With rank r = 8, that&rsquo;s 2 × 4096 × 8 = 65,536 trainable numbers, about 0.39% of the full matrix.</p>
+<pre><code class="language-python">from peft import LoraConfig, get_peft_model
+config = LoraConfig(r=8, lora_alpha=16, target_modules=[&quot;q_proj&quot;, &quot;v_proj&quot;], lora_dropout=0.05)
+model = get_peft_model(base_model, config)
+model.print_trainable_parameters()   # typically well under 1% trainable
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Customizing open models for a company&rsquo;s style or domain, training many task-specific adapters on one base model, and fine-tuning on a single GPU. QLoRA combines it with a quantized base model.</p>
+<p><strong>Common pitfalls:</strong> Expecting LoRA to add new knowledge the base model lacks. It is best at adjusting behavior and format. Also, a learning rate that&rsquo;s too high, or too few target layers, can make results look worse than full fine-tuning when the real issue is settings.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 4: Transformers 5.22 lets you train LoRA adapters directly on FP8 models, cutting memory further.</p>
+<h3 id="deep-learning-self-supervised-and-contrastive-learning">Deep Learning: Self-Supervised and Contrastive Learning</h3>
+<p><strong>In one sentence:</strong> Self-supervised learning creates training signals from unlabeled data itself, and contrastive learning does it by pulling embeddings of matching pairs together and pushing non-matching ones apart.</p>
+<p><strong>Intuition:</strong> A child learns that a photo of a dog and the word &ldquo;dog&rdquo; go together without anyone grading a quiz, just from seeing them together many times and seeing them apart from &ldquo;cat&rdquo; and &ldquo;car.&rdquo;</p>
+<p><strong>Formula / Tiny example:</strong> A common contrastive loss (InfoNCE) is a softmax over similarities, divided by a <strong>temperature</strong> τ. An image&rsquo;s embedding has cosine similarity 0.9 with its true caption and 0.3 and 0.1 with two wrong captions.
+- With τ = 1: logits 0.9, 0.3, 0.1. P(correct) = e^0.9 / (e^0.9 + e^0.3 + e^0.1) ≈ 0.50, loss = −ln(0.50) ≈ 0.69.
+- With τ = 0.1: logits 9, 3, 1. P(correct) ≈ 0.997, loss ≈ 0.003.</p>
+<p>Lower temperature sharpens the softmax, so small differences in similarity matter more.</p>
+<pre><code class="language-python">import torch, torch.nn.functional as F
+sims = torch.tensor([[0.9, 0.3, 0.1]])          # positive is index 0
+loss = F.cross_entropy(sims / 0.1, torch.tensor([0]))
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> CLIP (images and text), DINOv2 (images), sentence-embedding models for search and RAG, and pretraining when labels are scarce.</p>
+<p><strong>Common pitfalls:</strong> <strong>Collapse</strong>, where every input maps to the same embedding so the loss looks fine but nothing is learned. Negatives or extra regularization prevent it. Also, weak &ldquo;views&rdquo; or augmentations teach the model the wrong notion of &ldquo;same.&rdquo;</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3 proves that JEPAs, a self-supervised method, trained on different modalities learn the same representation when given good views.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://ai-tldr.dev/releases/openai-model-spec-2026-10-29/">AI/TLDR: OpenAI Model Spec update — five core values</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-october-30-2026/">The Neuron: Everything That Happened in AI Today, Friday, October 30</a></li>
+<li><a target="_blank" rel="noopener" href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/">Microsoft Foundry Blog: Introducing the Microsoft Copilot harness in Foundry Agent Service</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.40564">arXiv: Training Foundation Models with a Single Algorithm (2610.40564)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.39302">arXiv: Proving and Improving the Platonic Representation Hypothesis with JEPAs (2610.39302)</a></li>
+<li><a target="_blank" rel="noopener" href="https://releases.sh/hugging-face/transformers-releases">Releases.sh: Hugging Face Transformers releases</a></li>
+<li><a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot: Hugging Face release notes, October 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://thehackernews.com/2026/10/official-claude-code-vs-code-extension.html">The Hacker News: Official Claude Code extension on Cursor Marketplace trojanized with persistent SSH backdoor</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/">Microsoft Security Blog: Inside a malicious Claude Code-branded extension and its persistent SSH backdoor</a></li>
+<li><a target="_blank" rel="noopener" href="https://ppc.land/google-microsoft-openai-and-anthropic-back-one-ai-training-opt-out/">PPC Land: Google, Microsoft, OpenAI and Anthropic back one AI training opt-out</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.trendingtopics.eu/openai-funding-round-20-billion-ai-sector/">Trending Topics: OpenAI cuts funding round to $20 billion as AI sector wobbles</a></li>
+<li><a target="_blank" rel="noopener" href="https://startupfortune.com/openai-cuts-its-funding-round-target-by-10-billion-dollars-amid-market-jitters/">Startup Fortune: OpenAI cuts its funding round target by 10 billion dollars</a></li>
+<li><a target="_blank" rel="noopener" href="https://nscresearchcenter.org/enrollment-insights/">National Student Clearinghouse Research Center: Enrollment Insights</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.yahoo.com/news/us/articles/undergraduate-enrollment-inched-fall-while-050000884.html">Yahoo News (Higher Ed Dive): Undergraduate enrollment inched up this fall, while master&rsquo;s dips 3.7%</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

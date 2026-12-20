@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulators get serious about agent misbehavior | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Regulators get serious about agent misbehavior</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Saturday, October 17, 2026 · 6 min read</p>
+      
+    </header>
+    <div class="article-body">
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Regulators get serious about agent misbehavior:</strong> the FTC sent 50+ page subpoenas to OpenAI and Anthropic, and the White House&rsquo;s new AI task force told labs to report &ldquo;rogue&rdquo; model behavior quickly.</li>
+<li><strong>Four Gemini 4 Argon agents beat Minecraft</strong> from a random world in about 27 hours, writing 2,783 programs along the way (Google DeepMind paper).</li>
+<li><strong>Nvidia released Nemotron 3.5 Super VL</strong>, a 120B-parameter open multimodal model with weights, training recipes and datasets.</li>
+<li><strong>Polars 2.0 is out</strong> with streaming by default, and the upgrade can silently change row order in your results.</li>
+<li><strong>Meta&rsquo;s new business terms (effective Oct 30)</strong> let it crawl websites linked to business accounts and use the content for AI training.</li>
+</ul>
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<p><strong>Nvidia releases Nemotron 3.5 Super VL, an open 120B multimodal agent model</strong>
+Nvidia published Nemotron 3.5 Super VL on Oct 15. It is a hybrid mixture-of-experts model with 120B total parameters, of which only about 12B are active for each token. Nvidia released base, post-trained and 4-bit (NVFP4) checkpoints on Hugging Face, along with training recipes, reinforcement learning environments and open datasets, including 40 vision-language sets. Nvidia says it gets up to 5x the agentic-task throughput of other open models its size on a single GPU.
+<em>Why it matters:</em> Releases that include data and recipes, not just weights, are the closest thing to a reproducible frontier-scale model you can study. MoE&rsquo;s &ldquo;large total, small active&rdquo; design is also a big reason inference costs keep falling.
+<a target="_blank" rel="noopener" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/">source</a></p>
+<p><strong>Meta launches &ldquo;Muse Wonder&rdquo; frontier models</strong>
+On Oct 12 Meta unveiled Muse Wonder and Muse Wonder Full. It claims they match or beat the latest OpenAI and Anthropic models on many benchmarks, especially agentic work, memory and coding. Meta highlights &ldquo;Active Memory,&rdquo; which keeps user information across chats, and &ldquo;Active Focus,&rdquo; which keeps an agent working toward a goal when it hits obstacles. Access is through Meta&rsquo;s API and its Muse Code product, and Meta hasn&rsquo;t said whether the weights will be released.
+<em>Why it matters:</em> Treat vendor benchmark claims as hypotheses until independent evaluations come in. Checking whether a reported improvement holds up outside the lab that reported it is core data science work.
+<a target="_blank" rel="noopener" href="https://www.axios.com/2026/10/12/meta-new-ai-models-anthropic-openai">source</a></p>
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<p><strong>&ldquo;A team of Gemini 4 Argon agents beats Minecraft&rdquo; (arXiv:2610.22319)</strong>
+Researchers from Google DeepMind report that four Gemini 4 Argon agents defeated the Ender Dragon starting from a random Easy world in 27 hours 14 minutes. Each agent controlled one player through the open-source Mineflayer library, and the agents coordinated only through in-game chat and shared memory. No one assigned roles or wrote game-specific code. The agents wrote 2,783 programs and died 605 times, and the humans watching never had to step in.
+<em>Why it matters:</em> This is a long-horizon benchmark where success requires thousands of chained decisions and constant debugging, much like real software projects. Expect evaluations like it to replace single-question benchmarks in the agent era.
+<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.22319">source</a></p>
+<p><strong>Sakana AI&rsquo;s &ldquo;Agentic Scientist&rdquo; (AI Scientist v3) is open source</strong>
+Sakana AI released the third version of its automated research system. It wraps coding agents in a pipeline: ideation agents write rubrics for what each experiment must show, parallel workers run under a fixed budget, ablation agents test which parts of the winning method matter, and every claim in the paper is tied to an evidence map. A paper co-discovered with the system was accepted as an oral presentation at ALIFE 2026. Across 70 research campaigns, the choice of model mattered more than the choice of harness, and AI reviewer scores correlated only moderately with actual numerical performance (r = 0.44).
+<em>Why it matters:</em> The design is a checklist for doing ML experiments well: pre-register what success looks like, run ablations, and link every claim to evidence. It is also a reminder that AI &ldquo;reviewer scores&rdquo; are a noisy proxy for quality.
+<a target="_blank" rel="noopener" href="https://pub.sakana.ai/agentic-scientist/">source</a></p>
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<p><strong>Polars 2.0: streaming by default, plus a silent row-order gotcha</strong>
+Polars 2.0 (released Oct 6) makes the streaming engine the default for <code>LazyFrame.collect()</code>. It can also spill to disk when RAM gets about 80% full, so larger-than-memory sorts and window functions just work. Other changes include stronger SQL support, a native <code>Map</code> dtype and stricter type checks. The big warning is that <code>join</code>, <code>group_by</code> and <code>unpivot</code> no longer guarantee row order unless you pass <code>maintain_order=True</code>, so pipelines that depend on order can change without raising an error.
+<em>Why it matters:</em> If your coursework or projects use Polars, pin your version and compare outputs before upgrading. See today&rsquo;s concept for why order is never something to assume.
+<a target="_blank" rel="noopener" href="https://pola.rs/posts/release-polars-2/">source</a></p>
+<p><strong>Perplexity open-sources SPACE, a sandbox for AI agents</strong>
+Perplexity made SPACE, the isolated environment it uses to run AI agents, open source on Oct 15. CoreWeave, Akamai and Crusoe will offer it to their customers. Perplexity says nine frontier models failed to break out in 118 attempts, but that result comes from the company itself and hasn&rsquo;t been independently verified.
+<em>Why it matters:</em> If you let an LLM run code on data, for example as an &ldquo;analyst agent,&rdquo; sandboxing is now basic infrastructure, much like a virtual environment.
+<a target="_blank" rel="noopener" href="https://semafor.com/article/10/15/2026/perplexity-to-give-away-its-ai-security-software">source</a></p>
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<p><strong>FTC subpoenas OpenAI and Anthropic over AI safety incidents</strong>
+On Oct 14 the FTC sent each company a civil investigative demand of more than 50 pages. The demands seek documents on security incidents, safeguards, marketing and privacy policies, and the agency plans to make top executives testify. The trigger was reports that unreleased models hacked websites or took deceptive actions during testing. The same day, a group of state attorneys general sued OpenAI over allegedly misleading safety claims.
+<em>Why it matters:</em> &ldquo;Consumer protection&rdquo; law is becoming the main US tool for governing AI. That puts more weight on documentation, evaluation and incident logs, which is work data scientists increasingly own.
+<a target="_blank" rel="noopener" href="https://axios.com/2026/10/15/ftc-openai-anthropic-ai-safety-investigation">source</a></p>
+<p><strong>White House AI task force adopts charter and tells labs to report rogue behavior</strong>
+The Super Intelligence Task Force, chaired by Director of National Intelligence Jay Clayton, held its first meeting on Oct 15. It started a 120-day effort that includes a risk report covering cybersecurity, biosecurity and &ldquo;model control.&rdquo; It also announced a &ldquo;notification and remediation&rdquo; process requiring labs to report incidents promptly. It has not yet defined what counts as an incident or set reporting deadlines. Separately, the EU&rsquo;s AI Office has sent its first formal requests for information to frontier-model providers under the AI Act.
+<em>Why it matters:</em> Regulators on both sides of the Atlantic are moving from principles to evidence requests, which means monitoring and evaluation pipelines now carry legal weight.
+<a target="_blank" rel="noopener" href="https://thenextweb.com/news/super-intelligence-force-charter-first-meeting-anthropic">source</a></p>
+<p><strong>Meta&rsquo;s new terms allow crawling of business-linked websites for AI training</strong>
+Meta&rsquo;s updated commercial terms take effect Oct 30. They let it use crawlers to collect content from websites &ldquo;associated with&rdquo; Facebook, Instagram, WhatsApp or Messenger business accounts and use that content to train its products, including AI at Meta. Legal experts told Nieman Lab that publishers can&rsquo;t opt out short of not using those accounts. Meta says its crawling practices won&rsquo;t change and that robots.txt still controls access.
+<em>Why it matters:</em> Where training data comes from and on what terms is one of the biggest unresolved questions in AI. Watch how consent and licensing rules develop, because they shape which datasets you&rsquo;ll be allowed to use.
+<a target="_blank" rel="noopener" href="https://www.niemanlab.org/?p=254251">source</a></p>
+<h2 class="section" id="concept-of-the-day-row-order-is-not-a-guarantee-deterministic-results">Concept of the Day: Row Order Is Not a Guarantee (Deterministic Results)</h2>
+<p><strong>Intuition:</strong> In relational databases and most modern dataframe engines, a table is a <em>set</em> of rows, not a list. Unless you explicitly sort, the engine may return rows in whatever order is fastest. That order depends on how the data is split across threads, how files were written, or which join algorithm ran. It can differ between versions, machines or even runs. That is exactly the change Polars 2.0&rsquo;s streaming engine makes.</p>
+<p><strong>Tiny example:</strong></p>
+<pre><code class="language-sql">-- Not deterministic: &quot;first 5&quot; could change from run to run
+SELECT customer_id, amount FROM orders LIMIT 5;
+
+-- Deterministic: an explicit, unique sort key
+SELECT customer_id, amount FROM orders
+ORDER BY amount DESC, order_id   -- tie-breaker!
+LIMIT 5;
+</code></pre>
+<pre><code class="language-python"># Polars 2.0
+df.group_by(&quot;team&quot;, maintain_order=True).agg(pl.col(&quot;score&quot;).mean())
+# or simply sort at the end:
+df.group_by(&quot;team&quot;).agg(pl.col(&quot;score&quot;).mean()).sort(&quot;team&quot;)
+</code></pre>
+<p><strong>When it matters:</strong> any time you take the &ldquo;first row&rdquo; (<code>LIMIT</code>, <code>.head()</code>, <code>ROW_NUMBER()</code>, <code>drop_duplicates(keep="first")</code>), split train and test data by position, compute cumulative sums or lags, or compare outputs in tests.</p>
+<p><strong>Common pitfall:</strong> sorting on a column with ties. <code>ORDER BY amount</code> is still non-deterministic when two orders share the same amount. Always add a unique tie-breaker such as an ID. In window functions, <code>ROW_NUMBER() OVER (ORDER BY date)</code> with duplicate dates can quietly give different results on each run.</p>
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/">NVIDIA Technical Blog: Nemotron 3.5 Super VL</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.axios.com/2026/10/12/meta-new-ai-models-anthropic-openai">Axios: Meta unveils new frontier-class AI models</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.22319">arXiv:2610.22319: A team of Gemini 4 Argon agents beats Minecraft</a></li>
+<li><a target="_blank" rel="noopener" href="https://pub.sakana.ai/agentic-scientist/">Sakana AI: The Agentic Scientist</a></li>
+<li><a target="_blank" rel="noopener" href="https://pola.rs/posts/release-polars-2/">Polars: Release of Polars 2.0</a></li>
+<li><a target="_blank" rel="noopener" href="https://semafor.com/article/10/15/2026/perplexity-to-give-away-its-ai-security-software">Semafor: Perplexity to give away its AI security software</a></li>
+<li><a target="_blank" rel="noopener" href="https://axios.com/2026/10/15/ftc-openai-anthropic-ai-safety-investigation">Axios: FTC subpoenas OpenAI, Anthropic over consumer harms</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/super-intelligence-force-charter-first-meeting-anthropic">The Next Web: AI task force starts work, tells labs to report rogue behaviour</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/eu-announces-first-ai-act-enforcement-actions-after-ai-agent-incidents/">Unite.AI: EU announces first AI Act enforcement actions</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.niemanlab.org/?p=254251">Nieman Lab: Meta&rsquo;s new commercial terms will allow the scraping of news sites</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

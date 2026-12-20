@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek shipped a cheap, MIT-licensed model update | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>DeepSeek shipped a cheap, MIT-licensed model update</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Monday, October 19, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Cross-Validation · <strong>LLM:</strong> Temperature and Top-p Sampling · <strong>Deep Learning:</strong> Residual Connections</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>DeepSeek shipped a cheap, MIT-licensed model update.</strong> V4.1-Flash-1017 jumps 11 points on a terminal-coding benchmark (self-reported) and keeps output at $0.60 per million tokens.</li>
+<li><strong>A 30-year cryptography mystery got an answer.</strong> An Anthropic research model traced the NIST elliptic-curve seeds to a 1990s random number generator seeded with timestamps.</li>
+<li><strong>A possible record El Niño will test AI weather models</strong> on conditions outside their training data.</li>
+<li><strong>OpenCode leaked AI API keys</strong> for 1.4% of its Console users. Rotate any key you&rsquo;ve pasted into a third-party tool.</li>
+<li><strong>Cybersecurity postings fell 26% this year</strong>, while AI security engineer roles more than tripled.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-deepseek-releases-v41-flash-1017-with-open-weights-under-mit">1. DeepSeek releases V4.1-Flash-1017 with open weights under MIT</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 17, DeepSeek replaced the model behind its app and API with V4.1-Flash-1017 and posted the weights on Hugging Face under the MIT license.</li>
+<li><strong>Key details:</strong></li>
+<li>A mixture-of-experts model: a 552B-parameter backbone, with 8B parameters active while reading the prompt and 16B active while generating, about 3% of the backbone. (Hugging Face&rsquo;s size label says 763B because it counts parameters differently.)</li>
+<li>1M-token context window.</li>
+<li>Biggest gain on DeepSeek&rsquo;s own table: Terminal-Bench 4.0, 31.2 → 42.3 (+11.1 points, about 36% relative). DeepSWE v1.1 rose 74.2 → 77.0.</li>
+<li>Pricing is unchanged: $0.60 per million output tokens off-peak. DeepSeek also opened a Search and Fetch API at $0.75 per 1,000 successful requests.</li>
+<li><strong>Background:</strong> The MIT license is one of the most permissive: commercial use, changes and redistribution are all allowed, as long as you keep the copyright notice.</li>
+<li><strong>The catch:</strong> All scores are self-reported, and DeepSeek calls this &ldquo;a minor update.&rdquo; The model card recommends temperature 1.0 and top_p 1.0 (see the LLM concept below).</li>
+<li><strong>Why it matters for you:</strong> A near-frontier model that is open, permissively licensed and cheap is a good option for class projects and agent experiments. Pin the exact snapshot name (&ldquo;1017&rdquo;) in your code so results stay reproducible when the provider updates the default model.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">Hugging Face model card</a> · <a target="_blank" rel="noopener" href="https://kingy.ai/blog/deepseek-v4-1-flash-1017-specs-benchmarks-pricing/">Kingy AI</a></li>
+</ul>
+<h3 id="2-an-ai-model-traced-where-the-nist-elliptic-curves-came-from">2. An AI model traced where the NIST elliptic curves came from</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 16, Anthropic reported that an internal research model worked out how the seeds for five NIST elliptic curves (P-192 to P-521) were generated in the late 1990s.</li>
+<li><strong>Key details:</strong></li>
+<li>The seeds match the output of <code>lrand48</code>, an old C random number generator, seeded with Unix timestamps from May 1997 to April 1998. P-256&rsquo;s seed points to Aug 16, 1997, 01:52:34 UTC.</li>
+<li>Anthropic says it took under 30 minutes. The team claimed cryptographer Filippo Valsorda&rsquo;s $36,864 bounty and is donating it to the Internet Security Research Group.</li>
+<li>Nothing about the curves changes, and Anthropic says no action is needed.</li>
+<li><strong>Background:</strong> Elliptic curves like P-256 secure a large share of web traffic. Their seeds were never explained, which fed suspicion that someone chose them to hide a weakness. A seed taken from a timestamp leaves little room to pick a malicious value.</li>
+<li><strong>The catch:</strong> The 30-minute figure is Anthropic&rsquo;s own account. The finding makes backdoor theories less likely but doesn&rsquo;t prove there isn&rsquo;t one.</li>
+<li><strong>Why it matters for you:</strong> This is &ldquo;pattern search across hypotheses,&rdquo; a task where AI models are now useful in science. It&rsquo;s also a reminder that pseudorandom numbers are fully determined by their seed, which is why you set <code>random_state</code> in your own experiments.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.anthropic.com/research/ecdsa-curve-origins">Anthropic</a> · <a target="_blank" rel="noopener" href="https://cryptobriefing.com/claude-traces-nist-p256-seed-origins/">Crypto Briefing</a></li>
+</ul>
+<h3 id="3-a-possible-record-el-nino-will-test-ai-weather-models">3. A possible record El Niño will test AI weather models</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 19, the Financial Times reported scientists&rsquo; concern that AI forecasting models, such as Google DeepMind&rsquo;s GraphCast, may struggle during a potentially record-breaking El Niño.</li>
+<li><strong>Key details:</strong></li>
+<li>AI models learn from the past few decades of atmospheric data. A record El Niño pushes conditions outside that range, which scientists call the &ldquo;extrapolation problem.&rdquo;</li>
+<li>A peer-reviewed study cited in the coverage trained AI systems on 1979–2017 data and found they underestimated the intensity and frequency of record-breaking heat, cold and wind compared with a leading physics-based model.</li>
+<li>AI models are still faster, and often more accurate on ordinary days.</li>
+<li><strong>Background:</strong> <em>Distribution shift</em> is when the data a model sees in use differs from its training data. Models tend to be weakest at the edges of what they&rsquo;ve seen.</li>
+<li><strong>Why it matters for you:</strong> A high test score only tells you about data that looks like your test set. If your model will face new conditions, test on held-out periods or extreme cases (see the ML concept below).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/historic-el-nio-to-test-ai-weather-models-extreme-limits">AI Weekly, summarizing the FT</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="4-hybridagent-models-that-switch-between-silent-and-written-reasoning-arxiv261018861">4. HybridAgent: models that switch between &ldquo;silent&rdquo; and written reasoning (arXiv:2610.18861)</h3>
+<ul>
+<li><strong>What it is:</strong> a preprint from Stanford and Together AI researchers (submitted Oct 13) about agents that only write out their reasoning when they need to.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Normally an LLM &ldquo;thinks&rdquo; by writing text tokens (chain of thought), which is slow and costly.</li>
+<li>In <em>latent</em> mode the model reasons with its internal vectors and never turns them into words. It switches to text only to call a tool or give an answer.</li>
+<li>A small component called HybridLink handles the switches, and a training stage based on reinforcement learning teaches the model when each mode is worth it.</li>
+<li><strong>Results (self-reported, Qwen3 4B–14B base models, 11 benchmarks):</strong> 10.4% average improvement, 35.5–54.7% fewer tokens, 1.8–2.6x faster inference and 2.7–3.7x lower cost.</li>
+<li><strong>The catch:</strong> unreviewed preprint, tested only up to 14B parameters, and latent reasoning is harder for humans to inspect than written-out steps.</li>
+<li><strong>Why it matters for you:</strong> Efficiency research is moving from &ldquo;smaller models&rdquo; to &ldquo;less wasted thinking.&rdquo; Code and models are public on GitHub (togethercomputer/HybridAgent).</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.18861">arXiv</a> · <a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/hybridagent-toggles-latent-reasoning-with-tools-cuts-cost-37x">AI Weekly</a></li>
+</ul>
+<h3 id="5-looped-models-done-right-reusing-layers-to-get-depth-for-free-hf-papers-261023036">5. &ldquo;Looped Models Done Right&rdquo;: reusing layers to get depth for free (HF Papers 2610.23036)</h3>
+<ul>
+<li><strong>What it is:</strong> a study from USC and CMU&rsquo;s Institute of Foundation Models comparing two designs for <em>looped</em> transformers, which run the same layers several times instead of stacking new ones.</li>
+<li><strong>The idea, simply:</strong></li>
+<li><strong>Ouro style:</strong> tie all 28 blocks together and run the whole stack 4 times (28 × 4 = 112 block passes).</li>
+<li><strong>Huginn &ldquo;sandwich&rdquo;:</strong> 8 normal layers at the start, a shared 12-block core run 8 times, then 8 normal layers at the end (8 + 12 × 8 + 8 = 112 passes).</li>
+<li>Both get 112 layers&rsquo; worth of compute while storing far fewer weights.</li>
+<li><strong>Results (as reported):</strong> at 730M parameters, trained on 336B tokens, the sandwich beat Ouro on all 10 benchmarks. In an MoE version it won 8 of 10, including +4.7 on GSM8K (grade-school math).</li>
+<li><strong>The catch:</strong> one model scale, no repeated runs with different random seeds, and we read a news summary rather than the full paper.</li>
+<li><strong>Why it matters for you:</strong> Looping trades memory for compute, which suits small devices. The single-seed caveat is a useful habit to copy: always ask how much of a gap could come from random variation.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/papers/2610.23036">Hugging Face Papers</a> · <a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/huginn-sandwich-loop-tops-ouro-on-10-benchmarks-at-730m-scale">AI Weekly</a></li>
+</ul>
+<p><strong>Also noted:</strong> MOSS-Image, a 5B open-weight image model, reports 96.3% text coverage when rendering long text into images, a known weakness of image generators (<a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/moss-image-5b-tops-open-weight-long-text-rendering-at-963">AI Weekly</a>).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-transformers-520-adds-this-weeks-big-open-models-with-breaking-changes">6. Transformers 5.20 adds this week&rsquo;s big open models, with breaking changes</h3>
+<ul>
+<li><strong>What happened:</strong> Hugging Face released <code>transformers</code> v5.20.0 on Oct 15 and a v5.20.1 patch on Oct 16.</li>
+<li><strong>Key details:</strong></li>
+<li>New model support includes Meta&rsquo;s Muse Spark Open, MiniCPM-V 4.7 and Ling 3.0 Flash. The patch adds Reflection AI&rsquo;s Beam.</li>
+<li><strong>Breaking:</strong> deprecated cache helper methods were removed, and accidental imports across model modules no longer work.</li>
+<li>Exporters can now quantize models during export to ONNX, OpenVINO and ExecuTorch.</li>
+<li>The patch fixes model loading that broke on older PyTorch versions. Distributed checkpoint loading now needs torch 2.8+.</li>
+<li><strong>Background:</strong> <em>Quantization</em> stores weights at lower precision (say 8-bit instead of 16-bit) so models are smaller and faster, usually with a small accuracy cost.</li>
+<li><strong>Why it matters for you:</strong> A minor version can still break your notebook. Pin versions in <code>requirements.txt</code> (for example <code>transformers==5.20.1</code>) and read release notes before upgrading.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot: Hugging Face release notes</a></li>
+</ul>
+<h3 id="7-flux3-image-klein-a-56b-image-model-that-runs-on-an-8-gb-gpu">7. FLUX.3 Image Klein: a 5.6B image model that runs on an 8 GB GPU</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 15, Black Forest Labs released FLUX.3 Image Klein with open weights and day-one support in Hugging Face Diffusers and ComfyUI.</li>
+<li><strong>Key details:</strong></li>
+<li>5.6B parameters, about 38% fewer than FLUX.2 klein 9B. Weights are 11.2 GB in BF16 and 5.6 GB in FP8. The INT8 build fits on 8 GB consumer GPUs.</li>
+<li>Two versions: a 50-step base model for fine-tuning and a 16-step distilled model for fast generation. LoRA fine-tuning works from launch.</li>
+<li>License: free commercial use under $5M annual revenue. It&rsquo;s &ldquo;open weights,&rdquo; not OSI open source.</li>
+<li><strong>The catch:</strong> the ranking claims (first place among open and closed rivals) come from Black Forest Labs&rsquo; own evaluations.</li>
+<li><strong>Why it matters for you:</strong> A mid-range laptop GPU can now run and fine-tune a current image model, which is useful for portfolio projects. The file sizes are a quick bytes-per-parameter check: 5.6B × 2 bytes (BF16) = 11.2 GB.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://explainx.ai/blog/flux-3-image-klein-open-weights-5-6b-guide-2026">ExplainX</a></li>
+</ul>
+<p><strong>Also noted:</strong> Databricks made its AI-powered SQL converter (T-SQL, Snowflake and BigQuery to Databricks SQL) and a MySQL change-data-capture pipeline generally available on Oct 15 (<a target="_blank" rel="noopener" href="https://docs.databricks.com/aws/en/release-notes/product/2026/october">Databricks release notes</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-opencode-breach-exposes-users-openai-anthropic-and-google-api-keys">8. OpenCode breach exposes users&rsquo; OpenAI, Anthropic and Google API keys</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 17, OpenCode, an open-source AI coding agent, said a breach tied to a &ldquo;large scale distillation attack&rdquo; hit 1.4% of its Console users, specifically those who had linked external AI provider accounts.</li>
+<li><strong>Key details:</strong></li>
+<li>Provider API keys stored in affected workspaces may have been exposed. Some users report charges they didn&rsquo;t make.</li>
+<li>OpenCode blamed a legacy Console system it was retiring and hasn&rsquo;t said how attackers got in.</li>
+<li>Security firm Cyera&rsquo;s advice: revoke keys in each provider&rsquo;s own dashboard (not via email links), check billing from Oct 16 on, set hard spending limits, and use one key per project.</li>
+<li><strong>Background:</strong> A <em>distillation attack</em> uses a model&rsquo;s outputs, often accessed with stolen keys, to train a copy of it. In September Anthropic said China-based labs had harvested about 190 million Claude exchanges this way. No one has tied that campaign to this breach.</li>
+<li><strong>Why it matters for you:</strong> Treat an API key like a password with your credit card attached. Keep it in environment variables, never commit it to GitHub, set spending caps and rotate it after any leak.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.cyera.com/research/opencode-breach-what-happened-and-how-to-rotate-exposed-ai-api-keys">Cyera</a> · <a target="_blank" rel="noopener" href="https://x.com/opencode/status/2111519637049319818">OpenCode on X</a></li>
+</ul>
+<h3 id="9-cybersecurity-job-postings-fall-26-as-ai-security-roles-triple">9. Cybersecurity job postings fall 26% as AI security roles triple</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 16, CyberSN reported US cybersecurity job postings for January–September 2026.</li>
+<li><strong>Key numbers:</strong></li>
+<li>235,786 postings, down 26.4% from 320,210 in the same months of 2025, a four-year low.</li>
+<li>AI security engineer postings more than tripled, though the total is still small (about 2,400).</li>
+<li>Penetration tester postings nearly halved. The governance, risk and compliance share rose from 9.4% in 2023 to 14.8%.</li>
+<li><strong>Why it matters for you:</strong> Across tech, demand is moving toward people who can secure and evaluate AI systems. If you like data science and security, skills such as testing models, monitoring data pipelines and handling credentials (story #8) are in demand.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.helpnetsecurity.com/?p=388028">Help Net Security</a> · <a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/cybersn-us-cybersecurity-postings-fell-264-to-235786-through-september-while-ai">AI Weekly</a></li>
+</ul>
+<p><strong>Also noted:</strong> Anthropic is taking on technology and key staff from Opaque Systems, a confidential-computing startup (it keeps data protected even while it&rsquo;s being processed), in a license-and-hire deal; Opaque is winding down (<a target="_blank" rel="noopener" href="https://www.constellationr.com/insights/news/anthropic-acquires-opaque">Constellation Research</a>).</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-cross-validation">Machine Learning: Cross-Validation</h3>
+<p><strong>In one sentence:</strong> Cross-validation estimates how well a model will do on new data by training and testing it several times on different splits of your dataset, then averaging the scores.</p>
+<p><strong>Intuition:</strong> One practice exam can be unusually easy or hard. Taking five different practice exams and averaging your score gives a fairer read on how ready you are. <em>k-fold</em> cross-validation cuts the data into <em>k</em> equal parts (folds). Each fold takes one turn as the test set while the model trains on the rest.</p>
+<p><strong>Tiny example:</strong> 1,000 rows with 5 folds: each round trains on 800 rows and tests on 200. Accuracy scores of 0.82, 0.85, 0.80, 0.84 and 0.79 average to <strong>0.82</strong>, with a standard deviation of about <strong>0.025</strong>. The spread matters: a rival model at 0.83 isn&rsquo;t clearly better.</p>
+<pre><code class="language-python">from sklearn.model_selection import cross_val_score, TimeSeriesSplit, GroupKFold
+from sklearn.linear_model import LogisticRegression
+scores = cross_val_score(LogisticRegression(max_iter=1000), X, y, cv=5)
+print(scores.mean(), scores.std())
+# Time-ordered data: always train on the past, test on the future
+scores_t = cross_val_score(LogisticRegression(max_iter=1000), X, y, cv=TimeSeriesSplit(n_splits=5))
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> comparing models, tuning hyperparameters (<code>GridSearchCV</code> runs CV for every setting), and getting an honest estimate when data is too scarce for one big test set.</p>
+<p><strong>Common pitfalls:</strong>
+- <em>Leakage through the split.</em> If the same patient, user or day appears in both training and test folds, scores look too good. Use <code>GroupKFold</code> for grouped data and <code>TimeSeriesSplit</code> for time series.
+- <em>Preprocessing before splitting.</em> Fitting a scaler on all the data lets test information leak in. Put preprocessing inside a <code>Pipeline</code> so it&rsquo;s refit on each fold.</p>
+<p><strong>In today&rsquo;s news:</strong> Shuffled folds would hide the weakness in story #3. Holding out whole time periods, or the most extreme years, shows how a weather model handles conditions it hasn&rsquo;t seen.</p>
+<h3 id="llms-temperature-and-top-p-sampling">LLMs: Temperature and Top-p Sampling</h3>
+<p><strong>In one sentence:</strong> Temperature and top-p are settings that control how an LLM picks its next token from its probability distribution, trading predictability against variety.</p>
+<p><strong>Intuition:</strong> Imagine choosing dinner from a ranked list. Low temperature: you nearly always pick your favorite. High temperature: lower-ranked options get a real chance. Top-p crosses off the long tail of unlikely options before you choose.</p>
+<p><strong>Formula / Tiny example:</strong> the model outputs <em>logits</em> (raw scores) z, and the probabilities are softmax(z / T). Take three tokens with logits [2, 1, 0]:
+- T = 0.5 → [0.867, 0.117, 0.016] (sharper, more predictable)
+- T = 1.0 → [0.665, 0.245, 0.090]
+- T = 2.0 → [0.506, 0.307, 0.186] (flatter, more random)</p>
+<p><strong>Top-p = 0.9</strong> at T = 1 keeps the smallest set of tokens whose probabilities add up to at least 0.9: 0.665 + 0.245 = 0.910, so the third token is dropped and the other two are renormalized to [0.731, 0.269].</p>
+<pre><code class="language-python">import torch
+probs = torch.softmax(logits / T, dim=-1)
+next_token = torch.multinomial(probs, num_samples=1)  # sample one token
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> low temperature (0–0.3) for extraction, classification and code; higher (0.7–1.0) for brainstorming and creative writing. Many reasoning models are tuned for one specific setting.</p>
+<p><strong>Common pitfalls:</strong>
+- Temperature 0 (always picking the top token) isn&rsquo;t guaranteed to give identical outputs on hosted APIs, and some models perform worse with it.
+- Ignoring the provider&rsquo;s recommended settings. DeepSeek&rsquo;s card (story #1) recommends T = 1.0 and top_p = 1.0. Changing them can lower the scores you&rsquo;re trying to reproduce.</p>
+<p><strong>In today&rsquo;s news:</strong> Story #1. DeepSeek&rsquo;s benchmark numbers assume its recommended sampling settings.</p>
+<h3 id="deep-learning-residual-connections">Deep Learning: Residual Connections</h3>
+<p><strong>In one sentence:</strong> A residual (skip) connection adds a layer&rsquo;s input directly to its output, y = x + F(x), so each layer only has to learn a <em>change</em> to its input rather than a whole new representation.</p>
+<p><strong>Intuition:</strong> Editing a draft is easier than rewriting it from scratch every time. Each residual layer &ldquo;edits&rdquo; what it receives, and if it has nothing useful to add, it can learn F(x) ≈ 0 and pass the input through unchanged.</p>
+<p><strong>Formula / Tiny example:</strong> In a plain deep network, the gradient is a product of per-layer factors. If each of 50 layers shrinks it by 0.9, the signal reaching the first layer is 0.9^50 ≈ <strong>0.005</strong>: the early layers barely learn (the <em>vanishing gradient</em> problem). With y = x + F(x), the derivative is 1 + F′(x). The &ldquo;1&rdquo; gives gradients a direct path back through every layer, so they don&rsquo;t fade to nearly zero.</p>
+<pre><code class="language-python">import torch.nn as nn
+class ResidualBlock(nn.Module):
+    def __init__(self, d):
+        super().__init__()
+        self.f = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, 4*d), nn.GELU(), nn.Linear(4*d, d))
+    def forward(self, x):
+        return x + self.f(x)   # the skip connection
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> ResNets (the 2015 paper trained a 152-layer image model), and every transformer: each attention and feed-forward sublayer sits inside a residual connection.</p>
+<p><strong>Common pitfalls:</strong>
+- Shapes must match to add x and F(x). When a layer changes the size, use a projection (for example a 1×1 convolution or <code>nn.Linear</code>) on the skip path.
+- Residuals help optimization, not overfitting. A deeper residual network still needs regularization and validation.</p>
+<p><strong>In today&rsquo;s news:</strong> Story #5. Looped models run the same blocks up to 112 times in sequence, and the residual path is what keeps that much depth trainable.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">Hugging Face: deepseek-ai/DeepSeek-V4.1-Flash-1017 model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://kingy.ai/blog/deepseek-v4-1-flash-1017-specs-benchmarks-pricing/">Kingy AI: DeepSeek V4.1 Flash 1017 specs, benchmarks and price</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/research/ecdsa-curve-origins">Anthropic: ECDSA curve origins</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/claude-traces-nist-p256-seed-origins/">Crypto Briefing: Claude traces NIST P-256 seed origins</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/historic-el-nio-to-test-ai-weather-models-extreme-limits">AI Weekly: Historic El Niño to test AI weather models</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.18861">arXiv:2610.18861: Hybrid Reasoning Agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/hybridagent-toggles-latent-reasoning-with-tools-cuts-cost-37x">AI Weekly: HybridAgent toggles latent reasoning with tools</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/hybrid-reasoning-agents-cut-compute-costs/">Crypto Briefing: Hybrid reasoning agents cut compute costs</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/papers/2610.23036">Hugging Face Papers: 2610.23036 (Looped Models Done Right)</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/huginn-sandwich-loop-tops-ouro-on-10-benchmarks-at-730m-scale">AI Weekly: Huginn sandwich loop tops Ouro</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/moss-image-5b-tops-open-weight-long-text-rendering-at-963">AI Weekly: MOSS-Image 5B long-text rendering</a></li>
+<li><a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot: Hugging Face release notes (transformers 5.20)</a></li>
+<li><a target="_blank" rel="noopener" href="https://explainx.ai/blog/flux-3-image-klein-open-weights-5-6b-guide-2026">ExplainX: FLUX.3 Image Klein open-weights guide</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.databricks.com/aws/en/release-notes/product/2026/october">Databricks: October 2026 platform release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cyera.com/research/opencode-breach-what-happened-and-how-to-rotate-exposed-ai-api-keys">Cyera: OpenCode breach and how to rotate exposed AI API keys</a></li>
+<li><a target="_blank" rel="noopener" href="https://x.com/opencode/status/2111519637049319818">OpenCode on X: breach disclosure</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.helpnetsecurity.com/?p=388028">Help Net Security: Cyber job postings hit a four-year low</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/cybersn-us-cybersecurity-postings-fell-264-to-235786-through-september-while-ai">AI Weekly: CyberSN cybersecurity postings fall 26.4%</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.constellationr.com/insights/news/anthropic-acquires-opaque">Constellation Research: Anthropic acquires Opaque</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

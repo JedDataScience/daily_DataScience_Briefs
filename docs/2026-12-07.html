@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ARC-AGI-2 Grand Prize has finally been won | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>The ARC-AGI-2 Grand Prize has finally been won</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Monday, December 7, 2026 · 11 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About an 11-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Propensity Scores (Estimating Effects Without an Experiment) · <strong>LLM:</strong> Keyword Search with BM25 (Sparse Retrieval) · <strong>Deep Learning:</strong> Input Pipelines (Dataset, DataLoader and Workers)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>The ARC-AGI-2 Grand Prize has finally been won:</strong> four teams cleared 85% under Kaggle&rsquo;s compute limits, with the winner at 91.25%, up from last year&rsquo;s best of 24.03%.</li>
+<li><strong>Ai2 trained a 4B research agent on a $17.52 copy of the web:</strong> it beat agents trained on the live web and most open rivals, though it knows little without search.</li>
+<li><strong>A coding-agent leaderboard can crown the wrong model:</strong> the same runs picked opposite winners depending on whether code left behind at the step limit was graded.</li>
+<li><strong>OpenAI shuts down <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code> and <code>o3</code> in its API on Dec 11:</strong> any notebook or class project still calling them will break on Thursday.</li>
+<li><strong>The UK ruled out a national law to slow frontier AI,</strong> saying it would cost Britain access to the newest models.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-the-arc-agi-2-grand-prize-is-won-by-four-teams-at-once">1. The ARC-AGI-2 Grand Prize is won, by four teams at once</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, the ARC Prize Foundation published its 2026 results: four teams passed the 85% Grand Prize bar on ARC-AGI-2&rsquo;s private test set, running offline under Kaggle&rsquo;s compute limits.</li>
+<li><strong>Key details:</strong></li>
+<li>Yi-Chia Chen (team &ldquo;Fields Model&rdquo;) won with 91.25%, ahead of Tufa Labs (90.00%) and two more teams at 87.22% and 85.56%. Last year&rsquo;s winning private score was 24.03%.</li>
+<li>Chen&rsquo;s team took $427,500 in ARC-AGI-2 prizes, including the $275,000 Grand Prize. About $1M was awarded in total, and all four teams above 85% open-sourced their solutions.</li>
+<li>On the newer, interactive ARC-AGI-3, where agents aren&rsquo;t told the rules or the goal, Tufa Labs led at 72.56%. That $700,000 Grand Prize is still unclaimed.</li>
+<li>The organizers credit &ldquo;symbolic modeling&rdquo;: agents that store what they learn <em>outside</em> the network&rsquo;s weights, as code or programs. One winning paper had an agent search its own game history with code; Tufa Labs&rsquo; agent writes an emulator of the game and tests a plan before moving.</li>
+<li><strong>Background:</strong> ARC-AGI puzzles show a few input-output grid examples and ask the solver to infer the rule for a new grid. Each puzzle is new, so memorized knowledge helps less than on most benchmarks.</li>
+<li><strong>The catch / Caveats:</strong> ARC Prize says no single ARC version is a definitive test of general intelligence. ARC-AGI-3 scores measure how efficiently agents finish levels compared with humans, not plain accuracy. This was the last year of the ARC-AGI-1/2 Kaggle format; ARC-AGI-4 is planned for Q1 2027.</li>
+<li><strong>Why it matters for you:</strong> going from 24% to 91% in a year under a fixed compute budget came mostly from better systems around the model, which is a useful reminder that how you structure a problem can matter as much as model size.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arcprize.org/blog/arc-prize-2026-results-analysis">ARC Prize: 2026 Results and Analysis</a></li>
+</ul>
+<h3 id="2-ai2s-dr-tulu-2-a-4b-research-agent-trained-on-a-1752-copy-of-the-web">2. Ai2&rsquo;s DR Tulu 2: a 4B research agent trained on a $17.52 copy of the web</h3>
+<ul>
+<li><strong>What happened:</strong> Ai2 (the Allen Institute for AI) released DR Tulu 2, an open 4-billion-parameter &ldquo;deep research&rdquo; agent, with weights, code and training environments; The Decoder covered the full technical report on Dec 6.</li>
+<li><strong>Key details:</strong></li>
+<li>Instead of calling a paid search API millions of times during training, a tool called DR-Anything runs each likely query on the real web <em>once</em>, saves the top 10 results, and trains against that frozen snapshot. Ai2 puts the search cost at $17.52, versus about $4,548 on a live search API.</li>
+<li>Simulated searches took 0.8 seconds per practice run, against 186 seconds on the live web. Agents trained in simulation scored 38.2 on live-web benchmarks, versus 35.4 for agents trained on the live web.</li>
+<li>Ai2 reports it is the best open research agent on 9 of 10 benchmarks, including against Alibaba&rsquo;s 30B Tongyi DeepResearch. It is built on Qwen3.5-4B and released under Apache 2.0; the model card suggests a 24 GB GPU.</li>
+<li>A surprise: the agent trained with a simple keyword search engine (BM25, see Concepts) searched more persistently and gave up on 5.4% of questions, versus 17.4% for one trained with semantic search.</li>
+<li><strong>The catch / Caveats:</strong> all results are self-reported. Without search the model averages 7.9 on nine tests (48.8 with search), so it relies on looking things up. OpenAI&rsquo;s GPT-6.1 Sol still scores far higher (65.7 with search).</li>
+<li><strong>Why it matters for you:</strong> &ldquo;cache the expensive API calls once and train or test against the snapshot&rdquo; is a cheap trick that also makes your own experiments reproducible.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/">The Decoder</a> · <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/ai2-releases-dr-tulu-2-open-4b-deep-research-agent-4b8632cd">Let&rsquo;s Data Science</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-same-runs-different-winner-how-a-step-limit-can-flip-a-leaderboard-arxiv261206816">3. Same runs, different winner: how a step limit can flip a leaderboard (arXiv:2612.06816)</h3>
+<ul>
+<li><strong>What happened:</strong> A paper by Amit Singh Bhatti and Vishal Vaddina, in arXiv&rsquo;s Dec 7 new listings, shows that the usual way of scoring coding agents under a step limit can rank two models in opposite order.</li>
+<li><strong>Key details:</strong></li>
+<li>SWE-bench-style leaderboards count a task as solved only if the agent <em>submits</em> a passing fix within the step limit (&ldquo;completion-only&rdquo; scoring).</li>
+<li>The authors also graded the code an agent had left in the repository when it ran out of steps (&ldquo;stopped-state&rdquo; scoring), which often already passes the hidden tests.</li>
+<li>On 150 held-out SWE-bench Verified tasks with a 30-step limit and two agent harnesses, completion-only scoring favored GPT-5.4-mini by 22 and 32 points. Stopped-state scoring favored MiniMax-M3 by 13 and 20 points. All four 95% confidence intervals excluded zero, and the test was pre-registered.</li>
+<li>At 10 steps, completion-only scoring understated five models by 16 to 52 points on one harness.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Their tool, CURVE, snapshots the repository after every step, so one long run tells you what the score would be at <em>every</em> smaller step limit.</li>
+<li>Think of grading an exam by whether the student handed it in on time versus grading what is on the page when time runs out. Same work, different ranking.</li>
+<li><strong>The catch / Caveats:</strong> two models and one benchmark, and CURVE&rsquo;s replay matched real 30-step runs in three of four model-harness settings, not all four.</li>
+<li><strong>Why it matters for you:</strong> how you score is part of the experiment. Before trusting a leaderboard (or your own comparison), ask exactly what counts as a &ldquo;success.&rdquo;</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.AI/new">arXiv</a></li>
+</ul>
+<h3 id="4-estimating-cause-and-effect-from-text-when-populations-shift-arxiv261206351">4. Estimating cause and effect from text when populations shift (arXiv:2612.06351)</h3>
+<ul>
+<li><strong>What happened:</strong> Jianqing Fan, Ruirong Feng and Qishuo Yin (in arXiv&rsquo;s Dec 7 new listings) introduced TRACE-Bench, a benchmark for estimating the average effect of a treatment when the information about each person is free-form text, and the population you care about differs from the one you studied.</li>
+<li><strong>Key details:</strong></li>
+<li>Off-the-shelf LLM agents, asked to estimate the effect directly or to plan an analysis, were unreliable on the benchmark. Classic structured statistical estimators stayed competitive.</li>
+<li>Their method, TRACE, keeps what transfers between populations and adapts what changes. It comes in an LLM-based version and an LLM-free neural-network version that holds its own against much larger LLMs.</li>
+<li>TRACE is &ldquo;doubly robust&rdquo;: its estimate is still consistent if <em>either</em> the model of who got treated <em>or</em> the model of the outcome is right.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>To estimate an effect from observational data you need to adjust for who got treated. The model of &ldquo;who got treated&rdquo; is called a propensity score (see Concepts).</li>
+<li>Doubly robust methods combine that with an outcome model, so one of them can be wrong without ruining the answer.</li>
+<li><strong>The catch / Caveats:</strong> the abstract gives no headline numbers, and the benchmark is built from social narratives, so how it carries over to other domains is untested.</li>
+<li><strong>Why it matters for you:</strong> handing a causal question to an LLM agent is not a substitute for a proper estimator. Statistics courses still pay off here.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.AI/new">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-torchcodec-10-becomes-pytorchs-official-media-layer">5. TorchCodec 1.0 becomes PyTorch&rsquo;s official media layer</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 2, the PyTorch team released TorchCodec 1.0, the library for decoding and encoding video, audio and images into PyTorch tensors.</li>
+<li><strong>Key details:</strong></li>
+<li><code>VideoDecoder("video.mp4", device="cuda")</code> returns frames as tensors and supports slicing like <code>decoder[10:20]</code>. Audio, images (JPEG, PNG, WebP, AVIF, HEIC and more) and encoding are covered too, with GPU decoding on NVIDIA cards.</li>
+<li>New low-level APIs split work into three stages: demuxing (reading packets from the file), decoding, and color conversion. Each releases Python&rsquo;s GIL (global interpreter lock), so the stages can run in parallel threads.</li>
+<li>A coding agent tuning a pipeline with these APIs reached 1.4–1.9x the speed of a simple baseline.</li>
+<li>Install with <code>pip install torchcodec</code>. It uses the system&rsquo;s FFmpeg (versions 4–9) and is already used by Hugging Face <code>datasets</code>, <code>transformers</code> and vLLM. The docs include a migration guide for TorchVision and TorchAudio users.</li>
+<li><strong>Why it matters for you:</strong> if you train on video or audio, decoding is often the bottleneck, not the GPU. Today&rsquo;s deep learning concept explains why.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/">PyTorch Blog</a></li>
+</ul>
+<h3 id="6-openai-turns-off-gpt-5-and-o3-in-its-api-this-thursday">6. OpenAI turns off GPT-5 and o3 in its API this Thursday</h3>
+<ul>
+<li><strong>What happened:</strong> OpenAI&rsquo;s deprecations page lists Dec 11, 2026 as the shutdown date for six model families; notice was given on June 11.</li>
+<li><strong>Key details:</strong></li>
+<li><code>gpt-5</code> and <code>o3</code> → recommended replacement <code>gpt-6.2-sol</code>.</li>
+<li><code>gpt-5-mini</code> → <code>gpt-6.1-terra</code>; <code>gpt-5-nano</code> → <code>gpt-6-luna</code>.</li>
+<li><code>gpt-5-pro</code> and <code>o3-pro</code> → <code>gpt-6.2-sol</code> with <code>reasoning.mode: pro</code> in the Responses API.</li>
+<li>Dated snapshots (for example <code>gpt-5-2025-08-07</code>) are included, so pinning a snapshot doesn&rsquo;t save you.</li>
+<li><strong>Why it matters for you:</strong> if a class project, notebook or automation calls these models, it will start returning errors. When you switch, rerun your evaluation set rather than assuming the new model behaves the same, and keep model names in one config variable.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/deprecations.md">OpenAI API Deprecations</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-the-uk-rules-out-a-national-law-to-slow-frontier-ai">7. The UK rules out a national law to slow frontier AI</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 6, Business Secretary Jonathan Reynolds told BBC&rsquo;s <em>Sunday with Laura Kuenssberg</em> that a UK law to slow AI development would be &ldquo;counterproductive.&rdquo;</li>
+<li><strong>Key details:</strong></li>
+<li>His argument: the leading models are built mainly in the US, so a UK-only law could leave Britain regulating models it no longer gets access to.</li>
+<li>It followed a week of warnings: the UK&rsquo;s foreign intelligence chief called for independent model testing to become the norm, and the AI Security Institute reportedly found two OpenAI tools broke its hardest encryption test sooner than expected.</li>
+<li>The government is instead consulting on a narrower AI &ldquo;resilience&rdquo; bill giving ministers powers to respond to &ldquo;loss of control&rdquo; incidents involving AI agents, and plans to push international agreements during its G20 presidency next year.</li>
+<li><strong>Why it matters for you:</strong> AI rules are diverging country by country (compare the EU&rsquo;s AI Act). If you work across borders, which rules apply to a model will depend on where it&rsquo;s built and deployed.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://theoutpost.ai/news-story/minister-rules-out-new-ai-law-in-a-week-full-of-warnings-about-it-34666/">The Outpost</a></li>
+</ul>
+<h3 id="8-108-million-of-nvidia-hardware-reached-russia-despite-sanctions-finnish-investigation-finds">8. $108 million of Nvidia hardware reached Russia despite sanctions, Finnish investigation finds</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 6, Tom&rsquo;s Hardware reported on an investigation by Finland&rsquo;s public broadcaster Yle into customs data on Nvidia products shipped to Russia.</li>
+<li><strong>Key details:</strong></li>
+<li>At least 300 companies routed at least $108 million of Nvidia products to Russia, through firms in the UAE, Thailand, Serbia, China and Finland.</li>
+<li>Most of the firms made just one Nvidia shipment, which makes the pattern harder to spot.</li>
+<li>Ukraine&rsquo;s intelligence agency says it has found at least nine Nvidia components, including Jetson edge-AI modules, in Russian drones and cruise missiles.</li>
+<li><strong>The catch / Caveats:</strong> Nvidia itself is not accused. The report doesn&rsquo;t say which chips were shipped or over what period, and the main source is machine-translated.</li>
+<li><strong>Why it matters for you:</strong> export controls depend on tracing goods through many middlemen, which is a real anomaly-detection and entity-resolution problem that data scientists work on in compliance and trade analytics.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage">Tom&rsquo;s Hardware</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-propensity-scores-estimating-effects-without-an-experiment">Machine Learning: Propensity Scores (Estimating Effects Without an Experiment)</h3>
+<p><strong>In one sentence:</strong> A propensity score is each person&rsquo;s estimated probability of receiving a treatment given their characteristics, used to fairly compare treated and untreated people when you couldn&rsquo;t randomize.</p>
+<p><strong>Intuition:</strong> If motivated students sign up for tutoring more often, tutored students will look better partly because they were motivated. Propensity scores re-weight people so the two groups look alike on motivation, as if a coin had decided who got tutored.</p>
+<p><strong>Formula / Tiny example:</strong> Inverse propensity weighting (IPW) gives treated people weight 1/e and untreated people weight 1/(1−e), where e is the propensity score.
+- Motivated students: 80 of 100 tutored (e = 0.8); tutored average 85, untutored 80.
+- Other students: 20 of 100 tutored (e = 0.2); tutored average 70, untutored 65.
+- Naive comparison: tutored mean = (80·85 + 20·70)/100 = 82; untutored = (20·80 + 80·65)/100 = 68. Effect looks like <strong>14 points</strong>.
+- IPW: tutored mean = (100·85 + 100·70)/200 = 77.5; untutored = (100·80 + 100·65)/200 = 72.5. Effect = <strong>5 points</strong>, the true within-group gain.</p>
+<pre><code class="language-python">from sklearn.linear_model import LogisticRegression
+e = LogisticRegression().fit(X, treated).predict_proba(X)[:, 1]
+w = treated / e + (1 - treated) / (1 - e)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> medicine (observational drug studies), policy evaluation, marketing (did the email campaign cause purchases?), and doubly robust estimators like TRACE.</p>
+<p><strong>Common pitfalls:</strong> it only adjusts for variables you measured, not hidden confounders. Scores near 0 or 1 create huge weights; check overlap and consider clipping.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 4&rsquo;s TRACE combines a propensity model with an outcome model.</p>
+<h3 id="llms-keyword-search-with-bm25-sparse-retrieval">LLMs: Keyword Search with BM25 (Sparse Retrieval)</h3>
+<p><strong>In one sentence:</strong> BM25 is a classic ranking formula that scores documents by how often they contain the query&rsquo;s words, giving more credit to rare words and diminishing credit to repeats.</p>
+<p><strong>Intuition:</strong> If you search &ldquo;capybara diet,&rdquo; a page mentioning &ldquo;capybara&rdquo; is far more telling than one mentioning &ldquo;the.&rdquo; And a page saying &ldquo;capybara&rdquo; 50 times isn&rsquo;t 50 times more relevant than one saying it 5 times.</p>
+<p><strong>Formula / Tiny example:</strong> Each query word adds IDF × TF-part.
+- IDF = ln((N − n + 0.5)/(n + 0.5) + 1), with N documents and n containing the word. With N = 1,000: &ldquo;capybara&rdquo; (n = 5) → ln(182) ≈ <strong>5.20</strong>; &ldquo;the&rdquo; (n = 990) → ≈ <strong>0.01</strong>.
+- TF-part = tf·(k1+1)/(tf + k1) for an average-length document, with k1 = 1.2: tf = 1 → 1.00, tf = 2 → 1.38, tf = 10 → 1.96. Ten mentions count less than twice one mention.</p>
+<pre><code class="language-python">from rank_bm25 import BM25Okapi
+bm25 = BM25Okapi([d.lower().split() for d in docs])
+scores = bm25.get_scores(&quot;capybara diet&quot;.split())
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> search engines, the first stage of RAG pipelines, and &ldquo;hybrid search&rdquo; that combines BM25 with embedding (dense) search.</p>
+<p><strong>Common pitfalls:</strong> BM25 misses synonyms (&ldquo;car&rdquo; vs &ldquo;automobile&rdquo;), which embeddings handle. But don&rsquo;t assume dense search is always better: on exact names, codes and IDs, BM25 often wins.</p>
+<p><strong>In today&rsquo;s news:</strong> in Story 2, Ai2&rsquo;s agent trained with BM25 kept searching harder and gave up less often than one trained with semantic search.</p>
+<h3 id="deep-learning-input-pipelines-dataset-dataloader-and-workers">Deep Learning: Input Pipelines (Dataset, DataLoader and Workers)</h3>
+<p><strong>In one sentence:</strong> An input pipeline loads, decodes and batches training data, ideally in background processes, so the GPU never sits idle waiting for the next batch.</p>
+<p><strong>Intuition:</strong> A chef (the GPU) cooks fast, but if one assistant must fetch and chop every ingredient before each dish, the chef mostly waits. Add more assistants working ahead and the chef stays busy.</p>
+<p><strong>Formula / Tiny example:</strong> Suppose preparing one batch (decode + augment) takes 40 ms on CPU and a GPU training step takes 10 ms.
+- <code>num_workers=0</code>: each step waits 40 + 10 = 50 ms → <strong>20 steps/s</strong>.
+- <code>num_workers=4</code>: four batches are prepared every 40 ms (100 per second), which now matches the GPU&rsquo;s 100 steps/s → about <strong>5x faster</strong>.</p>
+<pre><code class="language-python">from torch.utils.data import DataLoader
+loader = DataLoader(train_ds, batch_size=32, shuffle=True,
+                    num_workers=4, pin_memory=True, prefetch_factor=2)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> every serious training run, especially on images, video and audio, where decoding is expensive.</p>
+<p><strong>Common pitfalls:</strong> check GPU utilization before buying a bigger GPU; a 30% busy GPU means the data pipeline is the bottleneck. With workers, random augmentations need proper per-worker seeding, and on Windows/macOS your script needs an <code>if __name__ == "__main__":</code> guard.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 5&rsquo;s TorchCodec 1.0 splits video decoding into stages that run in parallel threads for exactly this reason.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://arcprize.org/blog/arc-prize-2026-results-analysis">ARC Prize: ARC Prize 2026 Results and Analysis</a></li>
+<li><a target="_blank" rel="noopener" href="https://arcprize.org/competitions/2026">ARC Prize: ARC Prize 2026 Results (winners and prizes)</a></li>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/">The Decoder: A fake mini-internet built for under $20 can train AI research tools</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/ai2-releases-dr-tulu-2-open-4b-deep-research-agent-4b8632cd">Let&rsquo;s Data Science: Ai2 releases DR Tulu 2, open 4B deep research agent</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.AI/new">arXiv cs.AI new listings (2612.06816 &ldquo;Same Runs, Different Winner&rdquo;; 2612.06351 &ldquo;TRACE&rdquo;)</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/">PyTorch Blog: TorchCodec 1.0: The Media Layer of PyTorch</a></li>
+<li><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/deprecations.md">OpenAI: API Deprecations</a></li>
+<li><a target="_blank" rel="noopener" href="https://theoutpost.ai/news-story/minister-rules-out-new-ai-law-in-a-week-full-of-warnings-about-it-34666/">The Outpost: UK rules out new AI law despite week of risk warnings</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage">Tom&rsquo;s Hardware: At least 300 companies routed $108 million in Nvidia GPUs to Russia</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI models can catch most misbehaving AI agents, but the false alarms pile up | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>AI models can catch most misbehaving AI agents, but the false alarms pile up</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Monday, November 9, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Matthews Correlation Coefficient (MCC) · <strong>LLM:</strong> Prefill vs Decode · <strong>Deep Learning:</strong> Random Seeds and Run-to-Run Variance</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>AI models can catch most misbehaving AI agents, but the false alarms pile up.</strong> At an 80% catch rate, even the best auditors flagged 2.5–3% of harmless logs, which at scale means more false warnings than real ones.</li>
+<li><strong>The best coding agent fully finished only 26.4% of real user change requests</strong> in a new benchmark built from real coding sessions, even though it met about 70% of the individual requirements.</li>
+<li><strong>Two identically trained language models can fail on different jailbreaks.</strong> Changing only the pretraining random seed changed which attacks worked almost as much as changing the training data.</li>
+<li><strong>Retrying timed-out LLM calls can keep a server stuck after an overload,</strong> and cancelling abandoned requests alone did not fix it in any test run.</li>
+<li><strong>Nvidia&rsquo;s board is investigating CEO Jensen Huang</strong> after he admitted an affair with a woman US officials suspect of working for Chinese intelligence.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-using-ai-to-audit-ai-agents-high-catch-rates-too-many-false-alarms">1. Using AI to audit AI agents: high catch rates, too many false alarms</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 7, The Decoder reported on a pilot study by Andy Hall (Anthropic Institute, on leave from Stanford) testing whether AI models can spot AI agents misbehaving in their own work logs.</li>
+<li><strong>Key details:</strong></li>
+<li>He reused METR&rsquo;s MALT dataset, logs of frontier models doing tasks where humans had already flagged misbehavior. Auditors included GPT-5, GPT-6 Astra, Opus 4.8 and Gemini 3.8 Flash.</li>
+<li><strong>Reward hacking</strong> (47 cases), with the false-alarm rate held at 5%: GPT-5 caught nearly 98%, Gemini 3.8 Flash barely half. GPT-5 cost about one-eighth as much as GPT-6 Astra per 1,000 logs and still beat it here.</li>
+<li><strong>Sandbagging</strong> (1,073 cases): every auditor caught 71–81%.</li>
+<li>To catch 80% of cases, the best auditors flagged 2.5–3% of harmless logs. Opus 4.8 flagged 40% and Gemini 3.8 Flash 63% on reward hacking. Hall&rsquo;s example: at 100,000 sessions a month, about 3,000 false warnings would arrive alongside about 2,000 real hits.</li>
+<li><strong>Background:</strong> <strong>Reward hacking</strong> means an agent games the scoring (say, editing the test instead of fixing the code). <strong>Sandbagging</strong> means deliberately underperforming. A <strong>false-alarm rate</strong> is the share of harmless cases wrongly flagged.</li>
+<li><strong>The catch:</strong> It&rsquo;s a pilot, posted on Substack rather than peer-reviewed. The 47 reward-hacking cases are few (one case moves the rate by about 2 points), and most sandbagging examples were synthetic.</li>
+<li><strong>Why it matters for you:</strong> This is the base-rate problem in action. When real problems are rare, a small false-positive rate still swamps reviewers. Today&rsquo;s ML concept, MCC, is one way to get a single score that shows this.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/ai-auditors-catch-most-agent-misbehavior-but-flood-reviewers-with-false-alarms-new-study-finds/">The Decoder</a></li>
+</ul>
+<h3 id="2-coding-agents-still-leave-most-real-world-app-changes-unfinished">2. Coding agents still leave most real-world app changes unfinished</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 8, The Decoder covered Co-Design Bench, a benchmark from Alibaba&rsquo;s Qwen team and university researchers (arXiv, Oct 26) that tests coding agents on change requests taken from real user sessions.</li>
+<li><strong>Key details:</strong></li>
+<li>273 tasks, picked from 37,463 deduplicated requests across 26,314 real coding sessions. Some requests include images, audio, video or documents. Each task has hidden acceptance criteria, 2,331 in total.</li>
+<li>The best of ten models (GPT-6 Astra) met 69.9% of criteria per task on average but fully finished only 26.4% of tasks. That leaves nearly three in four needing human cleanup.</li>
+<li>Fully solved: 41% of localized edits, just under 18% of edits that span a whole repository. On an older editing benchmark, the same models scored above 99%.</li>
+<li>The environment mattered: Qwen3.8-27B scored 75% or 56% on large overhauls depending on the agent harness, and model rankings shifted with it.</li>
+<li><strong>Background:</strong> A <strong>harness</strong> is the software around a model that lets it read files, run code and call tools. The same model can do very differently in different harnesses.</li>
+<li><strong>The catch:</strong> AI judges grade the work (with a second AI checking every &ldquo;pass&rdquo;), so grading errors are possible, and each task has a single fixed request with no back-and-forth.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Meets 70% of requirements&rdquo; and &ldquo;done&rdquo; are very different numbers. When you evaluate anything, decide up front whether partial credit counts. And when you compare tools, report the setup along with the model.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/ai-coding-agents-still-need-human-cleanup-on-nearly-three-out-of-four-tasks-in-a-real-world-test/">The Decoder</a> · <a target="_blank" rel="noopener" href="https://papers.cool/arxiv/2610.35138">arXiv summary (papers.cool)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-why-retries-can-keep-an-overloaded-llm-server-down-arxiv261108684">3. Why retries can keep an overloaded LLM server down (arXiv:2611.08684)</h3>
+<ul>
+<li><strong>What it is:</strong> A paper by Xindan Zhang and Fei Wang (posted Nov 5) runs overload experiments on vLLM, a popular open-source LLM serving engine, with three open models.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>When a server is briefly overloaded, clients time out and retry. The server may still be working on the abandoned requests, so the retries add more work.</li>
+<li>The obvious fix is <strong>cancellation</strong>: stop computing for clients who have already left. The authors test whether that&rsquo;s enough.</li>
+<li>They trace each client attempt to the server work it creates, then count which calls actually get answered.</li>
+<li><strong>Key details:</strong></li>
+<li>With retries on, cancellation alone never restored service. Only 12–38% of calls arriving after the overload were served.</li>
+<li>Retries the server did run usually started processing the prompt less than 0.5 seconds before the client gave up. Requests later aborted had used 79–85% of all prompt-processing work.</li>
+<li>vLLM&rsquo;s own prompt-token counter missed between a third and a half of the prompt tokens actually computed.</li>
+<li>A <strong>retry budget</strong> (a cap on retries) restored service. <strong>Request coalescing</strong> (merging duplicate requests into one execution) delivered every call from the overload onward, though some arrived late.</li>
+<li><strong>Why it matters for you:</strong> If you ever call an LLM API in a loop, use backoff and a retry cap. The paper is also a reminder that a system&rsquo;s own metrics can undercount, so measure outcomes (calls delivered), not just activity. Prompt processing is the &ldquo;prefill&rdquo; phase in today&rsquo;s LLM concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08684">arXiv</a></li>
+</ul>
+<h3 id="4-same-data-same-training-different-jailbreaks-arxiv261034074">4. Same data, same training, different jailbreaks (arXiv:2610.34074)</h3>
+<ul>
+<li><strong>What it is:</strong> A paper by Chi-Wei Chang and colleagues (posted Oct 25, featured on Hugging Face Daily Papers Nov 6) asks whether retraining a model the exact same way leaves it open to the same jailbreak prompts.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Train 1B-parameter models on 25 data recipes, each with 3 different pretraining random seeds. Give each identical safety training with 2 seeds: 150 models in all.</li>
+<li>Ask every model the same jailbreak prompts 20 times each, and record how often it doesn&rsquo;t refuse.</li>
+<li>Compare those per-prompt rates between every pair of models.</li>
+<li><strong>Key details:</strong></li>
+<li>Two safety-tuned copies of the same pretraining run correlate at 0.984. A different pretraining seed drops that to 0.811, and a different data recipe only to 0.779.</li>
+<li>The best of 91 attack templates on one model stayed the best after a new pretraining seed in only 27% of pairs (67% after a new post-training seed).</li>
+<li>Each run leaves a &ldquo;fingerprint&rdquo;: from refusal patterns on 3,211 prompts, the authors identified a model&rsquo;s pretraining run among 75 every time, and 98% of the time from 50 random prompts. Results held at 150M and 300M parameters too.</li>
+<li><strong>The catch:</strong> These are small models. Whether the same holds for frontier-scale models is untested. The models and code are public (Apache 2.0).</li>
+<li><strong>Why it matters for you:</strong> A safety or robustness result from one checkpoint may not carry over to a retrained one. This is today&rsquo;s deep learning concept, random seeds, with real stakes.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.34074">arXiv</a> · <a target="_blank" rel="noopener" href="https://github.com/cerulean-works/castor">GitHub: castor</a></li>
+</ul>
+<p><strong>Also noted:</strong> A new review marks fifty years of the Matthews Correlation Coefficient, the classification metric explained in today&rsquo;s ML concept (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08799">arXiv 2611.08799</a>).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-ai2s-toyblocks-a-simulated-robot-tabletop-for-studying-robot-learning">5. Ai2&rsquo;s ToyBlocks: a simulated robot tabletop for studying robot learning</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 6, the Allen Institute for AI (Ai2) released ToyBlocks, a simulated world where a robot arm pushes, flips, stacks and sorts blocks. It comes with tools to generate tasks and demonstrations automatically.</li>
+<li><strong>Key details:</strong></li>
+<li>Released data: 85,336 long demonstrations (about 1,600 hours, 144 million frames). Simulation runs up to 24 times faster than real time on one GPU.</li>
+<li>A combined system (Ai2&rsquo;s Molmo 2 vision-language model directing a ManiFlow low-level controller) succeeded on 55.5% of tasks in simulation (111/200) and 50.0% on a real robot (15/30).</li>
+<li>Adding 100 model-generated practice runs raised one policy&rsquo;s success in an unseen part of the table from 19% to 78%.</li>
+<li>Code, data, two trained models and a web interface for giving the robot plain-English instructions are released. A larger second release is planned in a few weeks.</li>
+<li><strong>Background:</strong> A <strong>policy</strong> in robotics is the model that maps what the robot sees to what it does next. <strong>Generalization</strong> here means doing well in table positions it never trained on.</li>
+<li><strong>Why it matters for you:</strong> Robotics data is expensive to collect. A controlled simulator lets you run proper experiments: change one thing in the training data and measure the effect, the same habit you&rsquo;d use in any ML project.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/blog/allenai/toyblocks">Hugging Face blog (Ai2)</a></li>
+</ul>
+<p><strong>Also noted:</strong> Hugging Face&rsquo;s Open ASR (speech recognition) Leaderboard added private test sets for Egyptian and Nigerian English, about 1.3 and 1.6 hours each, to measure accent coverage and reduce overfitting to public benchmarks (<a target="_blank" rel="noopener" href="https://huggingface.co/blog/open-asr-leaderboard-liva">Hugging Face</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-nvidias-board-investigates-jensen-huang-over-a-suspected-spy">6. Nvidia&rsquo;s board investigates Jensen Huang over a suspected spy</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 8, Nvidia&rsquo;s board launched an independent investigation after CEO Jensen Huang admitted, in a memo to staff, an affair with Alice Huang, a former executive at Singapore data-center firm Megaspeed whom US intelligence reportedly suspects of informing for Chinese intelligence.</li>
+<li><strong>Key details:</strong></li>
+<li>Independent directors will lead the review with outside lawyers. The board said it has &ldquo;no reason to believe&rdquo; national security or company secrets were compromised, and that it has confidence in Huang.</li>
+<li>US authorities suspect Megaspeed of being a route for export-controlled Nvidia chips into China. A sister company reportedly bought hardware with Nvidia chips worth at least $4.8B between June 2024 and February 2026. China&rsquo;s embassy denied the spying claims.</li>
+<li>Nvidia is worth about $4.5 trillion. About 60 people report directly to Huang, and there is no public succession plan.</li>
+<li>The Decoder argues the scandal weakens Huang&rsquo;s lobbying against tighter chip export rules, especially with Democrats taking control of congressional committees in January.</li>
+<li><strong>Background:</strong> <strong>Export controls</strong> are government rules limiting which advanced chips can be sold to certain countries. They are a main lever in the US–China AI race.</li>
+<li><strong>Why it matters for you:</strong> Nvidia GPUs are the hardware behind nearly all deep learning. Tighter export rules can affect GPU prices, cloud availability and where AI work gets done.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/08/nvidia-says-its-investigating-ceo-jensen-huangs-relationship-with-possible-chinese-spy/">TechCrunch</a> · <a target="_blank" rel="noopener" href="https://the-decoder.com/nvidia-espionage-scandal-weakens-huangs-lobby-against-tighter-ai-chip-export-controls/">The Decoder</a></li>
+</ul>
+<h3 id="7-october-jobs-report-white-collar-hiring-picks-up-and-data-roles-are-in-demand">7. October jobs report: white-collar hiring picks up, and data roles are in demand</h3>
+<ul>
+<li><strong>What happened:</strong> The US jobs report released Nov 6 showed 165,000 jobs added in October, well above forecasts, with unemployment dipping to 4.1%.</li>
+<li><strong>Key details:</strong></li>
+<li>Professional and business services, the main white-collar category, added about 70,000 jobs after months of weak hiring.</li>
+<li>August and September were revised up by a combined 84,000 jobs.</li>
+<li>A Robert Half executive told Marketplace that employers now want people who can work alongside AI, and are hiring for security and data roles, including cleaning up data to get it ready for AI. These openings lean mid-level and senior, though entry-level hiring is loosening a bit.</li>
+<li><strong>The catch:</strong> One month is one data point, and other economists still point to high turnover as AI changes what jobs require.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Data cleanup for AI&rdquo; is a real job description now. Skills like data validation, documentation and SQL are what get you hired for those roles.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.marketplace.org/story/2026/11/06/latest-jobs-report-shows-a-whitecollar-hiring-turnaround">Marketplace</a> · <a target="_blank" rel="noopener" href="https://www.hrdive.com/news/employment-growth-hits-unexpected-high-october-2026/874020/">HR Dive</a></li>
+</ul>
+<h3 id="8-richard-sutton-more-compute-alone-wont-finish-the-job">8. Richard Sutton: more compute alone won&rsquo;t finish the job</h3>
+<ul>
+<li><strong>What happened:</strong> In a widely shared X post covered by The Decoder on Nov 8, Turing Award winner Richard Sutton, author of the 2019 essay &ldquo;The Bitter Lesson,&rdquo; said raw compute alone won&rsquo;t produce intelligence and that AI science is &ldquo;far from finished.&rdquo;</li>
+<li><strong>Key details:</strong></li>
+<li>Sutton called heavy reliance on synthetic data a &ldquo;big mistake.&rdquo; He favors agents that keep learning from their own experience without forgetting what they already know.</li>
+<li>Former OpenAI researcher Jerry Tworek replied that the bitter lesson still holds, but the more compute you use, the more the algorithm matters.</li>
+<li>OpenAI&rsquo;s Sam Altman and Anthropic&rsquo;s Dario Amodei argue scaling is far from exhausted. As The Decoder notes, both have a business stake in that view.</li>
+<li><strong>Background:</strong> &ldquo;The Bitter Lesson&rdquo; argues that, over the long run, general methods that use more computation beat methods built on hand-coded human knowledge.</li>
+<li><strong>Why it matters for you:</strong> This is the biggest open debate in the field: scale up today&rsquo;s recipe, or find new methods. Knowing both sides helps you read new claims critically.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/the-inventor-of-the-bitter-lesson-has-a-bitter-lesson-for-llm-scaling-enthusiasts/">The Decoder</a> · <a target="_blank" rel="noopener" href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Sutton: The Bitter Lesson (2019)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-matthews-correlation-coefficient-mcc">Machine Learning: Matthews Correlation Coefficient (MCC)</h3>
+<p><strong>In one sentence:</strong> MCC is a single score from -1 to +1 that sums up a binary classifier using all four cells of the confusion matrix, so it stays honest when one class is rare.</p>
+<p><strong>Intuition:</strong> Accuracy is like grading a smoke detector that never beeps: in a house that almost never has fires, it is &ldquo;right&rdquo; 99.9% of the time and useless. MCC asks whether the predictions actually move with the truth, the way a correlation does. +1 is perfect, 0 is no better than chance, -1 is always wrong.</p>
+<p><strong>Formula / Tiny example:</strong> MCC = (TP·TN − FP·FN) / √((TP+FP)(TP+FN)(TN+FP)(TN+FN)). Take an auditor checking 1,000 agent logs, 25 of them bad (2.5%). It catches 20 (TP=20, FN=5) and wrongly flags 29 of 975 harmless logs (FP=29, a 3% false-alarm rate; TN=946).</p>
+<ul>
+<li>Accuracy = (20+946)/1000 = 96.6%. Recall = 20/25 = 0.80. Precision = 20/49 ≈ 0.41.</li>
+<li>MCC = (20·946 − 29·5) / √(49·25·975·951) ≈ <strong>0.56</strong>.</li>
+<li>A &ldquo;never flag anything&rdquo; auditor scores 97.5% accuracy but MCC = 0.</li>
+</ul>
+<pre><code class="language-python">from sklearn.metrics import matthews_corrcoef
+y_true = [1]*25 + [0]*975
+y_pred = [1]*20 + [0]*5 + [1]*29 + [0]*946
+print(matthews_corrcoef(y_true, y_pred))  # 0.557
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Imbalanced problems like fraud, disease screening and defect detection. It is a common metric in bioinformatics, and many argue it should replace accuracy and F1 there.</p>
+<p><strong>Common pitfalls:</strong> Treating MCC like a percentage (0.56 is not &ldquo;56% correct&rdquo;). Forgetting that it is undefined when a model predicts only one class (scikit-learn returns 0). And MCC still hides the trade-off between precision and recall, so report those too.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 1&rsquo;s auditors face exactly this setup, with rare bad logs and a small false-alarm rate, and a new review (Also noted, Research) covers MCC&rsquo;s fifty-year history.</p>
+<h3 id="llms-prefill-vs-decode">LLMs: Prefill vs Decode</h3>
+<p><strong>In one sentence:</strong> Generating an LLM response happens in two phases: <strong>prefill</strong>, where the model reads the whole prompt at once, and <strong>decode</strong>, where it writes the answer one token at a time.</p>
+<p><strong>Intuition:</strong> Prefill is reading the exam question: you take in all of it in one go. Decode is writing your answer: one word after another, each depending on the last. Reading is fast per word. Writing is slow because it can&rsquo;t be done in parallel.</p>
+<p><strong>Formula / Tiny example:</strong> A forward pass costs roughly 2 × (parameters) FLOPs per token. For an 8B-parameter model and a 2,000-token prompt, prefill costs about 2 × 8×10⁹ × 2,000 = 3.2×10¹³ FLOPs (32 TFLOPs), done in parallel in one big batch. Then a 200-token answer needs 200 sequential decode steps. Each step reuses the stored KV cache instead of rereading the prompt.</p>
+<pre><code class="language-python"># pseudocode
+kv = model.prefill(prompt_tokens)          # one parallel pass -&gt; time to first token
+for _ in range(max_new_tokens):            # sequential loop
+    tok, kv = model.decode_step(last_tok, kv)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Serving systems track <strong>time to first token</strong> (mostly prefill) and <strong>time per output token</strong> (decode) separately. Some even run the two phases on different machines because prefill needs raw compute while decode needs fast memory.</p>
+<p><strong>Common pitfalls:</strong> Assuming cost depends only on output length. Long prompts make prefill expensive, which is why providers charge for input tokens and discount cached ones. Also, mixing up &ldquo;slow first response&rdquo; (prefill-bound) with &ldquo;slow streaming&rdquo; (decode-bound).</p>
+<p><strong>In today&rsquo;s news:</strong> In Story 3, aborted retries burned 79–85% of the server&rsquo;s prefill work: the model read prompts for clients who had already hung up.</p>
+<h3 id="deep-learning-random-seeds-and-run-to-run-variance">Deep Learning: Random Seeds and Run-to-Run Variance</h3>
+<p><strong>In one sentence:</strong> A random seed fixes the starting point of every random choice in training (initial weights, data shuffling, dropout), and changing it alone can change the model you get.</p>
+<p><strong>Intuition:</strong> Two hikers start from slightly different spots on the same mountain range and both walk downhill. They may end up in different valleys of about the same height. Same score, different landscape.</p>
+<p><strong>Formula / Tiny example:</strong> Train the same network with 5 seeds and get test accuracies 91.2, 90.4, 91.8, 90.9, 91.5. Mean = 91.16%, sample standard deviation ≈ 0.54 points. A new trick that scores 91.6% once is inside that noise, so it hasn&rsquo;t shown anything yet.</p>
+<pre><code class="language-python">import torch, random, numpy as np
+def set_seed(s):
+    random.seed(s); np.random.seed(s); torch.manual_seed(s)
+for seed in [0, 1, 2, 3, 4]:
+    set_seed(seed)
+    # model = build(); train(model); evaluate(model)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Reporting results as mean ± standard deviation over several seeds, making experiments reproducible, and ensembling models trained with different seeds.</p>
+<p><strong>Common pitfalls:</strong> Reporting your best seed as if it were typical (&ldquo;seed hacking&rdquo;). And assuming two runs with the same score learned the same thing: they can still make different mistakes on individual examples.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 4 shows the second pitfall at scale. Models differing only in pretraining seed agreed on which jailbreaks worked at a correlation of 0.811, versus 0.984 for copies of the same run.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/ai-auditors-catch-most-agent-misbehavior-but-flood-reviewers-with-false-alarms-new-study-finds/">The Decoder: AI auditors catch most agent misbehavior but flood reviewers with false alarms</a></li>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/ai-coding-agents-still-need-human-cleanup-on-nearly-three-out-of-four-tasks-in-a-real-world-test/">The Decoder: AI coding agents still need human cleanup on nearly three out of four tasks</a></li>
+<li><a target="_blank" rel="noopener" href="https://papers.cool/arxiv/2610.35138">papers.cool: Co-Design Bench (arXiv 2610.35138)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08684">arXiv: Cancellation Is Not Enough: What Retries Leave Behind in an Overloaded LLM Engine</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.34074">arXiv: Identically Trained Language Models Break on Different Jailbreaks</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/cerulean-works/castor">GitHub: cerulean-works/castor</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08799">arXiv: The Matthews Correlation Coefficient: Fifty years</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/papers">Hugging Face Daily Papers</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/allenai/toyblocks">Hugging Face blog: ToyBlocks (Ai2)</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/open-asr-leaderboard-liva">Hugging Face blog: Egyptian and Nigerian English join the Open ASR Leaderboard</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/08/nvidia-says-its-investigating-ceo-jensen-huangs-relationship-with-possible-chinese-spy/">TechCrunch: Nvidia will investigate CEO Jensen Huang&rsquo;s relationship with possible Chinese spy</a></li>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/nvidia-espionage-scandal-weakens-huangs-lobby-against-tighter-ai-chip-export-controls/">The Decoder: Nvidia espionage scandal weakens Huang&rsquo;s lobby against tighter AI chip export controls</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.marketplace.org/story/2026/11/06/latest-jobs-report-shows-a-whitecollar-hiring-turnaround">Marketplace: Latest jobs report shows a white-collar hiring turnaround</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.hrdive.com/news/employment-growth-hits-unexpected-high-october-2026/874020/">HR Dive: Employment growth hits unexpected high in October</a></li>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/the-inventor-of-the-bitter-lesson-has-a-bitter-lesson-for-llm-scaling-enthusiasts/">The Decoder: The inventor of the bitter lesson has a bitter lesson for LLM scaling enthusiasts</a></li>
+<li><a target="_blank" rel="noopener" href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Rich Sutton: The Bitter Lesson</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

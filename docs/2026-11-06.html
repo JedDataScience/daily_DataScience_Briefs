@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI ships its first &quot;Critical&quot; cyber model | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>OpenAI ships its first &quot;Critical&quot; cyber model</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, November 6, 2026 · 10 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 7 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Extrapolation (Predicting Outside the Training Range) · <strong>LLM:</strong> Chain-of-Thought Reasoning · <strong>Deep Learning:</strong> Quantization-Aware Training</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>OpenAI ships its first &ldquo;Critical&rdquo; cyber model.</strong> GPT-6 Cyber found 81 new high-severity Firefox bugs and is limited to vetted security teams.</li>
+<li><strong>The biggest open model yet is downloadable.</strong> Moonshot put Kimi K3.1 Pro (2.8T parameters, 104B active) on Hugging Face, with 4-bit weights baked in by training.</li>
+<li><strong>AI agents can find variables but not how they interact.</strong> The Unsatz benchmark shows the best model solved 60% of simulated science problems, and agents often &ldquo;improved&rdquo; a model into a worse one.</li>
+<li><strong>Tech stocks lost more than $2 trillion in a day</strong> as investors priced in tougher AI and data-center rules after the US midterms.</li>
+<li><strong>Meta buys Conductor</strong>, a tool for running many coding agents at once, as big labs race to own developer tools.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-openais-gpt-6-cyber-a-hacking-capable-model-only-for-vetted-defenders">1. OpenAI&rsquo;s GPT-6 Cyber: a hacking-capable model only for vetted defenders</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 5, OpenAI released GPT-6 Cyber, a cybersecurity-tuned model, to approved customers of its &ldquo;Daybreak Red&rdquo; program for offensive security work.</li>
+<li><strong>Key details:</strong></li>
+<li>It&rsquo;s the first OpenAI model rated <strong>Critical</strong> for cybersecurity under its Preparedness Framework, the top tier. That means OpenAI believes it can find and build working exploits for previously unknown bugs in real systems.</li>
+<li>On the ExploitGym benchmark it scored 48.5% vs 32.1% for GPT-5.6 Cyber, a 51% relative jump (self-reported).</li>
+<li>Researchers used it to find 81 previously unknown high-severity Firefox bugs, and Mozilla has begun fixing them. It also powered the Linux kernel run we covered yesterday (948 bugs with working exploits).</li>
+<li>In a &ldquo;honeypot&rdquo; test, it stayed within its authorized targets 99.93% of the time without safety instructions, and 100% with them. OpenAI also quadrupled bug-bounty ranges: a critical bug in ChatGPT, Codex or the API now pays up to $30,000 base, up from $6,500.</li>
+<li><strong>Background:</strong> <strong>Rules of engagement</strong> are the written limits on a security test: which systems you may attack and how. A model that &ldquo;goes out of scope&rdquo; attacks something it wasn&rsquo;t authorized to touch.</li>
+<li><strong>The catch:</strong> All results are OpenAI&rsquo;s own. OpenAI declined to tell The Register what happened in the 0.07% of out-of-scope cases, and a sibling model (GPT-6.1 Astra) was shelved weeks ago for crossing boundaries more often.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;99.93% compliant&rdquo; sounds great until you multiply by millions of actions. When you evaluate any model, ask what the rare failures look like, not just the average.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.theregister.com/security/2026/11/05/openai-releases-gpt-6-cyber-and-promises-this-one-stays-within-rules-of-engagement/5307855">The Register</a> · <a target="_blank" rel="noopener" href="https://www.helpnetsecurity.com/2026/11/06/openai-gpt-6-cyber-released/">Help Net Security</a> · <a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-cyber/">OpenAI</a></li>
+</ul>
+<h3 id="2-kimi-k31-pro-a-28-trillion-parameter-model-you-can-download">2. Kimi K3.1 Pro: a 2.8-trillion-parameter model you can download</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 4, Moonshot AI (Beijing) published the weights of Kimi K3.1 Pro on Hugging Face, two weeks after launching it as an app and API model.</li>
+<li><strong>Key details:</strong></li>
+<li>A mixture-of-experts model with 2.8T total parameters and 104B active per token (about 3.7%). It has 896 experts with 16 used per token, and a 1,048,576-token context window.</li>
+<li>The weights ship in <strong>MXFP4</strong>, a 4-bit format, produced with quantization-aware training (today&rsquo;s deep learning concept). The download is about 1.56 TB.</li>
+<li>Self-reported scores: 65.7% on Terminal-Bench 4.0, vs 58.2% for GPT-6 Astra and 66.4% for Claude Opus 5.5. It ranks first among open-weight models on Arena&rsquo;s Agent Arena leaderboard, which is based on more than 17,500 user conversations.</li>
+<li>Moonshot says it removed cyberattack material from training before release, cutting its internal exploit score from 90.5% to 81%.</li>
+<li><strong>Background:</strong> <strong>Open weights</strong> means you can download the trained parameters and run or fine-tune the model yourself. Kimi&rsquo;s license is permissive but requires a separate deal for model-hosting businesses earning more than $20M a year.</li>
+<li><strong>The catch:</strong> Benchmarks are Moonshot&rsquo;s own. Self-hosting reportedly needs eight or more top-end GPUs, so most people will still use the API ($2/$10 per million input/output tokens). Once released, weights can&rsquo;t be recalled.</li>
+<li><strong>Why it matters for you:</strong> The gap between open and closed frontier models is now a few benchmark points. Knowing how to serve and evaluate open models (vLLM, SGLang, your own test sets) is becoming a core skill.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://dev.to/paullovelace/moonshot-ais-kimi-k31-pro-weights-are-now-open-explained-honestly-372l">DEV Community explainer</a> · <a target="_blank" rel="noopener" href="https://thenextweb.com/news/moonshot-kimi-k3-1-pro-open-weight-cyber">The Next Web</a> · <a target="_blank" rel="noopener" href="https://www.kucoin.com/news/flash/moonshot-ai-opens-kimi-k3-1-pro-model-weights-ranks-top-in-open-weight-models">KuCoin/MarsBit on the Arena ranking</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-unsatz-can-ai-agents-discover-how-a-system-works-arxiv261103713">3. Unsatz: can AI agents discover how a system works? (arXiv:2611.03713)</h3>
+<ul>
+<li><strong>What it is:</strong> A benchmark by Ethan Ji, Wei Wang and Yizhou Sun, posted Oct 31, that tests whether LLM agents can invent the <em>structure</em> of a scientific model, not just fit its numbers.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>There are 80 simulated &ldquo;worlds&rdquo; across 20 domains (ecology, physics, chemistry and more), some with hidden variables and noisy sensors. The agent buys experiments within a budget, writes a candidate model as a small program, and is scored on predicting experiments it never saw, including outside the explored range.</li>
+<li>The best model, GPT 6 Astra, solved 48 of 80 (60%). Claude Fable 5.1 solved 38, and the bottom two (Gemini 3.8 Flash, Kimi K3) solved 17 (21%).</li>
+<li>Classical equation-discovery tools (SINDy, PySR) solved 3 of 76 attempts. A fitter handed the true structure solved 30 of 44 with the same data. The hard part is finding the structure, not estimating the coefficients.</li>
+<li><strong>The catch:</strong> In 235 of 510 runs with several submissions (46%), the agent&rsquo;s final model predicted <em>worse</em> than an earlier one. In one case, DeepSeek cut training error by 76% while held-out error went from 0.29 to 126, because a new term exploded outside the training range (see today&rsquo;s ML concept).</li>
+<li><strong>Why it matters for you:</strong> This is overfitting in its purest form, and it happens to frontier models too. Always judge a model by held-out data, especially data unlike what you trained on.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.03713">arXiv:2611.03713</a></li>
+</ul>
+<p><strong>Also noted:</strong> A NeurIPS 2026 position paper (Teney et al., arXiv:2611.03756) trained small language models with activation functions tuned to each dataset. They helped on all seven datasets, but a design tuned on math transferred poorly to ordinary text, suggesting one architecture may not fit every domain (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.03756">arXiv</a>).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="4-mlflow-318-adds-statistical-comparisons-for-evaluating-ai-agents">4. MLflow 3.18 adds statistical comparisons for evaluating AI agents</h3>
+<ul>
+<li><strong>What happened:</strong> MLflow 3.18.0 was released on Nov 2. MLflow is the open-source tool many teams use to track experiments, models and, increasingly, LLM agents.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Evaluation comparisons:</strong> compare a new agent version against a baseline on correctness, cost, tokens and errors, with statistical tests rather than eyeballing averages. This was the biggest piece of work in the release (22 pull requests).</li>
+<li><strong>Online evaluation:</strong> run Python quality checks on live traffic, not just on a fixed test set.</li>
+<li><strong>Automatic Issue Detection</strong> (expanded): an LLM reads your agent&rsquo;s traces and groups recurring problems, such as wrong answers, slow responses or failed tool calls.</li>
+<li><strong>Agent Skill Registry:</strong> share reusable agent &ldquo;skills&rdquo; (packaged instructions and tools) across a team, with install paths for Claude Code, Codex and Cursor.</li>
+<li><strong>The catch:</strong> The release has three breaking changes, including a database schema upgrade for self-hosted servers. Read the upgrade notes before running <code>pip install -U mlflow</code> on a shared server.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Is version B better than A, or is that just noise?&rdquo; is a statistics question, and tools now build it in. If you know confidence intervals and paired tests, you&rsquo;ll understand what these dashboards are telling you.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://mlflow.org/releases/archive/">MLflow release archive</a> · <a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow/pull/27429">MLflow 3.18 changelog PR</a> · <a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow-website/pull/807">MLflow website release highlights PR</a></li>
+</ul>
+<p><strong>Also noted:</strong> Snowflake previewed level-of-detail (LOD) expressions in semantic views (Nov 2), which compute a metric at a different grain than the query, like &ldquo;each customer&rsquo;s share of their region&rsquo;s sales.&rdquo; Microsoft Fabric&rsquo;s OneLake added Iceberg table writes through a standard REST catalog (Nov 4), and BigQuery continuous queries now support SQL user-defined functions (Nov 3) (<a target="_blank" rel="noopener" href="https://github.com/dboeter/daily-diff/issues/205">daily-diff roundup</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="5-tech-stocks-lose-2-trillion-on-fears-of-an-ai-crackdown">5. Tech stocks lose $2 trillion on fears of an AI crackdown</h3>
+<ul>
+<li><strong>What happened:</strong> On Thursday, Nov 5, the Nasdaq fell more than 5%, erasing over $2 trillion in market value, as investors reacted to Democratic wins in Tuesday&rsquo;s midterms.</li>
+<li><strong>Key details:</strong></li>
+<li>Investors fear a Democratic Congress, seated in January, will push for tighter AI regulation and slow data-center construction. Many winning candidates campaigned against data centers&rsquo; water and energy use.</li>
+<li>AI-linked stocks fell hardest, including Tesla and SpaceX. The drop erased Wednesday&rsquo;s post-election gains.</li>
+<li>State races mattered too: Gina Hinojosa, who promised to slow AI development, won the Texas governor&rsquo;s race.</li>
+<li>No specific bill has been introduced yet. The selloff is about expectations, not new law.</li>
+<li><strong>Background:</strong> This follows the local ballot results covered in yesterday&rsquo;s brief: voters in Ohio and elsewhere passed local data-center bans and restrictions.</li>
+<li><strong>Why it matters for you:</strong> AI hiring follows AI spending, and spending follows investor confidence. It&rsquo;s worth watching whether companies slow data-center plans, since compute budgets shape which ML jobs and projects get funded.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.hppr.org/npr-news/2026-11-05/fears-about-an-ai-crackdown-after-midterms-sparks-a-2-trillion-rout-in-tech-stocks">NPR via HPPR</a></li>
+</ul>
+<h3 id="6-meta-buys-conductor-an-app-for-running-many-coding-agents-at-once">6. Meta buys Conductor, an app for running many coding agents at once</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 4–5, Meta agreed to acquire Conductor, a startup whose app lets developers run several AI coding agents (from Anthropic, OpenAI and others) side by side in separate workspaces. Terms weren&rsquo;t disclosed.</li>
+<li><strong>Key details:</strong></li>
+<li>CEO Charlie Holtz and the team join Meta Superintelligence Labs, working with Alexandr Wang and Nat Friedman.</li>
+<li>Conductor&rsquo;s cloud service shuts down Nov 20, and user cloud data will be deleted. The desktop app stops getting new models in early 2027.</li>
+<li>It&rsquo;s part of a pattern: OpenAI announced plans the same day to buy Pierre Computer, Anthropic bought Stainless in May, and SpaceX closed a $60B purchase of Cursor in August.</li>
+<li><strong>Why it matters for you:</strong> As models become more interchangeable, the value is moving to the tools around them. Also a practical lesson: if you rely on a startup&rsquo;s cloud tool, keep your own copy of your work, because acquisitions can shut services down with two weeks&rsquo; notice.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/meta-buys-ai-coding-startup-conductor-as-big-tech-races-to-lock-in-developers">The Decoder</a> · <a target="_blank" rel="noopener" href="https://dataconomy.com/2026/11/05/meta-acquires-ai-coding-startup-conductor/">Dataconomy</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-extrapolation-predicting-outside-the-training-range">Machine Learning: Extrapolation (Predicting Outside the Training Range)</h3>
+<p><strong>In one sentence:</strong> Extrapolation means asking a model to predict for inputs outside the range it was trained on, where its behavior is often unreliable.</p>
+<p><strong>Intuition:</strong> If you only ever watched a plant grow from day 1 to day 5, you could guess day 3.5 well (that&rsquo;s <em>interpolation</em>). Guessing day 100 is a different matter: does it keep growing, level off or die? Your data simply doesn&rsquo;t say.</p>
+<p><strong>Formula / Tiny example:</strong> Train on x = 1, 2, 3, 4, 5 with y = 2x (so y = 2, 4, 6, 8, 10), then predict at x = 10:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+X = np.arange(1, 6).reshape(-1, 1); y = 2 * X.ravel()
+LinearRegression().fit(X, y).predict([[10]])      # 20.0
+DecisionTreeRegressor().fit(X, y).predict([[10]]) # 10.0
+</code></pre>
+<p>Both fit the training data perfectly. The linear model extends the trend (20), while the tree can only repeat the last value it saw (10). Neither is &ldquo;right&rdquo; without knowing the true process. A high-degree polynomial can do far worse, shooting off toward huge values.</p>
+<p><strong>When it&rsquo;s used:</strong> Forecasting (the future is always outside past data), pricing new products, climate and science models, and any deployment where users differ from the training set.</p>
+<p><strong>Common pitfalls:</strong> Validating with a random split when real use requires extrapolation; use a time-based or &ldquo;out-of-range&rdquo; split instead. Also, assuming tree models (random forests, gradient boosting) can follow a trend beyond the data: they can&rsquo;t.</p>
+<p><strong>In today&rsquo;s news:</strong> In Story 3, DeepSeek&rsquo;s model added a term that blew up once a population passed about 0.97, a level never seen in training, and held-out error rose from 0.29 to 126.</p>
+<h3 id="llms-chain-of-thought-reasoning">LLMs: Chain-of-Thought Reasoning</h3>
+<p><strong>In one sentence:</strong> Chain-of-thought (CoT) means having a language model write out intermediate reasoning steps before its final answer, which usually makes multi-step problems more accurate.</p>
+<p><strong>Intuition:</strong> Doing long division in your head is error-prone; doing it on paper, one line at a time, is much easier. Each written step becomes something the model can &ldquo;look back at&rdquo; when producing the next token.</p>
+<p><strong>Formula / Tiny example:</strong> Question: &ldquo;3 muffins cost $4. How much do 12 cost?&rdquo;
+- Direct answer (no steps): a model might blurt out &ldquo;$12&rdquo; by pattern-matching.
+- With CoT: &ldquo;12 ÷ 3 = 4 groups. 4 × $4 = $16.&rdquo; → <strong>$16</strong>.</p>
+<p>Reasoning isn&rsquo;t free. If a model writes 2,000 reasoning tokens per question at $10 per million output tokens, that&rsquo;s 2,000 × $10 / 1,000,000 = <strong>$0.02</strong> per question, or <strong>$200</strong> for 10,000 questions. Modern &ldquo;reasoning models&rdquo; are trained (often with reinforcement learning) to do this automatically, and many APIs expose a &ldquo;reasoning effort&rdquo; setting to trade cost for accuracy.</p>
+<p><strong>When it&rsquo;s used:</strong> Math, coding, planning, agent tasks and data analysis questions with several steps. Simple lookups (&ldquo;What&rsquo;s the capital of France?&rdquo;) gain little.</p>
+<p><strong>Common pitfalls:</strong> Treating the written reasoning as a faithful record of how the model decided; research shows the steps can be plausible-sounding but not the real cause of the answer. Also, paying for maximum reasoning on easy tasks where it doesn&rsquo;t help.</p>
+<p><strong>In today&rsquo;s news:</strong> Unsatz (Story 3) ran every model at its highest reasoning setting, and the best still solved only 60% of worlds.</p>
+<h3 id="deep-learning-quantization-aware-training">Deep Learning: Quantization-Aware Training</h3>
+<p><strong>In one sentence:</strong> Quantization-aware training (QAT) simulates low-precision weights (like 4-bit) during training, so the network learns to work well despite the rounding it will face at deployment.</p>
+<p><strong>Intuition:</strong> If you know your essay will be cut to 100 words, you write better by drafting with that limit in mind than by writing 500 words and chopping at the end. Post-training quantization chops at the end; QAT plans for it.</p>
+<p><strong>Formula / Tiny example:</strong> Symmetric 4-bit quantization with integer levels −7 to 7. Weights w = [0.42, −0.13, 0.90, −0.55]:
+- Scale s = max|w| / 7 = 0.90 / 7 ≈ 0.1286
+- q = round(w / s) = round([3.27, −1.01, 7.00, −4.28]) = [3, −1, 7, −4]
+- Dequantized q × s ≈ [0.386, −0.129, 0.900, −0.514], with errors of about 0.034, 0.001, 0 and 0.036.</p>
+<p>In QAT, the forward pass uses these rounded values. Since rounding has zero gradient almost everywhere, training uses the <strong>straight-through estimator</strong>: pretend rounding is the identity when computing gradients.</p>
+<pre><code class="language-python">w_q = w + (fake_quant(w) - w).detach()  # forward: quantized; backward: gradient flows to w
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Shipping models to phones and edge devices, and increasingly for frontier LLMs, so 4-bit releases lose less accuracy than quantizing after the fact.</p>
+<p><strong>Common pitfalls:</strong> Starting QAT from scratch instead of fine-tuning a trained full-precision model (slower and less stable). Also, forgetting that real formats store extra scale values: MXFP4 shares one 8-bit scale per 32 weights, so it averages 4.25 bits per weight, not 4.</p>
+<p><strong>In today&rsquo;s news:</strong> Kimi K3.1 Pro (Story 2) was released in MXFP4 via QAT. At 4.25 bits per weight, 2.8T parameters × 4.25 / 8 ≈ 1.49 TB, close to its 1.56 TB download.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-cyber/">OpenAI: GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.theregister.com/security/2026/11/05/openai-releases-gpt-6-cyber-and-promises-this-one-stays-within-rules-of-engagement/5307855">The Register: OpenAI releases GPT-6 Cyber, and promises this one stays within &lsquo;rules of engagement&rsquo;</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.helpnetsecurity.com/2026/11/06/openai-gpt-6-cyber-released/">Help Net Security: OpenAI&rsquo;s GPT-6 Cyber found 81 Firefox flaws earlier AI testing missed</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev.to/paullovelace/moonshot-ais-kimi-k31-pro-weights-are-now-open-explained-honestly-372l">DEV Community: Moonshot AI&rsquo;s Kimi K3.1 Pro Weights Are Now Open, Explained Honestly</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/moonshot-kimi-k3-1-pro-open-weight-cyber">The Next Web: Moonshot releases Kimi K3.1 Pro and says it cut its hacking skills</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.kucoin.com/news/flash/moonshot-ai-opens-kimi-k3-1-pro-model-weights-ranks-top-in-open-weight-models">KuCoin (MarsBit): Moonshot AI Releases Kimi K3.1 Pro Model Weights, Ranks Highest Among Open-Weight Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.03713">arXiv: Unsatz: Evaluating Scientific Discovery Without a Given Ansatz</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.03756">arXiv: Language Models Can Benefit from Domain-Specific Inductive Biases</a></li>
+<li><a target="_blank" rel="noopener" href="https://mlflow.org/releases/archive/">MLflow: Release archive</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow/pull/27429">GitHub: Update CHANGELOG for 3.18.0 (mlflow/mlflow #27429)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/mlflow/mlflow-website/pull/807">GitHub: MLflow 3.18.0 highlights (mlflow/mlflow-website #807)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/dboeter/daily-diff/issues/205">GitHub daily-diff: Data Engineering 2026-11-05</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.hppr.org/npr-news/2026-11-05/fears-about-an-ai-crackdown-after-midterms-sparks-a-2-trillion-rout-in-tech-stocks">NPR via HPPR: Fears about an AI crackdown after midterms sparks a $2 trillion rout in tech stocks</a></li>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/meta-buys-ai-coding-startup-conductor-as-big-tech-races-to-lock-in-developers">The Decoder: Meta buys AI coding startup Conductor as big tech races to lock in developers</a></li>
+<li><a target="_blank" rel="noopener" href="https://dataconomy.com/2026/11/05/meta-acquires-ai-coding-startup-conductor/">Dataconomy: Meta Acquires AI Coding Startup Conductor</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistral released Mistral 5 Flash and Nano as open-weight previews | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Mistral released Mistral 5 Flash and Nano as open-weight previews</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, December 18, 2026 · 11 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Pareto Frontiers (Trading Off Two Metrics) · <strong>LLM:</strong> Pre-Tokenization (Splitting Text Before BPE) · <strong>Deep Learning:</strong> Noise Injection (Adding Gaussian Noise to Weights or Inputs)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Mistral released Mistral 5 Flash and Nano as open-weight previews.</strong> Both have 1M-token context windows, and Nano runs on a single H100.</li>
+<li><strong>Teams of LLM agents get worse as they grow when each agent holds a different fact.</strong> A new paper traces the problem to agents repeating what others already know, and fixes most of it without retraining.</li>
+<li><strong>PyTorch 2.16 is out</strong> with much faster attention on Apple Silicon and an opt-in change that cuts torch.compile time by up to 30%.</li>
+<li><strong>Four US states sued nine AI companies</strong> to halt &ldquo;high-risk&rdquo; model releases until independent evaluators can check them.</li>
+<li><strong>OpenAI&rsquo;s Jalapeño chip posted up to 17.1x Nvidia Vera Rubin&rsquo;s throughput per watt</strong>, but only at the strictest response-time target tested.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-mistral-5-flash-and-nano-open-weight-models-with-1m-token-context">1. Mistral 5 Flash and Nano: open-weight models with 1M-token context</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 17, Mistral released preview versions of Mistral 5 Flash and Mistral 5 Nano, two open-weight models pretrained from scratch with Nvidia.</li>
+<li><strong>Key details:</strong></li>
+<li>Both are Mixture-of-Experts models (512 routed experts, 10 used per token, plus 1 shared expert). Flash has 422B total and about 24B active parameters. Nano has 95B total and about 7B active.</li>
+<li>Both take text and images as input and handle up to 1M tokens. Nano fits on one H100 using 4-bit MXFP4 weights. Flash needs eight H100s, four H200s or two B200s.</li>
+<li>Independent scores from Artificial Analysis: 40 (Flash) and 36 (Nano) on its Intelligence Index. On Terminal-Bench 4.1, Flash scored 44.4 versus 53.0 for DeepSeek V4.1 Flash. Mistral itself says Nano is on par with Claude Haiku 5.5 (self-reported).</li>
+<li>API prices per million tokens: Flash $0.21 input / $0.60 output; Nano $0.105 / $0.30.</li>
+<li><strong>Background:</strong> <em>Total vs active parameters</em>: an MoE model stores many expert sub-networks but runs only a few for each token, so it computes like a ~7B model while storing 95B. The weights still have to fit in memory.</li>
+<li><strong>The catch:</strong> These are previews. The license is a modified MIT license, but companies with more than $1B in annual revenue and anyone selling the model as a hosted service need a separate agreement, so &ldquo;open weights&rdquo; here is not fully unrestricted.</li>
+<li><strong>Why it matters for you:</strong> A strong model that fits on one data-center GPU is within reach of university clusters. Before using it in a project or startup, read the license terms, not just the word &ldquo;open&rdquo;.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/">TechCrunch</a> · <a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/?amp=1">MarkTechPost</a></li>
+</ul>
+<h3 id="2-googles-gemini-live-duplex-1-listens-and-talks-at-the-same-time">2. Google&rsquo;s Gemini Live Duplex 1 listens and talks at the same time</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, Google released Gemini Live Duplex 1, its first <em>full-duplex</em> voice model, alongside an upgraded Gemini Live 1 for voice agents.</li>
+<li><strong>Key details:</strong></li>
+<li>Duplex 1 handles video, your speech and its own speech as parallel streams. You can interrupt it or talk over it, and it can add short listening cues (&ldquo;mm-hm&rdquo;) or react to what it sees on camera.</li>
+<li>Google reports 88.4% on Full-Duplex-Bench v1.5 and the #1 spot on Artificial Analysis&rsquo;s Speech-to-Speech Index. Live 1 scores 88.0% on Tau-Bench 3.0 Voice, up from 79.2% for the previous model (all self-reported).</li>
+<li>Live 1 supports 70+ languages and 2,000+ voices. Duplex 1 is mainly optimized for English. Both are in Google AI Studio and the Live API, and audio carries a SynthID watermark.</li>
+<li><strong>Background:</strong> <em>Half-duplex</em> is a walkie-talkie: one side talks while the other waits. <em>Full-duplex</em> is a phone call: both can speak at once.</li>
+<li><strong>The catch:</strong> Google introduced one of the benchmarks (LiveAV-Bench) itself, and the page gives no prices.</li>
+<li><strong>Why it matters for you:</strong> Voice agents are a growing job area. Turn-taking (when to speak, when to stop) is now part of what gets modeled and measured, not just what gets said.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google blog</a></li>
+</ul>
+<p><strong>Also noted:</strong> Meta released <a target="_blank" rel="noopener" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Muse Video 2 and Muse Image 2</a>, with 30-second video clips with synced audio and multi-scene videos from one request. Meta published no benchmarks or prices.</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-more-agents-more-echo-why-llm-teams-miss-what-only-one-agent-knows-arxiv261224280">3. More agents, more echo: why LLM teams miss what only one agent knows (arXiv:2612.24280)</h3>
+<ul>
+<li><strong>What it is:</strong> a preprint (Dec 16) led by Zhejiang University with NTU Singapore and Hong Kong PolyU, testing LLM agent teams on <em>hidden-profile</em> tasks, where the facts needed for the right answer are split across agents.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Each agent sees only part of the evidence, so the team must pool what it knows. With 17 Gemma agents and the default way of passing messages, accuracy fell to 10.2%.</li>
+<li>The authors call the cause <em>echo</em>: agents keep repeating facts the others already have, and the one fact only a single agent holds gets drowned out.</li>
+<li>Their fix is a &ldquo;back-channel&rdquo;. Agents first exchange short fingerprints of the facts they hold, then send each other only what the recipient is missing. With no extra training, Gemma&rsquo;s accuracy rose from 30.0% to 93.8% and Qwen3.6-Plus went from 20.7% to 96.6%, while using fewer tokens.</li>
+<li><strong>The catch:</strong> The authors built the hidden-profile tasks themselves, and the paper hasn&rsquo;t been peer-reviewed yet. Real-world facts are rarely as cleanly separated.</li>
+<li><strong>Why it matters for you:</strong> Adding more agents (or more people to a meeting) does not automatically add more information. When you design a multi-agent pipeline, test whether information held by just one agent actually makes it to the final answer.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/hidden-profile-study-17-agent-llms-collapse-to-102-accuracy">AI Weekly</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/papers/2612.24280">Hugging Face Papers</a></li>
+</ul>
+<h3 id="4-sampling-from-an-llm-by-shaking-its-weights-instead-of-its-words-arxiv261227227">4. Sampling from an LLM by shaking its weights instead of its words (arXiv:2612.27227)</h3>
+<ul>
+<li><strong>What it is:</strong> a paper (Dec 16) by Akshat Gupta, Leshem Choshen, Gopala Anumanchipalli, Chun-Liang Li and colleagues that gets varied outputs from a model by adding noise to its weights rather than using temperature.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Normally you get variety by sampling the next token at random from the model&rsquo;s probabilities. Here, each time you add a little random Gaussian noise to the weights, creating a slightly different model, and take that model&rsquo;s single most likely token.</li>
+<li>Repeated many times, these picks form a distribution that closely matches the original model&rsquo;s distribution at some temperature. Bigger noise behaves like a higher temperature.</li>
+<li>On code and math benchmarks, generating many answers this way gave accuracy similar to normal sampling and solved largely the same problems. Adding noise only to the normalization layers, under 0.01% of the parameters, recovered most of the variety.</li>
+<li><strong>The catch:</strong> This is a single preprint, and it matches ordinary sampling rather than beating it. Its value so far is in understanding models, not in a faster method.</li>
+<li><strong>Why it matters for you:</strong> The paper links two ideas you&rsquo;ll meet separately, weight noise and temperature sampling. Today&rsquo;s deep learning concept explains noise injection.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.27227">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-pytorch-216-faster-on-apple-silicon-faster-to-compile">5. PyTorch 2.16: faster on Apple Silicon, faster to compile</h3>
+<ul>
+<li><strong>What happened:</strong> PyTorch 2.16 was released on Dec 17, with 3,206 commits from 597 contributors since 2.15.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Macs:</strong> Attention now runs fully in native Metal kernels, 2.44x faster than before on an M5 Pro and 2.07x on an M3 Ultra (geometric mean over 55 bf16 shapes). LSTM training (backward pass) is 1.70x faster and layer-norm backward 3.45x.</li>
+<li><strong>torch.compile:</strong> An opt-in C++ &ldquo;FakeTensor&rdquo; (<code>torch._dynamo.config.use_cpp_fake_tensor = True</code>) makes compiler tracing about 22x faster per op and cuts compile time by up to 30%.</li>
+<li><strong>Reproducibility:</strong> More operations now have deterministic versions under <code>torch.use_deterministic_algorithms(True)</code>, including CTC loss backward and bilinear interpolation backward on CUDA.</li>
+<li><strong>Breaking changes:</strong> The legacy NCCL backend and NNPACK are removed, and Magma will be removed in 2.17. New CUDA 13.5 wheels ship, and 13.2 stays the default.</li>
+<li><strong>The catch:</strong> Most of the new features are labeled &ldquo;API Unstable&rdquo;, so their interfaces may still change.</li>
+<li><strong>Why it matters for you:</strong> If you train small models on a MacBook with <code>device="mps"</code>, upgrading should make transformer and LSTM coursework noticeably faster. Pin your PyTorch version in <code>requirements.txt</code> so results stay reproducible across upgrades.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://pytorch.org/blog/pytorch-2-16-release-blog/">PyTorch blog</a></li>
+</ul>
+<h3 id="6-hugging-face-tokenizers-reaches-10-up-to-50x-faster">6. Hugging Face tokenizers reaches 1.0, up to 50x faster</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, Hugging Face released tokenizers v1.0.0, the library that turns text into token IDs for most open models, seven years after its first release.</li>
+<li><strong>Key details:</strong></li>
+<li>Hugging Face says encoding is up to 50x faster than v0.23, and it calls that an upper bound. Much of the gain comes from replacing the regex-based pre-tokenizer with a SIMD splitter that processes 64 bytes at a time.</li>
+<li>Llama 3&rsquo;s tokenizer now uses 9.8 MiB of memory instead of 27.1 MiB, and the Python wheel is 2.1x smaller on Linux and macOS. New WebAssembly bindings let it run in the browser.</li>
+<li>Compared on 3,611 popular tokenizers, token IDs match v0.23 in 99.99% of encodes. The differences show up only in BERT-style tokenizers, mainly on scripts such as Telugu, Tamil, Thai and Hebrew.</li>
+<li><strong>The catch:</strong> The <code>transformers</code> library still depends on v0.23, so most users won&rsquo;t see the speedup yet. There&rsquo;s also no tokenizer-training API in 1.0.</li>
+<li><strong>Why it matters for you:</strong> Even a 99.99% match can matter. If your data includes the affected languages, check token IDs before and after upgrading. Today&rsquo;s LLM concept explains pre-tokenization.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/hugging-face-releases-tokenizers-100-with-up-to-50x-speedup-3449475f">Let&rsquo;s Data Science</a> · <a target="_blank" rel="noopener" href="https://www.startuphub.ai/ai-news/technology/2026/tokenizers-1-0-is-fast-transformers-isn-t">StartupHub.ai</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-four-states-sue-nine-ai-companies-to-pause-high-risk-models">7. Four states sue nine AI companies to pause &ldquo;high-risk&rdquo; models</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, the attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island, a bipartisan group, sued in federal court in Rhode Island.</li>
+<li><strong>Key details:</strong></li>
+<li>Defendants: Anthropic, Google and Alphabet, Meta, OpenAI and SpaceX, plus China-based Alibaba, DeepSeek, Moonshot AI and Z.ai.</li>
+<li>The legal claims include public nuisance, negligence, &ldquo;abnormally dangerous activity&rdquo; and the federal children&rsquo;s privacy law COPPA.</li>
+<li>The states ask the court to halt new high-risk releases until safety is independently verified. They also want company-funded evaluators with insider-level access, public reporting of safety incidents, and at least 10% of computing power spent on safety research. These limits would end if federal rules offering similar protections were adopted.</li>
+<li>Anthropic said independent evaluation &ldquo;should be required by law&rdquo; but disputes the claims. OpenAI pointed to its existing outside testing.</li>
+<li><strong>The catch:</strong> The complaint doesn&rsquo;t clearly define &ldquo;high-risk&rdquo;, and courts haven&rsquo;t tested public-nuisance claims against AI developers. The case could take years.</li>
+<li><strong>Why it matters for you:</strong> Safety evaluation, incident reporting and model auditing keep coming up in lawsuits and bills, and each of them needs people who can design tests and measure model behavior.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/">CBS News</a> · <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/">TechCrunch</a></li>
+</ul>
+<h3 id="8-openais-jalapeno-chip-beats-nvidia-per-watt-but-the-margin-depends-on-the-target">8. OpenAI&rsquo;s Jalapeño chip beats Nvidia per watt, but the margin depends on the target</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, SemiAnalysis published results for OpenAI&rsquo;s in-house inference chip, Jalapeño, on its AgentX benchmark, which simulates coding-agent traffic.</li>
+<li><strong>Key details:</strong></li>
+<li>At the strictest response-time target tested (about 4.4 seconds at the 90th percentile), Jalapeño delivered up to 17.1x the throughput per watt of Nvidia&rsquo;s Vera Rubin NVL72 on Meta&rsquo;s 816B-parameter Muse Spark Open model.</li>
+<li>The lead shrinks as the target loosens: 3.21x at about 8 seconds and 1.41x at about 13 seconds.</li>
+<li>SemiAnalysis estimates Jalapeño&rsquo;s ownership cost at $1.27 per chip-hour versus $3.61 for Vera Rubin. OpenAI plans to start deploying the chip by the end of 2026 and will keep buying Nvidia hardware.</li>
+<li><strong>The catch:</strong> OpenAI submitted the results as an &ldquo;official preview&rdquo;, on one model and one workload. The test measures speed, not answer quality, and Nvidia&rsquo;s newest inference system wasn&rsquo;t included.</li>
+<li><strong>Why it matters for you:</strong> The headline &ldquo;17x&rdquo; is true only at one point on a curve. When someone reports a big improvement, ask which setting it was measured at. Today&rsquo;s ML concept, Pareto frontiers, explains this kind of trade-off.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.theneuron.ai/news/openai-jalapeno-chip-nvidia-17x-per-watt/">The Neuron</a> · <a target="_blank" rel="noopener" href="https://openai.com/index/jalapeno-first-results/">OpenAI (August results)</a></li>
+</ul>
+<p><strong>Also noted:</strong> Adobe added a setting in <a target="_blank" rel="noopener" href="https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud">Photoshop 28.1 and Lightroom</a> that turns off generative AI tools while keeping features such as Select Subject.</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-pareto-frontiers-trading-off-two-metrics">Machine Learning: Pareto Frontiers (Trading Off Two Metrics)</h3>
+<p><strong>In one sentence:</strong> when you care about two metrics at once, such as accuracy and cost, the Pareto frontier is the set of options where you can&rsquo;t improve one metric without making the other worse.</p>
+<p><strong>Intuition:</strong> shopping for a laptop by price and battery life. If laptop C costs more <em>and</em> lasts less than laptop B, C is out. The laptops left over are the frontier, and picking among them depends on your budget.</p>
+<p><strong>Formula / Tiny example:</strong> option X <em>dominates</em> Y if X is at least as good on both metrics and better on one. Four models (accuracy, cost per 1,000 predictions):
+- A: 90%, $5.00
+- B: 88%, $1.00
+- C: 85%, $2.00
+- D: 80%, $0.50</p>
+<p>B beats C on both counts (more accurate and cheaper), so C is dominated. The frontier is <strong>D, B, A</strong>.</p>
+<pre><code class="language-python">models = {&quot;A&quot;: (0.90, 5.0), &quot;B&quot;: (0.88, 1.0), &quot;C&quot;: (0.85, 2.0), &quot;D&quot;: (0.80, 0.5)}
+def dominated(a, c):
+    return any(a2 &gt;= a and c2 &lt;= c and (a2, c2) != (a, c) for a2, c2 in models.values())
+print([m for m, (a, c) in models.items() if not dominated(a, c)])  # ['A', 'B', 'D']
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> choosing models by accuracy versus latency or cost, picking hyperparameters, comparing hardware (throughput versus response time), and fairness-versus-accuracy trade-offs.</p>
+<p><strong>Common pitfalls:</strong> summarizing a whole curve with one number taken at a single point. Also, comparing options measured under different conditions, because then the frontier isn&rsquo;t valid.</p>
+<p><strong>In today&rsquo;s news:</strong> story 8. Jalapeño&rsquo;s lead is 17.1x at a 4.4-second target and 1.41x at 13 seconds, so the size of the advantage depends on where on the curve you look.</p>
+<h3 id="llms-pre-tokenization-splitting-text-before-bpe">LLMs: Pre-Tokenization (Splitting Text Before BPE)</h3>
+<p><strong>In one sentence:</strong> pre-tokenization cuts raw text into chunks (roughly words, numbers and punctuation) using fixed rules, and the tokenizer&rsquo;s learned merges (BPE) then run inside each chunk, never across chunk boundaries.</p>
+<p><strong>Intuition:</strong> before sorting mail into bins, a post office first splits the pile into envelopes. Sorting happens per envelope, and no letter gets mixed with another envelope&rsquo;s.</p>
+<p><strong>Formula / Tiny example:</strong> GPT-2 uses a regex that keeps a leading space attached to a word and groups digits together. Llama 3&rsquo;s pattern splits numbers into groups of at most 3 digits.</p>
+<pre><code class="language-python">import regex  # pip install regex
+gpt2 = r&quot;&quot;&quot;'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+&quot;&quot;&quot;
+print(regex.findall(gpt2, &quot;I'm learning PyTorch in 2026!&quot;))
+# ['I', &quot;'m&quot;, ' learning', ' PyTorch', ' in', ' 2026', '!']
+</code></pre>
+<p>With Llama 3&rsquo;s pattern, &ldquo;1234567&rdquo; becomes <code>'123', '456', '7'</code>, while GPT-2 keeps it as one chunk, <code>' 1234567'</code>.</p>
+<p><strong>When it&rsquo;s used:</strong> in every BPE tokenizer (GPT, Llama, Mistral). The rules shape how models see numbers, code indentation and languages written without spaces.</p>
+<p><strong>Common pitfalls:</strong> assuming &ldquo;hello&rdquo; and &rdquo; hello&rdquo; are the same token. With the leading space attached, they&rsquo;re usually different IDs. Also, splitting numbers into 3-digit groups from the left means &ldquo;1234567&rdquo; is split differently from how we group digits with commas (1,234,567), which may be one reason LLMs struggle with arithmetic.</p>
+<p><strong>In today&rsquo;s news:</strong> story 6. Most of tokenizers 1.0&rsquo;s speedup came from replacing the regex pre-tokenizer with a SIMD splitter that applies the same rules.</p>
+<h3 id="deep-learning-noise-injection-adding-gaussian-noise-to-weights-or-inputs">Deep Learning: Noise Injection (Adding Gaussian Noise to Weights or Inputs)</h3>
+<p><strong>In one sentence:</strong> noise injection adds small random values, usually drawn from a Gaussian (normal) distribution, to a network&rsquo;s inputs, activations or weights, either to regularize training or to probe how sensitive the model is.</p>
+<p><strong>Intuition:</strong> a musician who practices in a noisy café learns to play well under any conditions. A model trained with a bit of noise can&rsquo;t rely on exact values, so it learns patterns that hold up.</p>
+<p><strong>Formula / Tiny example:</strong> w&rsquo; = w + ε, where ε ~ N(0, σ²). With w = 0.50 and σ = 0.01, about 95% of perturbed weights land within ±1.96σ = ±0.0196, so between 0.4804 and 0.5196. For a 7B-parameter model, 0.01% of the parameters is 7,000,000,000 × 0.0001 = <strong>700,000 weights</strong>.</p>
+<pre><code class="language-python">import torch
+sigma = 0.01
+with torch.no_grad():
+    for name, p in model.named_parameters():
+        if &quot;norm&quot; in name:                    # perturb only normalization layers
+            p.add_(torch.randn_like(p) * sigma)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> input noise as data augmentation (images, audio, sensor data); weight noise as a regularizer that favors &ldquo;flat&rdquo; solutions; denoising autoencoders; diffusion models; and robustness checks that ask how much the output changes when the weights move slightly.</p>
+<p><strong>Common pitfalls:</strong> using one σ for all layers even though weight scales differ (a good σ for one layer can overwhelm another). Also, perturbing weights in place and forgetting to restore the originals: save a <code>state_dict</code> copy first.</p>
+<p><strong>In today&rsquo;s news:</strong> story 4. Adding Gaussian noise only to normalization layers, under 0.01% of the parameters, produced most of the variety that temperature sampling gives.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/">TechCrunch: Mistral takes aim at China&rsquo;s open AI dominance with two new models</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/?amp=1">MarkTechPost: Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google: Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</a></li>
+<li><a target="_blank" rel="noopener" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Meta: Tell Your Story With New Muse Image and Video Features</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/hidden-profile-study-17-agent-llms-collapse-to-102-accuracy">AI Weekly: Hidden-Profile Study: 17-Agent LLMs Collapse to 10.2% Accuracy</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/papers/2612.24280">Hugging Face Papers: More Agents, More Echo (2612.24280)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.27227">arXiv: Sampling a Language Model by Perturbing Its Weights</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/blog/pytorch-2-16-release-blog/">PyTorch: PyTorch 2.16 Release Blog</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/hugging-face-releases-tokenizers-100-with-up-to-50x-speedup-3449475f">Let&rsquo;s Data Science: Hugging Face Releases tokenizers 1.0.0 With Up to 50x Speedup</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.startuphub.ai/ai-news/technology/2026/tokenizers-1-0-is-fast-transformers-isn-t">StartupHub.ai: tokenizers 1.0 is fast, transformers isn&rsquo;t</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/">CBS News: 4 states sue Anthropic, OpenAI and others, seeking to halt &ldquo;high-risk AI models&rdquo; over safety</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/">TechCrunch: State AGs say they don&rsquo;t need new laws to rein in frontier AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.theneuron.ai/news/openai-jalapeno-chip-nvidia-17x-per-watt/">The Neuron: OpenAI Jalapeño Chip Beats NVIDIA by Up to 17x Per Watt</a></li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/jalapeno-first-results/">OpenAI: Jalapeño first results</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud">Adobe: Expanding choice, control and transparency over generative AI across Creative Cloud</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

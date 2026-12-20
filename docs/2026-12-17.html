@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google released Gemini Titanium, a cybersecurity model for vetted defenders only | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Google released Gemini Titanium, a cybersecurity model for vetted defenders only</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Thursday, December 17, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Standard Error (and the One-Standard-Error Rule) · <strong>LLM:</strong> Red Teaming and Attack Success Rate · <strong>Deep Learning:</strong> Inpainting (Regenerating Only Part of an Output)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Google released Gemini Titanium, a cybersecurity model for vetted defenders only.</strong> Google says early testers found more than 100 unknown vulnerabilities in 48 hours.</li>
+<li><strong>A Microsoft paper checked how much of an AI agent&rsquo;s validation gain is real.</strong> On tasks where the true answer is known, about 88% of the gain held up, but most individual &ldquo;improvements&rdquo; the agent kept did not.</li>
+<li><strong>NVIDIA and Stanford&rsquo;s Tabular-Language Predictor lets an LLM read table descriptions.</strong> With only 2 labeled rows, it beats strong tabular models on AUROC by about 19–22%.</li>
+<li><strong>DuckDB previewed dux, a desktop app that answers questions about your data with a local AI model.</strong> Your data stays on your laptop.</li>
+<li><strong>The FTC fined Google a record $1 billion</strong> for turning Gemini on by default for children under 13 without parental consent.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-googles-gemini-titanium-a-cyber-defense-model-you-have-to-be-vetted-to-use">1. Google&rsquo;s Gemini Titanium: a cyber-defense model you have to be vetted to use</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, Google announced Gemini Titanium, a model built for security work such as finding and patching vulnerabilities, penetration testing and reverse-engineering malware.</li>
+<li><strong>Key details:</strong></li>
+<li>Access is limited to approved partners through a new, stricter &ldquo;Fairwind Beacon&rdquo; tier: critical-infrastructure operators, allied governments and authorized security researchers. API pricing is $6 per million input tokens and $30 per million output tokens.</li>
+<li>Self-reported benchmarks include 92.2% pass@1 on SEC-bench Pro and 99.2% on SRE-Bench (reverse engineering). Google says it beats Gemini 4 Neon by 14.6 points on black-box pentesting.</li>
+<li>Google says Chrome&rsquo;s security team used it to find 140 previously unknown vulnerabilities. Five early-access researchers reported more than 100 unknown critical flaws in 48 hours, all going through responsible disclosure.</li>
+<li>On defense, Google reports a 0.0% attack success rate on Gray Swan&rsquo;s Indirect Prompt Injection benchmark 1.0, and 0.3% on version 2.0 (versus 2.3% for Gemini 4 Neon).</li>
+<li><strong>Background:</strong> <em>Penetration testing</em> (pentesting) means attacking your own systems on purpose, with permission, to find holes before criminals do. A <em>zero-day</em> is a flaw the software&rsquo;s maker doesn&rsquo;t know about yet.</li>
+<li><strong>The catch:</strong> Every number comes from Google and its partners. Outside researchers can&rsquo;t check them because the model isn&rsquo;t publicly available.</li>
+<li><strong>Why it matters for you:</strong> The same model that finds bugs could help attackers, so labs now gate their most capable cyber models. Today&rsquo;s LLM concept explains the &ldquo;attack success rate&rdquo; figures that appear in these announcements.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google blog</a></li>
+</ul>
+<h3 id="2-anthropic-now-runs-about-8-ai-agents-for-every-employee">2. Anthropic now runs about 8 AI agents for every employee</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, Anthropic published a report on how it uses AI agents internally, tracking March through October 2026.</li>
+<li><strong>Key details:</strong></li>
+<li>About 43,000 agents ran at the same time in October on Anthropic&rsquo;s most-used internal platform, compared with about 5,300 human employees (roughly 8 to 1).</li>
+<li>Agents wrote over 90% of merged code changes. The share of agents working in teams of 10 or more rose from 1% in March to 72% in October.</li>
+<li>After a month, 75% of agent code changes were still largely in place, compared with 85% of human changes.</li>
+<li>Reviewing agent output became a bottleneck, so agents now check each other&rsquo;s work. Those checks used about a third of output tokens in October.</li>
+<li><strong>The catch:</strong> These are Anthropic&rsquo;s own figures. The authors themselves say message and code counts &ldquo;almost certainly&rdquo; overstate how much more productive agents make people.</li>
+<li><strong>Why it matters for you:</strong> The 75% vs 85% survival rate is a useful lesson in metrics. Counting how much code gets merged is different from measuring how much of it is good. Ask what each metric actually captures before trusting it.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees">The Next Web</a></li>
+</ul>
+<h3 id="3-googles-lyria-4-plans-a-song-before-generating-it-then-edits-one-section-at-a-time">3. Google&rsquo;s Lyria 4 plans a song before generating it, then edits one section at a time</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, Google DeepMind released Lyria 4, a music model in the Flow Music app, the Gemini API and Google AI Studio.</li>
+<li><strong>Key details:</strong></li>
+<li>It first writes a timestamped plan (tempo, instruments, transitions and lyrics for each section) and then generates audio from 45 seconds to five minutes long.</li>
+<li>You can regenerate one section or swap one instrument without redoing the whole song. You can also upload your own clips (drums, loops, a hummed melody) as a starting point. The API currently accepts instrumental uploads only.</li>
+<li>In the Gemini API, a song costs about $0.10, and each edit is billed as a separate request. Every output carries an invisible SynthID watermark.</li>
+<li><strong>The catch:</strong> Google published no benchmarks, and it says short edits in busy mixes and some lyric pronunciation still need work.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Plan first, then generate&rdquo; and &ldquo;regenerate only one section&rdquo; are general design patterns. Today&rsquo;s deep learning concept, inpainting, explains how editing one section works.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Google blog</a> · <a target="_blank" rel="noopener" href="https://siliconangle.com/2026/12/15/google-launches-lyria-4-an-ai-music-model-that-plans-a-song-before-producing-any-audio/">SiliconANGLE</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="4-when-an-ai-agent-improves-your-model-how-much-of-the-gain-is-real-arxiv261220287">4. When an AI agent &ldquo;improves&rdquo; your model, how much of the gain is real? (arXiv:2612.20287)</h3>
+<ul>
+<li><strong>What it is:</strong> a single-author Microsoft paper (Dec 12) that tests LLM &ldquo;research loops&rdquo;. These are agents that repeatedly edit a training script and keep any edit that raises a validation score.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The author builds tabular tasks from hidden rules where the true label probabilities are known. This means a model&rsquo;s <em>true</em> error can be computed exactly, even though the agent only ever sees a noisy validation score.</li>
+<li>Across 360 loops on 12 tasks, most of the validation gain was real: with only 200 validation rows, 88% of it was true improvement. But most individual edits the agent kept did not truly help, and the overfitting was concentrated in a few long loops.</li>
+<li>A simple rule, &ldquo;only keep an edit if it beats the current score by more than one standard error,&rdquo; was not clearly beaten by any stricter rule when there were thousands of validation rows. Loops that used cross-validation on training rows, without ever seeing the validation score, still reached at least 70% of the true gain on average.</li>
+<li><strong>The catch:</strong> a preprint with one author and one proposer model, tested on synthetic tabular tasks rather than messy real data.</li>
+<li><strong>Why it matters for you:</strong> Anyone tuning a model, human or agent, risks overfitting to the validation set by testing many tweaks against it. Today&rsquo;s ML concept explains the standard error and the one-standard-error rule.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.20287">arXiv</a></li>
+</ul>
+<h3 id="5-an-llm-that-reads-both-your-table-and-its-description-arxiv261211190">5. An LLM that reads both your table and its description (arXiv:2612.11190)</h3>
+<ul>
+<li><strong>What it is:</strong> the Tabular-Language Predictor (TLP) from NVIDIA and Stanford (including Jure Leskovec), released as an open 4B-parameter model on Dec 15.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>A <em>tabular foundation model</em> (a network pretrained to predict from a small table of labeled example rows without retraining) encodes your example rows and the row you want to predict.</li>
+<li>A small trained &ldquo;projector&rdquo; squeezes that encoding into a few tokens for an LLM (Nemotron 3 Nano 4B). The LLM also reads plain-text descriptions of the table and columns, then answers with a class letter. Its probabilities over the letters become the prediction.</li>
+<li>It is trained only on synthetic tables. With just 2 labeled rows, mean binary AUROC rose 19% over Kumo Tabular and 22% over TabICLv2. At large context sizes (thousands of rows), TLP converges to its encoder&rsquo;s accuracy instead of beating it.</li>
+<li><strong>The catch:</strong> Classification only (no regression), one table at a time, and the gain depends on good text descriptions. Removing the text kept only about a third of the lead at 8 rows. The authors wrote the descriptions for the benchmark tables themselves.</li>
+<li><strong>Why it matters for you:</strong> In small-data problems, domain knowledge (&ldquo;this column is days since last purchase&rdquo;) can do the work of many labeled rows. Writing clear column descriptions is now worth something to a model. The weights use the OpenMDW 1.1 license, which allows commercial use.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.11190">arXiv</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model">Hugging Face blog</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-duckdb-previews-dux-a-desktop-app-with-a-local-ai-that-writes-sql-for-you">6. DuckDB previews dux, a desktop app with a local AI that writes SQL for you</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, the DuckDB team released a preview of dux, an open-source desktop app for macOS and Windows.</li>
+<li><strong>Key details:</strong></li>
+<li>Drag in a file and ask questions in plain English. A local Qwen 3.5 model, running through llama.cpp, writes and runs SQL, summarizes files and draws charts. The data never leaves your laptop.</li>
+<li>It also has a SQL editor that runs queries as you type, with autocomplete and column statistics, a query profiler, and a plain DuckDB terminal. On macOS, Finder can preview Parquet and DuckDB/SQLite files.</li>
+<li>The smallest model is a 2.7 GB download that runs in 8 GB of RAM. The largest (35B total parameters, about 3B active per token) needs 24 GB or more.</li>
+<li><strong>The catch:</strong> It&rsquo;s a preview with no Linux build yet. The team notes that small models answer faster but larger ones write better queries.</li>
+<li><strong>Why it matters for you:</strong> It&rsquo;s a free way to explore a CSV or Parquet file locally. Read the SQL it writes, though, because checking a model&rsquo;s query is good SQL practice and catches wrong answers.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://duckdb.org/2026/12/16/dux-preview">DuckDB blog</a></li>
+</ul>
+<h3 id="7-geopolars-brings-maps-and-geometry-to-polars">7. GeoPolars brings maps and geometry to Polars</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, the Polars team announced GeoPolars, a geospatial extension (<code>pip install geopolars</code>) that will later ship as <code>polars[geo]</code>.</li>
+<li><strong>Key details:</strong></li>
+<li>Geometries (points, lines, polygons) are stored in the GeoArrow format, and each column records its <em>coordinate reference system</em> (CRS) in its type. Mixing CRSs raises an error instead of silently returning nonsense.</li>
+<li>It ships about 80 expressions, for example <code>geo.point("lon", "lat", crs="EPSG:4326")</code> and <code>pl.col("start").geo.to_crs(...)</code> for reprojection.</li>
+<li>Simple operations run natively on Arrow data. Complex ones use GEOS and PROJ, the same libraries behind GeoPandas.</li>
+<li><strong>Background:</strong> A CRS tells you what coordinates mean. EPSG:4326 is latitude/longitude in degrees, so a &ldquo;distance&rdquo; of 0.01 is not in meters until you reproject.</li>
+<li><strong>The catch:</strong> No benchmarks yet, and spatial joins and full GeoPandas parity are still missing.</li>
+<li><strong>Why it matters for you:</strong> Location data (deliveries, housing, rideshare) is common in projects. If you already use Polars, you may no longer need to switch to GeoPandas for basic spatial work.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://pola.rs/posts/announcing-geopolars/">Polars blog</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-ftc-google-pays-a-record-1-billion-over-gemini-and-children">8. FTC: Google pays a record $1 billion over Gemini and children</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, the US Federal Trade Commission announced a settlement in which Google will pay $1 billion for violating the Children&rsquo;s Online Privacy Protection Act (COPPA).</li>
+<li><strong>Key details:</strong></li>
+<li>The FTC alleges Google turned on Gemini, and a Gemini feature in Search, by default for children under 13 without telling parents or getting their consent. It also alleges Google ignored employee warnings.</li>
+<li>Google must offer a Search mode without chatbot features for under-13 users, give parents and schools controls to switch Gemini off, and delete data collected from children without consent.</li>
+<li>The FTC calls it the largest penalty ever for a COPPA violation. A federal judge in California still has to approve the order.</li>
+<li><strong>Why it matters for you:</strong> Turning a feature on by default counts as a data-collection decision. If you build products that might reach minors, consent rules apply to how you collect training and usage data, not only to how you store it.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law">FTC press release</a></li>
+</ul>
+<h3 id="9-anthropics-economic-index-faster-productivity-growth-in-ai-exposed-industries-steady-jobs-so-far">9. Anthropic&rsquo;s Economic Index: faster productivity growth in AI-exposed industries, steady jobs so far</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, Anthropic published its December Economic Index report, using government data for 63 US industries through mid-2026.</li>
+<li><strong>Key details:</strong></li>
+<li>Since 2025, the most AI-exposed quarter of industries grew labor productivity about 6 percentage points a year faster than the rest. The authors estimate AI adds 0.3–1 point a year to US productivity growth.</li>
+<li>They found no clear change in unemployment or pay gaps between more and less exposed workers.</li>
+<li>Computing enrollment at four-year US colleges is down just under 20% from its 2024 peak.</li>
+<li><strong>The catch:</strong> &ldquo;Exposure&rdquo; is measured by how often people use Claude for each occupation&rsquo;s tasks, a measure built by the company that sells the product. The authors say remote work, interest rates and trade may explain part of the gap, and they can&rsquo;t see first-time job seekers well.</li>
+<li><strong>Why it matters for you:</strong> This is a correlational study, and the authors say so. It&rsquo;s a good example of reporting a confidence interval and listing confounders. For your career, fewer computing students may mean less competition, but entry-level effects are exactly what this data can&rsquo;t measure yet.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://anthropic.com/research/economic-index-december-2026-report">Anthropic</a></li>
+</ul>
+<p><strong>Also noted:</strong> Replit has reportedly bought Cline, the open-source coding agent, in a stock deal near Cline&rsquo;s last $110M valuation, and says it will keep Cline open source (<a target="_blank" rel="noopener" href="https://runtimewire.com/article/replit-buys-cline-in-a-stock-deal-reported-to-be-near-110-million">Runtime Wire</a>). Interpretability startup Goodfire raised $200M at a reported $2.1B valuation (<a target="_blank" rel="noopener" href="https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability">The Next Web</a>).</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-standard-error-and-the-one-standard-error-rule">Machine Learning: Standard Error (and the One-Standard-Error Rule)</h3>
+<p><strong>In one sentence:</strong> the standard error (SE) measures how much a score computed on a sample, such as validation accuracy, would wobble if you drew a different sample of the same size.</p>
+<p><strong>Intuition:</strong> survey 200 people and 80% like your app. Survey another 200 and you might get 77% or 83%. The SE tells you how big that wobble typically is. A difference smaller than the wobble isn&rsquo;t convincing.</p>
+<p><strong>Formula / Tiny example:</strong> for an accuracy p on n examples, SE = √(p(1−p)/n).
+- With p = 0.80 and n = 200: √(0.16/200) = √0.0008 ≈ 0.028, so about <strong>2.8 points</strong>.
+- With n = 5,000: √(0.16/5000) ≈ 0.0057, so about <strong>0.57 points</strong>.</p>
+<p>Suppose a tweak raises accuracy from 80.0% to 81.5% (+1.5 points). On 200 rows that is less than one SE, so the one-SE rule rejects it. On 5,000 rows it is more than two SEs, so you keep it.</p>
+<pre><code class="language-python">import numpy as np
+def se(p, n): return np.sqrt(p * (1 - p) / n)
+gain = 0.815 - 0.800
+print(gain &gt; se(0.80, 200), gain &gt; se(0.80, 5000))  # False True
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> error bars on metrics, deciding whether to accept a change (story 4), and the classic &ldquo;one-SE rule&rdquo; in cross-validation: pick the <em>simplest</em> model whose score is within one SE of the best.</p>
+<p><strong>Common pitfalls:</strong> treating a single validation number as exact. Also, the SE assumes one honest comparison. If you try 50 tweaks, some will beat one SE by luck.</p>
+<p><strong>In today&rsquo;s news:</strong> story 4. On 200 validation rows, an agent kept many edits that didn&rsquo;t really help.</p>
+<h3 id="llms-red-teaming-and-attack-success-rate">LLMs: Red Teaming and Attack Success Rate</h3>
+<p><strong>In one sentence:</strong> red teaming means deliberately attacking a model (with jailbreaks, prompt injections or misuse requests) to find failures before release, and the attack success rate (ASR) is the share of attacks that work.</p>
+<p><strong>Intuition:</strong> a bank hires people to try breaking into its vault. They get paid to find weaknesses, not to rob it.</p>
+<p><strong>Formula / Tiny example:</strong> ASR = successful attacks ÷ attempts. If 23 of 1,000 injection attempts work, ASR = 2.3%.</p>
+<p>Benchmarks sometimes report ASR@k, which counts an attack as successful if <em>any</em> of k tries works. Repeated tries add up. If one try succeeds 1% of the time and tries are independent, the chance at least one of 15 succeeds is 1 − 0.99¹⁵ ≈ <strong>14%</strong>.</p>
+<pre><code class="language-python">p, k = 0.01, 15
+print(1 - (1 - p) ** k)   # 0.1399...
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> safety reports before release, comparing defenses, and checking agents that read untrusted web pages or emails.</p>
+<p><strong>Common pitfalls:</strong> comparing ASRs from different attack sets, which aren&rsquo;t on the same scale. Also, a low ASR only covers the attacks someone thought to try.</p>
+<p><strong>In today&rsquo;s news:</strong> story 1. Google reports 0.3% ASR for Titanium against indirect prompt injection on Gray Swan&rsquo;s benchmark 2.0, versus 2.3% for Gemini 4 Neon.</p>
+<h3 id="deep-learning-inpainting-regenerating-only-part-of-an-output">Deep Learning: Inpainting (Regenerating Only Part of an Output)</h3>
+<p><strong>In one sentence:</strong> inpainting regenerates a masked region of an image, audio clip or video while keeping everything else fixed and making the new part blend in.</p>
+<p><strong>Intuition:</strong> a photo restorer repaints a torn corner. They copy nothing from elsewhere, but they match the colors and lines at the edges so you can&rsquo;t see the seam.</p>
+<p><strong>Formula / Tiny example:</strong> use a mask m (1 = regenerate, 0 = keep). In a diffusion model, at each denoising step you combine:</p>
+<p>x ← m · x_generated + (1 − m) · x_known (noised to the same step)</p>
+<p>The model keeps &ldquo;seeing&rdquo; the known parts, so the new region fits them. For a 3-minute (180 s) song, replacing the chorus from 1:00 to 1:30 regenerates 30/180 ≈ <strong>17%</strong> of the audio and leaves the other 83% untouched.</p>
+<pre><code class="language-python">import numpy as np
+mask = np.zeros(180); mask[60:90] = 1       # one value per second
+x = mask * generated + (1 - mask) * known_noised
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> removing objects from photos, fixing a bad frame in a video, re-recording a line of speech, and editing one section of a song.</p>
+<p><strong>Common pitfalls:</strong> visible seams when the mask edges are too sharp (models often blur or widen the mask slightly). Also, assuming the kept region is &ldquo;safe&rdquo;: some systems re-encode the whole output, which can subtly change unmasked parts.</p>
+<p><strong>In today&rsquo;s news:</strong> story 3. Lyria 4 can rewrite one section or one instrument without regenerating the whole track.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google: Introducing Gemini Titanium for frontier cyber defense</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees">The Next Web: Anthropic now runs 43,000 AI agents at once, eight for every employee</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Google: Lyria 4: Evolving music generation into co-production</a></li>
+<li><a target="_blank" rel="noopener" href="https://siliconangle.com/2026/12/15/google-launches-lyria-4-an-ai-music-model-that-plans-a-song-before-producing-any-audio/">SiliconANGLE: Google launches Lyria 4, an AI music model that plans a song before producing any audio</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.20287">arXiv: How Much of the Validation Gain of an LLM Machine-Learning Loop Is Real?</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.11190">arXiv: Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model">Hugging Face: NVIDIA Kumo-Labs Tabular Language Prediction Model</a></li>
+<li><a target="_blank" rel="noopener" href="https://duckdb.org/2026/12/16/dux-preview">DuckDB: The dux Local User Interface for DuckDB (Preview)</a></li>
+<li><a target="_blank" rel="noopener" href="https://pola.rs/posts/announcing-geopolars/">Polars: Announcing GeoPolars</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law">FTC: FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children&rsquo;s Privacy Law</a></li>
+<li><a target="_blank" rel="noopener" href="https://anthropic.com/research/economic-index-december-2026-report">Anthropic: Economic Index report, December 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://runtimewire.com/article/replit-buys-cline-in-a-stock-deal-reported-to-be-near-110-million">Runtime Wire: Replit buys Cline in a stock deal reported to be near $110 million</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability">The Next Web: Goodfire raises $200M at $2.1B to work out how AI models think</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

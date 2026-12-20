@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistral&#x27;s first physics model simulates car crashes in seconds | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Mistral&#x27;s first physics model simulates car crashes in seconds</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, December 4, 2026 · 13 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About an 11-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Learning Curves (How Much Labeled Data Is Enough?) · <strong>LLM:</strong> Grouped-Query Attention (GQA) · <strong>Deep Learning:</strong> Fused GPU Kernels and FlashAttention</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Mistral&rsquo;s first physics model simulates car crashes in seconds:</strong> Crashtral predicts full-vehicle frontal impacts that take hours on traditional solvers, with open weights planned for January.</li>
+<li><strong>A 9B &ldquo;decision model&rdquo; matches a 120B LLM inside SQL queries:</strong> on most queries it can answer, at about one-twelfth the cost, in a new DuckDB-based study.</li>
+<li><strong>Keras 3.16 ships with breaking changes:</strong> 64-bit inputs now default to 32-bit on JAX, NumPy and PyTorch, and backends can live in separate packages.</li>
+<li><strong>Transformers 5.25 turns on Hub kernels by default:</strong> faster layers out of the box, but your outputs or install can change; <code>use_kernels=False</code> restores the old behavior.</li>
+<li><strong>Big Tech backs a US push to move to post-quantum encryption &ldquo;as soon as possible,&rdquo;</strong> while Snowflake grows product revenue 45% and Microsoft&rsquo;s 60,000-person buyout offer closes Dec 9.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-mistrals-crashtral-simulates-car-crashes-in-seconds-instead-of-hours">1. Mistral&rsquo;s Crashtral simulates car crashes in seconds instead of hours</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 3, Mistral introduced Crashtral (formally Mistral Crash Dynamics), its first physics model, which predicts how a whole vehicle deforms in a frontal crash.</li>
+<li><strong>Key details:</strong></li>
+<li>Pretrained on 40,000 full-vehicle crash simulations across eight vehicle designs. It outputs part motion, node displacement, stress and plastic strain every 5 milliseconds of the crash.</li>
+<li>It uses a transformer that groups a car&rsquo;s mesh (millions of points) into a hierarchy of parts, welds and joints, compressing it into a few thousand tokens. Inputs are the mesh, impact speed and barrier distance, not text.</li>
+<li>Mistral reports that its 1.5B-parameter shared model beat eight per-vehicle specialist models by 2.7% on displacement and 4.8% on plastic strain at equal compute, and matched them on stress. Fine-tuning to an unseen truck took 44 simulations, versus 108 for the best single-vehicle model.</li>
+<li>Stellantis is evaluating it against its own crash data. Open weights on Hugging Face are planned for January 2027; the largest version is an early preview for now.</li>
+<li><strong>Background:</strong> A &ldquo;surrogate model&rdquo; is a fast ML stand-in for a slow physics simulator (here, finite element analysis, which splits a car into tiny pieces and solves equations for each). You train it on simulator outputs, then use it to explore many designs quickly.</li>
+<li><strong>The catch / Caveats:</strong> all accuracy figures are Mistral&rsquo;s own. It covers frontal impacts only, and safety certification still requires conventional simulation and physical crash tests.</li>
+<li><strong>Why it matters for you:</strong> surrogate modeling is one of the most practical ML jobs in engineering, and the &ldquo;44 vs 108 simulations&rdquo; result is a learning-curve claim. See today&rsquo;s ML concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation/">Unite.AI</a></li>
+</ul>
+<h3 id="2-googles-gemini-4-live-answers-out-loud-in-under-half-a-second">2. Google&rsquo;s Gemini 4 Live answers out loud in under half a second</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 2, Google released Gemini 4 Live, a real-time voice model, and Gemini 4 Live Translate, a speech-to-speech translation model.</li>
+<li><strong>Key details:</strong></li>
+<li>Gemini 4 Live starts speaking in 0.39 seconds, more than 3x faster than Gemini 3.8 Live, which took over a second. Google reports 79.6% on the Tau Voice v2 reasoning benchmark at its highest thinking setting, up from 65.1%.</li>
+<li>Live Translate covers more than 70 languages and cuts the initial wait from over three seconds to under two. It is rolling out in the Google Translate app, Google Meet for eligible subscribers, and the Gemini Live API.</li>
+<li>Developers get more than 2,000 preset voices. Every audio stream carries a SynthID watermark.</li>
+<li><strong>Background:</strong> &ldquo;Time to first audio&rdquo; is the voice version of &ldquo;time to first token&rdquo;: how long the user waits before hearing anything. For conversation, that wait matters more than total generation speed.</li>
+<li><strong>The catch / Caveats:</strong> all benchmark numbers are self-reported, and Google published no API pricing.</li>
+<li><strong>Why it matters for you:</strong> latency is a metric you choose, not a given. When you evaluate any model for a real product, measure the user&rsquo;s wait, not just accuracy.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Blog</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-ai-agents-beat-the-state-of-the-art-on-48-ml-research-problems-mostly-by-remixing-arxiv261203329">3. AI agents beat the state of the art on 48 ML research problems, mostly by remixing (arXiv:2612.03329)</h3>
+<ul>
+<li><strong>What happened:</strong> A roughly 73-author team (last author Dawn Song) posted FantasticML on Dec 2, a benchmark of 48 tasks drawn from the most active ML research questions of 2026, each checked by at least two experts in the field.</li>
+<li><strong>Key details:</strong></li>
+<li>Each task reproduces the competing methods up to the current best, then asks an agent to do better. The environment tests generalization and transfer, and is built to resist reward hacking.</li>
+<li>The authors report that frontier LLM agents produced methods that beat the human state of the art on nearly every task, and expert review found some non-trivial improvements and a few genuinely new mechanisms.</li>
+<li>But most agent methods showed &ldquo;breadth more than depth&rdquo;: they combined existing tricks without diagnosing why earlier methods fell short. Every task still has substantial headroom.</li>
+<li>They also release FanML-Alchemy, a lightweight question-answer set meant to predict an agent&rsquo;s score without running the expensive tasks.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Rebuild a real research leaderboard, hand the agent the code, and see if it can climb it.</li>
+<li>Have experts read the winning methods to judge whether they are real ideas or just stacking known techniques.</li>
+<li><strong>The catch / Caveats:</strong> the abstract gives no per-model scores, so &ldquo;beat the state of the art&rdquo; can&rsquo;t be sized from the summary alone.</li>
+<li><strong>Why it matters for you:</strong> combining known tricks is now cheap. The skill that still stands out is diagnosis: explaining why a model fails before you try to fix it.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.03329">arXiv</a></li>
+</ul>
+<h3 id="4-do-you-need-a-giant-llm-to-filter-rows-with-natural-language-often-not-arxiv261200949">4. Do you need a giant LLM to filter rows with natural language? Often not (arXiv:2612.00949)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper posted Dec 1, Oktie Hassanzadeh, Long Vu and Dharmashankar Subramanian tested whether &ldquo;semantic query engines,&rdquo; which let SQL filter rows with plain-English conditions, really need large LLMs.</li>
+<li><strong>Key details:</strong></li>
+<li>They focus on conditions with a fixed set of answers (yes/no or multiple choice), such as &ldquo;does this review mention a refund?&rdquo;, and compare small &ldquo;decision models&rdquo; against LLMs.</li>
+<li>With no labels, a 9B decision model matched or beat a 120B LLM on most SemBench queries it could answer, at about one-twelfth the cost.</li>
+<li>With 200 labels per condition, the best decision model was more accurate than every open-weight LLM tested on DecideBench, a new benchmark that chains many decisions with joins, negation and aggregates.</li>
+<li>Sending uncertain cases up to an LLM and trusting its answer mostly made results worse. The engine, DecideSQL, is built on DuckDB.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Many &ldquo;AI in SQL&rdquo; calls are really classification problems, so a small, calibrated classifier can do the job.</li>
+<li>The paper also scores answers against two references, what human labelers wrote and what the text literally says, and finds the winner can change depending on which one you pick.</li>
+<li><strong>The catch / Caveats:</strong> results are from the authors&rsquo; own benchmarks, and the decision model can&rsquo;t answer every query type.</li>
+<li><strong>Why it matters for you:</strong> before reaching for the biggest model, ask whether your task is a classifier in disguise. A few hundred labels plus a small model is often cheaper and better.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.00949">arXiv</a></li>
+</ul>
+<p><strong>Also noted:</strong> a NeurIPS 2026 datasets-track paper finds that two popular graph self-supervised methods (MaskGAE, GraphMAE) don&rsquo;t consistently beat well-tuned supervised GNNs, and proposes a simple baseline called GrASP (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.02140">arXiv:2612.02140</a>).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-keras-316-pluggable-backends-and-a-quiet-change-to-number-precision">5. Keras 3.16: pluggable backends and a quiet change to number precision</h3>
+<ul>
+<li><strong>What happened:</strong> Keras 3.16.0 was released on Dec 3.</li>
+<li><strong>Key details:</strong></li>
+<li>Backends no longer have to live inside Keras: a separate <code>keras_&lt;name&gt;</code> package loads when <code>KERAS_BACKEND</code> names it. MLX (Apple silicon) arrives this way via <code>keras-mlx</code>, and OpenVINO moved out to <code>keras-openvino</code>.</li>
+<li><strong>Breaking:</strong> on JAX, NumPy and PyTorch, 64-bit inputs now produce 32-bit results by default. Use <code>keras.config.set_x64_mode("explicit_x64")</code> to keep float64. Old <code>.keras</code> files storing weights as <code>model.weights.npz</code> no longer load, and the minimum PyTorch is now 2.6.</li>
+<li>New pieces include a <code>SparseCategoricalFocalCrossentropy</code> loss, <code>label_smoothing</code> for <code>SparseCategoricalCrossentropy</code>, a <code>Mosaic</code> augmentation layer, and <code>GroupedQueryAttention</code> as the official name for that layer.</li>
+<li><code>steps_per_execution &gt; 1</code> now works on PyTorch, and runs on-device on JAX for faster training loops. TensorBoard logging works without TensorFlow installed.</li>
+<li><strong>Background:</strong> float64 stores numbers with about 16 significant digits, float32 with about 7. Most deep learning is fine in float32, but statistics code (variances, sums of many small numbers) can drift.</li>
+<li><strong>Why it matters for you:</strong> if you upgrade and your numbers shift in the 7th decimal place, this is why. Pin versions in <code>requirements.txt</code> so an upgrade never surprises you mid-project.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://github.com/keras-team/keras/releases/tag/v3.16.0">Keras GitHub release v3.16.0</a></li>
+</ul>
+<h3 id="6-hugging-face-transformers-525-loads-optimized-kernels-by-default">6. Hugging Face Transformers 5.25 loads optimized kernels by default</h3>
+<ul>
+<li><strong>What happened:</strong> Transformers v5.25.0 (Dec 1, with a 5.25.1 patch on Dec 2) made the <code>kernels</code> package a required dependency and switched on Hub-hosted kernels by default in <code>from_pretrained</code>.</li>
+<li><strong>Key details:</strong></li>
+<li>Supported layers such as RMSNorm and rotary position embeddings (RoPE) may now automatically load faster GPU code downloaded from the Hugging Face Hub.</li>
+<li><code>attn_implementation="flash_attention_2"</code> now works even without the <code>flash-attn</code> package installed, by falling back to a Hub kernel.</li>
+<li>To get the old behavior, pass <code>use_kernels=False</code>. The release also adds models including Amazon&rsquo;s Ergo, Physical Intelligence&rsquo;s PI0.5 and BharatGen&rsquo;s Param2Moe, and deprecates tensor parallelism for mixture-of-experts models.</li>
+<li><strong>Background:</strong> a &ldquo;kernel&rdquo; is a small program that runs one operation on the GPU. Hand-tuned kernels can be several times faster than generic ones. See today&rsquo;s deep learning concept.</li>
+<li><strong>The catch / Caveats:</strong> code downloaded at load time is a new dependency to trust and pin. For reproducible experiments, record which kernels ran or turn them off.</li>
+<li><strong>Why it matters for you:</strong> a library upgrade can change speed and, occasionally, tiny numerical results. Note your library versions in every experiment log.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://github.com/huggingface/transformers/releases/tag/v5.25.0">GitHub: huggingface/transformers v5.25.0</a></li>
+</ul>
+<p><strong>Also noted:</strong> a still-open GitHub issue reports that Hugging Face&rsquo;s antivirus scan skipped all 487 sampled model files of 2 GiB or larger, while most still showed an overall &ldquo;safe&rdquo; badge. Prefer <code>safetensors</code> files over pickle-based <code>.bin</code> files from unknown uploaders (<a target="_blank" rel="noopener" href="https://github.com/huggingface/hub-docs/issues/2850">GitHub issue</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-big-tech-backs-a-us-call-to-switch-to-post-quantum-encryption-now">7. Big Tech backs a US call to switch to post-quantum encryption now</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 2, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing new US government guidance to accelerate migration to post-quantum cryptography &ldquo;as soon as possible.&rdquo;</li>
+<li><strong>Key details:</strong></li>
+<li>The same day, the White House cyber office (ONCD), NSA and CISA issued a joint statement on recent advances in cryptographic capabilities, and the NSA told national security systems to speed up their transition.</li>
+<li>The agencies said recent AI advances &ldquo;do not present an immediate and widespread threat&rdquo; to encryption in use today, and that frontier AI companies had responsibly disclosed findings affecting some systems.</li>
+<li>The context: on Nov 30, Anthropic released four theoretical lattice-cryptography papers made with unreleased Claude models. Anthropic said they have no practical consequences for current security, since the attack only works at key sizes far larger than those used in practice.</li>
+<li>The companies&rsquo; statement names no deadline. Cloudflare and Google both target full post-quantum security by 2029.</li>
+<li><strong>Background:</strong> &ldquo;post-quantum cryptography&rdquo; means encryption designed to resist future quantum computers. NIST has standardized algorithms such as ML-KEM (for setting up shared keys) and ML-DSA (for digital signatures).</li>
+<li><strong>Why it matters for you:</strong> AI is now a research tool in fields far from ML, including cryptography. And if you store sensitive data, &ldquo;encrypt it&rdquo; will come with a new question: which algorithm, and how soon must it change?</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Anthropic</a>, <a target="_blank" rel="noopener" href="https://officechai.com/ai/anthropic-openai-google-microsoft-apple-amazon-cloudflare-and-oracle-back-us-government-call-to-accelerate-post-quantum-cryptography-migration/">OfficeChai</a></li>
+</ul>
+<h3 id="8-snowflakes-product-revenue-grows-45-as-ai-agents-pull-in-new-users">8. Snowflake&rsquo;s product revenue grows 45% as AI agents pull in new users</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 2, Snowflake reported results for its fiscal third quarter (ended Oct 31).</li>
+<li><strong>Key details:</strong></li>
+<li>Product revenue was $1.68 billion, up 45% year over year; total revenue was $1.74 billion, up 43%.</li>
+<li>Net revenue retention rose to 129% from 126% last quarter, and 906 customers now spend over $1 million a year, up 32%.</li>
+<li>Its AI agent product, CoWork, reached more than 8,500 accounts, adding over 2,700 in the quarter. Guidance for next quarter is 40% to 41% product revenue growth.</li>
+<li><strong>Background:</strong> &ldquo;net revenue retention&rdquo; of 129% means that existing customers, as a group, spent 29% more than a year earlier, after subtracting those who left or cut back.</li>
+<li><strong>Why it matters for you:</strong> cloud data warehouses remain a core data science workplace, and growth there means jobs. SQL plus one warehouse (Snowflake, BigQuery or Databricks) is still one of the most hireable skill pairs.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm">Snowflake Form 8-K (SEC)</a></li>
+</ul>
+<h3 id="9-microsofts-buyout-offer-to-60000-employees-closes-dec-9">9. Microsoft&rsquo;s buyout offer to 60,000 employees closes Dec 9</h3>
+<ul>
+<li><strong>What happened:</strong> Microsoft&rsquo;s voluntary exit offer, announced Oct 26 and open to about 60,000 employees in the US, Canada, India and the UK, closes on Dec 9.</li>
+<li><strong>Key details:</strong></li>
+<li>The packages match regular severance. Teams such as Windows, Xbox, Copilot, finance and HR are eligible; sales, security and some data-center roles are excluded.</li>
+<li>Microsoft expects fewer than 5% to accept; Gartner estimates 5% to 7%, or about 3,000 to 4,200 people.</li>
+<li>CEO Satya Nadella has pointed to the 11-developer team behind Microsoft&rsquo;s Cowork agent, which directs AI agents to do most of the coding, as a template. On whether AI-driven layoffs could follow, he said: &ldquo;I wish I could just sit here and say it&rsquo;ll all be the same. I cannot.&rdquo;</li>
+<li><strong>Why it matters for you:</strong> big employers are reorganizing around small teams that supervise AI tools. Practice that now: use coding assistants on projects, but make sure you can check and explain everything they produce.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://finance.yahoo.com/technology/ai/articles/microsoft-faces-critical-december-9-180219477.html">Yahoo Finance</a>, <a target="_blank" rel="noopener" href="https://fortune.com/2026/12/02/satya-nadella-microsoft-buyouts-60000-employees-ai/">Fortune</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-learning-curves-how-much-labeled-data-is-enough">Machine Learning: Learning Curves (How Much Labeled Data Is Enough?)</h3>
+<p><strong>In one sentence:</strong> A learning curve plots a model&rsquo;s validation score against the number of training examples, so you can see whether more data would still help.</p>
+<p><strong>Intuition:</strong> Learning a language: your first 100 words make a huge difference, the next 100 help a lot, but word number 10,000 barely changes how well you get by. Models behave the same way. Gains are big early, then flatten.</p>
+<p><strong>Formula / Tiny example:</strong> illustrative validation accuracy at different label counts:</p>
+<table>
+<thead>
+<tr>
+<th>Labels</th>
+<th>50</th>
+<th>100</th>
+<th>200</th>
+<th>400</th>
+<th>800</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>0.71</td>
+<td>0.78</td>
+<td>0.83</td>
+<td>0.85</td>
+<td>0.86</td>
+</tr>
+</tbody>
+</table>
+<p>Each doubling adds +7, +5, +2, then +1 point. Going from 400 to 800 labels doubles the labeling cost for one point. Also plot the training score: if it is far above validation, the model is overfitting (high variance) and more data helps; if both are low and close, the model is too simple, and more data won&rsquo;t fix it.</p>
+<pre><code class="language-python">from sklearn.model_selection import learning_curve
+sizes, train_sc, val_sc = learning_curve(
+    model, X, y, train_sizes=[50, 100, 200, 400, 800], cv=5)
+print(val_sc.mean(axis=1))  # one mean validation score per size
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> budgeting labeling projects, deciding between collecting data and changing the model, and comparing how &ldquo;data-hungry&rdquo; two methods are.</p>
+<p><strong>Common pitfalls:</strong> reading one noisy point as a trend (use cross-validation and look at the spread); and assuming the curve keeps rising forever when it has clearly flattened.</p>
+<p><strong>In today&rsquo;s news:</strong> Crashtral needed 44 simulations to adapt to a new truck versus 108 for a specialist (story 1), and the decision-model study fixes a budget of 200 labels per condition (story 4). Both are points on a learning curve.</p>
+<h3 id="llms-grouped-query-attention-gqa">LLMs: Grouped-Query Attention (GQA)</h3>
+<p><strong>In one sentence:</strong> Grouped-query attention lets several query heads share one set of key and value heads, shrinking the memory an LLM needs while it generates text.</p>
+<p><strong>Intuition:</strong> A class of 32 students (query heads) each with a personal tutor is expensive. Put them in 8 study groups, one tutor per group: every student still asks their own questions, but you pay for 8 tutors instead of 32.</p>
+<p><strong>Formula / Tiny example:</strong> the KV cache (stored keys and values for past tokens) needs, per token: 2 (keys and values) × layers × KV heads × head size × bytes per number.</p>
+<ul>
+<li>Standard attention, 32 layers, 32 KV heads, head size 128, 16-bit numbers (2 bytes): 2 × 32 × 32 × 128 × 2 = 524,288 bytes = 512 KiB per token.</li>
+<li>GQA with 8 KV heads: 2 × 32 × 8 × 128 × 2 = 131,072 bytes = 128 KiB per token, 4x smaller.</li>
+<li>For an 8,192-token conversation: 4 GiB versus 1 GiB.</li>
+</ul>
+<pre><code class="language-python">import keras
+attn = keras.layers.GroupedQueryAttention(
+    head_dim=128, num_query_heads=32, num_key_value_heads=8)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> most modern open LLMs, including the Llama, Qwen and Mistral families, because it allows longer contexts and more simultaneous users on the same GPU.</p>
+<p><strong>Common pitfalls:</strong> assuming GQA reduces the model&rsquo;s compute (it mainly cuts memory and memory traffic); and setting query heads to a number not divisible by KV heads, which is invalid.</p>
+<p><strong>In today&rsquo;s news:</strong> Keras 3.16 makes <code>GroupedQueryAttention</code> the official name for this layer (story 5).</p>
+<h3 id="deep-learning-fused-gpu-kernels-and-flashattention">Deep Learning: Fused GPU Kernels and FlashAttention</h3>
+<p><strong>In one sentence:</strong> A fused kernel does several math steps in one trip through GPU memory instead of one trip per step, and FlashAttention is the famous fused kernel for attention.</p>
+<p><strong>Intuition:</strong> Cooking with the fridge across the house: fetching each ingredient separately, chopping, and putting leftovers back between every step is slow. Bring everything to the counter once, do all the steps, and put back only the finished dish. On GPUs, moving data to and from memory is often slower than the math itself.</p>
+<p><strong>Formula / Tiny example:</strong> computing <code>relu(x @ W + b)</code> unfused writes and rereads two intermediate results to main GPU memory; a fused kernel keeps them in fast on-chip memory. For attention, the score matrix for an 8,192-token sequence has 8,192 × 8,192 = 67,108,864 entries. At 2 bytes each that is 128 MiB per head, or 4 GiB across 32 heads. FlashAttention processes it in small tiles and never stores the full matrix, giving the same result exactly (up to rounding) with far less memory.</p>
+<pre><code class="language-python">import torch.nn.functional as F
+# PyTorch picks a fused (Flash or memory-efficient) kernel when it can
+out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> almost every modern LLM for training and inference, plus normalization layers and optimizers.</p>
+<p><strong>Common pitfalls:</strong> expecting bit-identical outputs between fused and unfused versions (tiny rounding differences are normal); and benchmarking speed on CPU or tiny inputs, where fusion barely matters.</p>
+<p><strong>In today&rsquo;s news:</strong> Transformers 5.25 now loads Hub kernels by default, and FlashAttention works without the separate <code>flash-attn</code> package (story 6).</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/mistral-ai-introduces-crashtral-for-full-vehicle-crash-simulation/">Unite.AI: Mistral AI Introduces Crashtral for Full-Vehicle Crash Simulation</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Blog: Introducing Gemini 4 Live and Gemini 4 Live Translate</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.03329">arXiv: Fantastic ML Discoveries and Where to Find Them (2612.03329)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.00949">arXiv: Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models (2612.00949)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.02140">arXiv: Benchmarking Graph Self-Supervised Learning for Node-Level Tasks (2612.02140)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/keras-team/keras/releases/tag/v3.16.0">GitHub: Keras v3.16.0 release</a></li>
+<li><a target="_blank" rel="noopener" href="https://whatsnew.fyi/product/keras/releases/v3.16.0">What&rsquo;s New: Keras v3.16.0 release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/huggingface/transformers/releases/tag/v5.25.0">GitHub: Transformers v5.25.0 release</a></li>
+<li><a target="_blank" rel="noopener" href="https://newreleases.io/project/pypi/transformers/release/5.25.0">NewReleases: Transformers 5.25.0</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/huggingface/hub-docs/issues/2850">GitHub: hub-docs issue #2850, files of 2 GiB and over are not scanned</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Anthropic: Joint statement on transition to post-quantum cryptography</a></li>
+<li><a target="_blank" rel="noopener" href="https://officechai.com/ai/anthropic-openai-google-microsoft-apple-amazon-cloudflare-and-oracle-back-us-government-call-to-accelerate-post-quantum-cryptography-migration/">OfficeChai: Tech companies back US government call to accelerate post-quantum migration</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm">SEC: Snowflake Q3 fiscal 2027 earnings (Form 8-K)</a></li>
+<li><a target="_blank" rel="noopener" href="https://finance.yahoo.com/technology/ai/articles/microsoft-faces-critical-december-9-180219477.html">Yahoo Finance: Microsoft faces a critical December 9 deadline</a></li>
+<li><a target="_blank" rel="noopener" href="https://fortune.com/2026/12/02/satya-nadella-microsoft-buyouts-60000-employees-ai/">Fortune: Microsoft&rsquo;s 11-developer Cowork team is Nadella&rsquo;s template</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

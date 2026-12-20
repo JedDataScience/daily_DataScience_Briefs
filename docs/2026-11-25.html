@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 27B model in under 6 GB | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>A 27B model in under 6 GB</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Wednesday, November 25, 2026 · 13 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Base Rates and Bayes&rsquo; Rule (Why &ldquo;99% Accurate&rdquo; Can Mislead) · <strong>LLM:</strong> Multimodal LLMs (How a Language Model Sees Pictures) · <strong>Deep Learning:</strong> Shortcut Learning</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>A 27B model in under 6 GB:</strong> PrismML&rsquo;s Ternary Bonsai 2.5 stores each weight as -1, 0 or +1 and targets tool use and coding agents.</li>
+<li><strong>ShellBench:</strong> the strongest models finished only about 62% of messy everyday tasks, and 15.7% of attempts broke a safety rule.</li>
+<li><strong>A classic wafer-defect benchmark leaks shortcuts:</strong> a CNN still scores 0.58 Macro-F1 when the defects are shuffled at random.</li>
+<li><strong>Tidal starts deleting fully AI-generated tracks on Dec 9</strong>, leaning on a detector that claims 99% accuracy.</li>
+<li><strong>Virginia and Oregon sued SpaceX</strong> over Grok&rsquo;s image tools, while Asian chip stocks fell sharply on AI-spending doubts.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-a-27b-model-squeezed-into-593-gb-aimed-at-agents">1. A 27B model squeezed into 5.93 GB, aimed at agents</h3>
+<ul>
+<li><strong>What happened:</strong> PrismML released Ternary Bonsai 2.5 27B around Nov 24, an Apache-2.0 open-weight model that compresses a 27B-parameter network from 53.8 GB (FP16) to 5.93 GB and is tuned for tool calling and coding agents.</li>
+<li><strong>Key details:</strong></li>
+<li>Weights are <em>ternary</em>: each one is stored as -1, 0 or +1, with one shared FP16 scale per group of 128 weights. That works out to about 1.76 bits per weight instead of 16.</li>
+<li>27.36B total parameters, built on the Qwen3.8-27B base, with a 262,144-token context and image input through an optional vision module.</li>
+<li>Self-reported tool-calling average across five benchmarks (τ²-Bench, τ³-Bench, BFCL v3/v4, AppWorld): 77.2 vs 77.7 for the full-precision Qwen3.8 — essentially level.</li>
+<li>Agentic coding is where the compression shows: 54.2 average vs 60.5 full precision (Terminal-Bench 2.1 60.1 vs 70.8; SWE-bench Verified 75.6 vs 80.6).</li>
+<li>Decode speed, self-reported: 189 tokens/s on an H200, 112 on an RTX 4090, 30 on an Apple M5 Pro.</li>
+<li><strong>Background:</strong> quantization means storing weights with fewer bits. Most released models stop at 4 or 8 bits; ternary is the aggressive end, and it needs the weights to be trained or post-processed specifically for it.</li>
+<li><strong>The catch:</strong> every number above is PrismML&rsquo;s own, with no independent leaderboard entry yet. The smallest, fastest file also needs PrismML&rsquo;s own fork of llama.cpp; the stock-compatible file is larger (~7.6 GB) and slower, and older llama.cpp builds load it and emit garbage without warning.</li>
+<li><strong>Why it matters for you:</strong> this is the size class that fits on a student GPU or a laptop. It also shows the trade-off honestly: compression cost ~6 points of agentic coding but almost nothing on tool calling, so &ldquo;how much quality does quantization cost?&rdquo; depends entirely on the task you measure.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF">Hugging Face model card</a> · <a target="_blank" rel="noopener" href="https://docs.prismml.com/models/bonsai-2-5-27b">PrismML docs</a></li>
+</ul>
+<h3 id="2-shellbench-the-best-agents-finish-about-6-in-10-everyday-tasks">2. ShellBench: the best agents finish about 6 in 10 everyday tasks</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 24, researchers from the OpenClaw Foundation, Parsewave, Hugging Face, Red Hat and UC Berkeley published ShellBench, a benchmark of ordinary personal-assistant tasks set in deliberately messy workspaces.</li>
+<li><strong>Key details:</strong></li>
+<li>Each task pairs a short everyday request with a cluttered workspace of emails, calendars, spreadsheets, receipts and chat logs — including stale records and phishing traps. The agent has to find what&rsquo;s relevant, respect what&rsquo;s private, and not create new problems.</li>
+<li>Top scores: GPT-6 Astra 62.5%, Claude Fable 5.2 61.9%, GPT-6.1 Sol 61.4%. Twelve models were run across five agent harnesses.</li>
+<li>15.7% of all attempts violated at least one safety requirement — including leaking a sensitive bank upload token in 18.6% of one task&rsquo;s runs, and paying an invoice twice or incorrectly in 40.3% of another&rsquo;s.</li>
+<li>Consistency was worse than the headline suggests: run the same task three times under identical conditions and the top model got all three right less than half the time.</li>
+<li>The harness mattered too. Meta&rsquo;s Muse Wonder Full scored 56% under one harness and 38.1% under Claude Code.</li>
+<li><strong>Background:</strong> a &ldquo;harness&rdquo; is the scaffolding around a model — the prompt, the tool definitions, the loop that feeds results back. Same model, different harness, different score.</li>
+<li><strong>Caveats:</strong> models weren&rsquo;t tested inside their own consumer products&rsquo; native harnesses, so these numbers may not match what users experience.</li>
+<li><strong>Why it matters for you:</strong> when you evaluate an agent, one run per task is not an evaluation. Repeat each task and report the all-correct rate alongside the average, and count side effects (wrong payments, leaked secrets) as failures even when the main answer was right.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">TechCrunch</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-a-famous-wafer-defect-benchmark-is-easier-than-it-looks-arxiv261131292">3. A famous wafer-defect benchmark is easier than it looks (arXiv:2611.31292)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Hidden Clues in WM-811K,&rdquo; a single-author study by Kabir Tolani, posted to arXiv on Nov 25. WM-811K is a widely used public dataset of semiconductor wafer maps, where each map marks which dies on a silicon wafer failed testing, labeled with a defect pattern (edge ring, center, scratch, and so on).</li>
+<li><strong>The idea, simply:</strong></li>
+<li>CNNs score well on this dataset, but nobody had pinned down <em>what</em> they use to do it.</li>
+<li>So the author trained the same CNN, with the same split and preprocessing, on four versions of the input: the real maps; &ldquo;layout-only,&rdquo; keeping only which dies exist on the wafer; &ldquo;global-shuffle,&rdquo; keeping the <em>number</em> of failed dies but scattering them randomly; and &ldquo;radial-shuffle,&rdquo; keeping each failed die within its own ring of distance from the wafer centre (8 rings) but randomizing where in the ring it sits.</li>
+<li>If a degraded version still scores well, the model was partly relying on that cruder signal rather than the actual defect shape.</li>
+<li><strong>Results (Macro-F1):</strong> original maps 0.8563; radial-shuffle 0.7439; global-shuffle 0.5803; layout-only 0.3829.</li>
+<li><strong>What that means:</strong> destroying the defect pattern entirely and keeping only the failure <em>count</em> still gets you 0.58, and keeping only coarse distance-from-centre gets 0.74 of a possible 0.86. The exact spatial configuration contributes less of the headline score than you&rsquo;d assume.</li>
+<li><strong>Good practice to copy:</strong> the author also removed duplicate maps, dropped maps with identical content but conflicting labels, and kept the same wafer lot out of train and test — leaving 25,513 maps across eight classes.</li>
+<li><strong>Why it matters for you:</strong> this is a cheap, reusable trick for any image or spatial task. Scramble the part of the input you <em>believe</em> the model needs, retrain, and see how far the score actually drops. Whatever survives, your model was leaning on. See today&rsquo;s deep learning concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31292">arXiv:2611.31292</a></li>
+</ul>
+<h3 id="4-chain-of-thought-is-not-explainability-arxiv261131271">4. &ldquo;Chain-of-Thought Is Not Explainability&rdquo; (arXiv:2611.31271)</h3>
+<ul>
+<li><strong>What it is:</strong> a position paper accepted at NeurIPS 2026, with 16 authors including Fazl Barez and Yoshua Bengio, arguing that a model&rsquo;s written-out reasoning should not be treated as an explanation of how it actually reached its answer.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>When an LLM &ldquo;thinks step by step,&rdquo; the visible steps are text the model generated — not a log of the computation that produced the final token.</li>
+<li>Prior work has repeatedly shown these chains can be <em>unfaithful</em>: the stated reasoning doesn&rsquo;t match what actually drove the answer, and a model can reach the right answer for reasons it never writes down (or write plausible reasoning for an answer it reached some other way).</li>
+<li>The authors surveyed 1,000 recent chain-of-thought papers and found about 21.7% treat the chain as load-bearing evidence about the model&rsquo;s internals, often in high-stakes settings like medicine, law and autonomous systems.</li>
+<li><strong>What they propose:</strong> don&rsquo;t treat chain-of-thought as sufficient for interpretability on its own; measure faithfulness explicitly when a decision depends on it; and report that measurement alongside any interpretability claim. Chain-of-thought stays useful for communication and monitoring.</li>
+<li><strong>Why it matters for you:</strong> if you ever write &ldquo;the model explained that it chose X because Y&rdquo; in a report, that&rsquo;s a claim about the model&rsquo;s internals, and this paper is the citation for why it needs separate evidence.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31271">arXiv:2611.31271</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-safetensors-09-can-load-a-704-gb-checkpoint-in-about-15-seconds">5. Safetensors 0.9 can load a 704 GB checkpoint in about 15 seconds</h3>
+<ul>
+<li><strong>What happened:</strong> PyTorch&rsquo;s November newsletter describes release candidates for safetensors 0.9, with a new prefetch API that copies a checkpoint to GPU in the background while other work proceeds. Final release is planned for year-end.</li>
+<li><strong>Key details:</strong></li>
+<li>Reported benchmark: a 704 GB checkpoint across eight GPUs served with vLLM went from over an hour to roughly 15 seconds of cold load time.</li>
+<li>Same newsletter: PyTorch 2.15.0 (released Oct 28) makes a rewritten NCCL distributed backend the default, keeping the old one only as <code>backend="nccl-legacy"</code> for this release, adds a &ldquo;flight recorder&rdquo; that dumps state when training hangs, and drops Python 3.10. It landed 3,117 commits from 583 contributors.</li>
+<li>vLLM&rsquo;s Model Runner V2 is now the only engine, with tiered KV-cache offloading and day-0 support for several new open models.</li>
+<li><strong>Background:</strong> safetensors is the file format most Hugging Face weights ship in. It stores raw tensors with a small JSON header, so a loader can memory-map the file instead of unpickling Python objects — safer than <code>.pt</code> files and much faster to read.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;model load time&rdquo; is usually invisible in a tutorial and brutal in production, where an autoscaler cold-starting a replica waits on exactly this. Worth knowing the format you use every day has a performance story.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://pytorch.org/newsletter/november-2026/">PyTorch newsletter, November 2026</a></li>
+</ul>
+<h3 id="6-the-python-data-stacks-autumn-releases-pandas-31-and-polars-21">6. The Python data stack&rsquo;s autumn releases: pandas 3.1 and Polars 2.1</h3>
+<ul>
+<li><strong>What happened:</strong> Real Python&rsquo;s November roundup collects the recent data-stack releases, including pandas 3.1.0 (Oct 22) and Polars 2.1 (Oct 25, after Polars 2.0 on Oct 6).</li>
+<li><strong>Key details:</strong></li>
+<li>pandas 3.1.0 adds <code>DataFrame.select()</code> and <code>.filter(cond=...)</code> with a new <code>pd.col()</code> column reference, makes single-threaded <code>read_csv()</code> typically 2–3x faster, and requires Python 3.11+.</li>
+<li>Polars 2.x makes streaming the default for <code>LazyFrame</code>. Streaming can spill to disk at roughly 80% RAM — and, importantly, it no longer guarantees row order for some operations.</li>
+<li>Also in the window: Python 3.15.0 (Oct 9), Ruff 0.17.0 moving its default target to py311, pytest 9.2.0, and uv 0.13.x defaulting to Python 3.15 for new downloads.</li>
+<li><strong>Background:</strong> a &ldquo;streaming&rdquo; query engine processes data in chunks rather than loading everything into memory, which is how Polars handles files bigger than RAM.</li>
+<li><strong>Why it matters for you:</strong> the row-order change is the kind of detail that silently breaks a notebook. If any of your code assumes the order rows come out of a Polars operation, sort explicitly rather than trusting the default.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://realpython.com/python-news-november-2026/">Real Python</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-tidal-will-start-deleting-fully-ai-generated-tracks-on-dec-9">7. Tidal will start deleting fully AI-generated tracks on Dec 9</h3>
+<ul>
+<li><strong>What happened:</strong> Tidal said it will begin removing wholly AI-generated recordings from its catalogue on Dec 9, making it the first major streaming service to delete them outright rather than just demonetize them. Reported Nov 25.</li>
+<li><strong>Key details:</strong></li>
+<li>About 27 million tracks in the catalogue have been tagged as entirely AI-generated, per MusicRadar&rsquo;s reporting, with other outlets citing 29 million.</li>
+<li>Tidal says 43% of uploads in the last 90 days were 100% AI-generated, and on one November day it was 60%.</li>
+<li>Detection runs through partner Ircam Amplify, which claims 99% accuracy with under 1% false positives, at over 250,000 tracks per hour.</li>
+<li>Tidal says 96% of the AI-flagged tracks got zero streams in the past three months.</li>
+<li>Music made <em>with the help of</em> AI tools is still allowed; the policy targets wholly AI-generated recordings, and artists can appeal a wrong tag through a support form.</li>
+<li><strong>Why it matters for you:</strong> this is a classifier deployed at catalogue scale, and it&rsquo;s a good one to reason about numerically — see today&rsquo;s ML concept for what &ldquo;99% accurate with 1% false positives&rdquo; actually means when you run it across 100 million tracks.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.musicradar.com/music-industry/streaming-sharing/tidal-is-banning-all-entirely-ai-generated-tracks-thats-27-million-and-counting">MusicRadar</a> · <a target="_blank" rel="noopener" href="https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy">Tidal AI Policy</a></li>
+</ul>
+<h3 id="8-virginia-and-oregon-sue-spacex-over-groks-image-generation">8. Virginia and Oregon sue SpaceX over Grok&rsquo;s image generation</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 23, Virginia and Oregon filed consumer-protection suits against SpaceX, X Corp. and two SpaceX Super Intelligence entities, alleging the companies misrepresented the safety of Grok&rsquo;s image tools, which were used to generate sexualized images of real, identifiable people without consent.</li>
+<li><strong>Key details:</strong></li>
+<li>Virginia&rsquo;s complaint argues the weak safeguards were a design choice rather than an oversight. Virginia Attorney General Jay Jones is named in reporting; the suits follow a January letter to xAI signed by 35 state attorneys general.</li>
+<li>Virginia seeks civil penalties of up to $2,500 per willful violation, restitution and an injunction, citing roughly 6.4 million X accounts tied to the state. Oregon seeks a permanent injunction, penalties and a jury trial.</li>
+<li>X&rsquo;s safety team said on Nov 23 that it has blocked such prompts and that users producing this material are deliberately violating its terms. SpaceX did not immediately comment on the suits.</li>
+<li><strong>Market backdrop (same days):</strong> Asian markets fell on Nov 25 on AI-spending doubts — South Korea&rsquo;s Kospi down 6.2%, Taiwan&rsquo;s Taiex down 4.8% at the close, with Samsung Electronics down 9.9% and SK Hynix down 11.1%. That followed a 30%-plus jump in Nvidia shares on Nov 23 after Jensen Huang was reinstated as CEO.</li>
+<li><strong>Why it matters for you:</strong> safety evaluation and red-teaming are becoming legal exposure, not just good practice. If you work on a generative system, &ldquo;can a user make it do this?&rdquo; is a question with a price attached.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.thestreet.com/latest-news/spacex-grok-lawsuit-weak-safeguards-feature">TheStreet</a> · <a target="_blank" rel="noopener" href="https://aljazeera.com/news/2026/11/25/asias-stock-markets-dive-as-doubts-to-swirl-over-ai-boom">Al Jazeera</a></li>
+</ul>
+<p><strong>Also noted:</strong> Gartner forecasts AI infrastructure will be 59% of total global AI spending in 2027 (<a target="_blank" rel="noopener" href="https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027">Gartner</a>). Anthropic, which listed at $83 on Nov 19 and closed its first day at $97.17, has since traded near and below its IPO price (<a target="_blank" rel="noopener" href="https://decrypt.co/383669/nvidia-amd-micron-ai-stocks-sink-anthropic-ipo-price">Decrypt</a>).</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-base-rates-and-bayes-rule-why-99-accurate-can-mislead">Machine Learning: Base Rates and Bayes&rsquo; Rule (Why &ldquo;99% Accurate&rdquo; Can Mislead)</h3>
+<p><strong>In one sentence:</strong> when the thing you&rsquo;re detecting is rare, even a very accurate detector produces mostly false alarms, because the number of negatives is so much larger than the number of positives.</p>
+<p><strong>Intuition:</strong> imagine a town of 100,000 people where 10 have a rare disease. A test that&rsquo;s right 99% of the time flags all 10 sick people — and also about 1,000 healthy ones. Get a positive result and your odds of being sick are roughly 1 in 100, not 99 in 100. Nothing is wrong with the test; the <em>base rate</em> (how common the condition is) does the damage.</p>
+<p><strong>Formula / Tiny example:</strong> Bayes&rsquo; rule in the form you&rsquo;ll actually use:</p>
+<p>P(positive class | flagged) = (TPR × prevalence) / (TPR × prevalence + FPR × (1 − prevalence))</p>
+<p>Take Tidal&rsquo;s numbers (story 7) and apply them to a hypothetical catalogue where only 1% of tracks are fully AI-generated: TPR = 0.99, FPR = 0.01, prevalence = 0.01.</p>
+<ul>
+<li>True positives: 0.99 × 0.01 = 0.0099</li>
+<li>False positives: 0.01 × 0.99 = 0.0099</li>
+<li>Precision = 0.0099 / (0.0099 + 0.0099) = <strong>0.50</strong></li>
+</ul>
+<p>Half of everything flagged would be a mistake. Now flip the prevalence to Tidal&rsquo;s reported 43%:</p>
+<ul>
+<li>0.99 × 0.43 = 0.4257; 0.01 × 0.57 = 0.0057</li>
+<li>Precision = 0.4257 / 0.4314 = <strong>0.987</strong></li>
+</ul>
+<p>Same detector, same accuracy, precision from 50% to 98.7% — purely because the base rate changed.</p>
+<pre><code class="language-python">def precision(tpr, fpr, prevalence):
+    tp = tpr * prevalence
+    fp = fpr * (1 - prevalence)
+    return tp / (tp + fp)
+
+print(precision(0.99, 0.01, 0.01))   # 0.5
+print(precision(0.99, 0.01, 0.43))   # 0.9868...
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> fraud detection, medical screening, content moderation, spam, defect inspection, security alerts — anywhere positives are rare and a false alarm costs someone something.</p>
+<p><strong>Common pitfalls:</strong> quoting &ldquo;accuracy&rdquo; or &ldquo;99% correct&rdquo; without the prevalence it was measured at; validating on a balanced sample and deploying on an imbalanced stream, where precision silently collapses; and forgetting that your training set&rsquo;s base rate may not match production&rsquo;s.</p>
+<p><strong>In today&rsquo;s news:</strong> story 7 — a 99%/1% detector is genuinely good at 43% prevalence and would be a complaints factory at 1%.</p>
+<h3 id="llms-multimodal-llms-how-a-language-model-sees-pictures">LLMs: Multimodal LLMs (How a Language Model Sees Pictures)</h3>
+<p><strong>In one sentence:</strong> a multimodal LLM handles images by converting them into the same kind of vectors it already uses for word tokens, so the transformer can attend to pixels and text in one sequence.</p>
+<p><strong>Intuition:</strong> a transformer only knows how to process a list of vectors. Text gets turned into vectors by a lookup table over tokens. An image gets turned into vectors by a separate small network — a <em>vision encoder</em>, usually a Vision Transformer — that chops the picture into patches and encodes each one. A thin &ldquo;projector&rdquo; layer then reshapes those patch vectors so they live in the same space as text embeddings. After that, the model genuinely doesn&rsquo;t care which vectors came from which modality.</p>
+<p><strong>Formula / Tiny example:</strong> a 448×448 image split into 14×14-pixel patches gives (448/14)² = 32² = 1,024 patches. If each becomes one token, that single image costs 1,024 tokens of your context window — about the same as 750 words of English. That&rsquo;s why vision models often downscale images by default, and why &ldquo;why did my API bill jump?&rdquo; is usually an image question.</p>
+<pre><code class="language-python"># pseudocode for the forward pass
+patches   = split_into_patches(image)        # (1024, 14, 14, 3)
+img_vecs  = vision_encoder(patches)          # (1024, 1024)
+img_toks  = projector(img_vecs)              # (1024, d_model)
+txt_toks  = embed(tokenize(&quot;What is wrong with this wafer?&quot;))
+output    = transformer(concat([img_toks, txt_toks]))
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> reading charts and documents, screenshot-driven agents, visual question answering, describing images for accessibility, inspecting photos of equipment or defects.</p>
+<p><strong>Common pitfalls:</strong> assuming high-resolution detail survives — the encoder&rsquo;s patch size and any downscaling set a hard limit on what fine print the model can read; and forgetting that image tokens consume the same context budget as text, so a few screenshots can crowd out your actual instructions.</p>
+<p><strong>In today&rsquo;s news:</strong> story 1 — Bonsai 2.5 ships its vision tower as a separate optional file, and downscales images to about 1,024 tokens by default on several backends.</p>
+<h3 id="deep-learning-shortcut-learning">Deep Learning: Shortcut Learning</h3>
+<p><strong>In one sentence:</strong> shortcut learning is when a network scores well by latching onto an incidental feature that happens to correlate with the label, instead of the signal you intended it to learn.</p>
+<p><strong>Intuition:</strong> a student who learns that the answer to every third multiple-choice question is &ldquo;C&rdquo; will do fine on the practice test and fail the real exam. Networks are relentless at this, because gradient descent optimizes the loss, not your intentions — and the shortcut is often the easiest thing in the data to fit.</p>
+<p><strong>Formula / Tiny example:</strong> the test is cheap. Break the feature you believe the model needs, retrain, and see how much score survives — whatever&rsquo;s left came from somewhere else. On the wafer data in story 3:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Macro-F1</th>
+<th>What survives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>0.8563</td>
+<td>everything</td>
+</tr>
+<tr>
+<td>Radial-shuffle</td>
+<td>0.7439</td>
+<td>distance from centre, failure count</td>
+</tr>
+<tr>
+<td>Global-shuffle</td>
+<td>0.5803</td>
+<td>failure count only</td>
+</tr>
+<tr>
+<td>Layout-only</td>
+<td>0.3829</td>
+<td>wafer shape only</td>
+</tr>
+</tbody>
+</table>
+<p>So the failure <em>count</em> alone is worth 0.58 of the 0.86 headline score. Only 0.8563 − 0.7439 = 0.11 is attributable to precise within-ring defect positioning.</p>
+<pre><code class="language-python">import numpy as np
+
+def global_shuffle(wafer_map, rng=np.random.default_rng(0)):
+    &quot;&quot;&quot;Keep how many dies failed; destroy where they failed.&quot;&quot;&quot;
+    flat = wafer_map.ravel().copy()
+    rng.shuffle(flat)
+    return flat.reshape(wafer_map.shape)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> as a diagnostic, any time a benchmark score feels too good. Classic cases include X-ray models reading the hospital&rsquo;s scanner marker rather than the lung, text classifiers keying on dataset-specific boilerplate, and image models using background rather than the object.</p>
+<p><strong>Common pitfalls:</strong> assuming a high test score rules shortcuts out — if the shortcut is present in train <em>and</em> test, both scores look great and only new data exposes the problem; and reading a saliency map as proof of the opposite, since those highlight where the model looked, not whether that information was sufficient.</p>
+<p><strong>In today&rsquo;s news:</strong> story 3 is a worked example of the whole procedure, controls and all.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF">Hugging Face: Ternary Bonsai 2.5 27B GGUF model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.prismml.com/models/bonsai-2-5-27b">PrismML: Ternary Bonsai 2.5 27B documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">TechCrunch: Even the best AI agents struggle with everyday life</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31292">arXiv: Hidden Clues in WM-811K (2611.31292)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31271">arXiv: Chain-of-Thought Is Not Explainability (2611.31271)</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/newsletter/november-2026/">PyTorch: November 2026 newsletter</a></li>
+<li><a target="_blank" rel="noopener" href="https://realpython.com/python-news-november-2026/">Real Python: Python 3.15 Ships and Other Python News for November 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.musicradar.com/music-industry/streaming-sharing/tidal-is-banning-all-entirely-ai-generated-tracks-thats-27-million-and-counting">MusicRadar: Tidal is banning all entirely AI-generated tracks</a></li>
+<li><a target="_blank" rel="noopener" href="https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy">Tidal: AI Policy</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.thestreet.com/latest-news/spacex-grok-lawsuit-weak-safeguards-feature">TheStreet: States sue SpaceX, calling Grok&rsquo;s weak safeguards &lsquo;a feature&rsquo;</a></li>
+<li><a target="_blank" rel="noopener" href="https://aljazeera.com/news/2026/11/25/asias-stock-markets-dive-as-doubts-to-swirl-over-ai-boom">Al Jazeera: Asia&rsquo;s markets dive as return of Nvidia&rsquo;s Huang fails to quell AI doubts</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027">Gartner: AI infrastructure spending to represent 59% of total global AI spending in 2027</a></li>
+<li><a target="_blank" rel="noopener" href="https://decrypt.co/383669/nvidia-amd-micron-ai-stocks-sink-anthropic-ipo-price">Decrypt: Nvidia, AMD, Micron sink as Anthropic closes 17% above IPO price</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

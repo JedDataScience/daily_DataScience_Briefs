@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ant Group open-sourced a 560B medical model | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Ant Group open-sourced a 560B medical model</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Sunday, November 29, 2026 · 8 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 4 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Selection Bias · <strong>LLM:</strong> Prompt Sensitivity · <strong>Deep Learning:</strong> Occlusion (Leave-One-Out) Attribution</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Ant Group open-sourced a 560B medical model:</strong> LingSante-3.1-flash runs about 25B parameters per token, ships under MIT, and leads some of Ant&rsquo;s own medical benchmarks, but the only outside score found so far is 23.3% on a hard long-context test.</li>
+<li><strong>One irrelevant word can throw off an LLM&rsquo;s reasoning:</strong> a new paper finds models are steered by prompt words they themselves call irrelevant, and muting one such word raised math accuracy by up to 8.9 points.</li>
+<li><strong>LLMs haven&rsquo;t (yet) changed how science is written:</strong> an analysis of 2.5 million papers from 2015 to 2025 finds mostly smooth continuation of older trends after ChatGPT.</li>
+<li><strong>Black Friday online sales hit a record $13.1B,</strong> and Adobe says shoppers arriving from AI chatbots converted 68% better than other visitors. Read that number carefully (see today&rsquo;s ML concept).</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-ant-groups-lingsante-31-flash-an-open-560b-model-built-for-medicine">1. Ant Group&rsquo;s LingSante-3.1-flash: an open 560B model built for medicine</h3>
+<ul>
+<li><strong>What happened:</strong> Ant Group&rsquo;s Ling team announced LingSante-3.1-flash on Nov 22 (the weights appeared on Hugging Face on Nov 19), with press coverage running through Nov 28. It is an open-weight medical model released under the MIT license.</li>
+<li><strong>Key details:</strong></li>
+<li>560B total parameters, about 25B <em>active</em> per token (roughly 4.5%). The mixture-of-experts layers have 512 routed experts plus 1 shared expert, and each token uses 8.</li>
+<li>Hybrid attention: 63 linear-attention (KDA) layers and 9 full-attention (gated MLA) layers. The model card says 1M tokens of context, but the quantized MXFP4 version&rsquo;s config caps the default at 262,144 tokens, a discrepancy several outlets flagged.</li>
+<li>A companion vision model, LingSante-3.1-air-VL (124B total, 5.5B active, 256K context, also MIT), takes images and video as well as text.</li>
+<li>Self-reported results: HealthBench Professional 65.72 vs. 64.18 for GPT-6 Astra and 61.19 for Claude Opus 5.5. It trails on others, e.g. MedXpertQA-Text 57.27 vs. 71.35 for Gemini 4 Argon, and MedQA-USMLE 94.50 vs. 97.33 for GPT-6 Astra.</li>
+<li><strong>Background:</strong> &ldquo;MIT license&rdquo; means you may use, modify and sell products built on the weights as long as you keep the copyright notice. It says nothing about medical safety: a license is not a regulatory approval.</li>
+<li><strong>The catch:</strong> all of those benchmark rows are Ant&rsquo;s own, several benchmarks are internal, and rival numbers were copied from each rival&rsquo;s own model card rather than run in one common setup. The one independent score found, from Artificial Analysis&rsquo;s private medical long-context benchmark (as reported by OrcaRouter), is 23.3%. Ant&rsquo;s own card says the model is for research and evaluation and is not a medical device.</li>
+<li><strong>Why it matters for you:</strong> health is one of the hottest areas for data science jobs, and this is a textbook case for reading a model card critically: check who ran the benchmarks, whether comparisons used the same setup, and whether the config file matches the headline specs.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://ultrathink.ai/news/inclusionai-lingsante-3-1-560b-medical-weights">Ultrathink</a>, <a target="_blank" rel="noopener" href="https://www.orcarouter.ai/blog/lingsante-3-1-flash-medical-parity-one-independent-score">OrcaRouter</a>, <a target="_blank" rel="noopener" href="https://itbrief.asia/story/ant-open-sources-medical-ai-models-for-healthcare-use">iTBrief Asia</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="2-llms-get-steered-by-words-they-admit-are-irrelevant-arxiv261127317">2. LLMs get steered by words they admit are irrelevant (arXiv:2611.27317)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Do Language Models Know Which Words Steer Their Reasoning?&rdquo; by Yanbei Jiang, Chao Lei, Jey Han Lau, Krista A. Ehinger and Rena Gao Wei, submitted Nov 20.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Remove one word at a time from the prompt and measure how much the model&rsquo;s next-token probabilities shift (see today&rsquo;s deep learning concept). Words whose removal flips the model&rsquo;s top prediction are &ldquo;pivot&rdquo; words.</li>
+<li>Then ask the same model whether each pivot word actually matters. Often it says no. The authors call this <em>Phantom Context Influence</em>: the model is steered by words it judges to be irrelevant.</li>
+<li>Their fix, &ldquo;Online KV Suppression,&rdquo; finds the most influential word the model judges irrelevant, blanks out its stored internal state (its KV-cache entries), and re-generates the answer.</li>
+<li><strong>Results:</strong></li>
+<li>Across four open models (Qwen-3.5 4B and 9B, Gemma-3 12B and 27B) and five reasoning benchmarks, muting a single word improved chain-of-thought accuracy by up to 8.9 points (Qwen-3.5-4B on GSM8K: 72.3 to 81.2). Average gains were smaller: +1.1 to +3.9 points per model.</li>
+<li>Human annotators agreed the flagged words were irrelevant 87% of the time in a 150-word sample.</li>
+<li><strong>The catch:</strong> it needs access to the model&rsquo;s internals, so closed frontier models weren&rsquo;t tested, and only one word is suppressed at a time.</li>
+<li><strong>Why it matters for you:</strong> if you evaluate an LLM with one prompt wording, your score includes some luck from incidental words. Test several phrasings and report the spread (see today&rsquo;s LLM concept).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.27317">arXiv:2611.27317</a></li>
+</ul>
+<h3 id="3-llms-have-not-yet-transformed-how-science-is-written-arxiv261122975">3. LLMs have not (yet) transformed how science is written (arXiv:2611.22975)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Large Language Models Have Not Yet Transformed Science&rdquo; by Ron Bekkerman, Nichole Li, Bahareh Kargar and Mark Somers, submitted Nov 17 and circulating in this week&rsquo;s research digests.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The authors analysed 2.5 million full-text papers across five disciplines from 2015 to 2025, tracking word choice, paper structure, how claims are made, and who collaborates.</li>
+<li>If ChatGPT (late 2022) changed science, you&rsquo;d expect a visible break in those trends afterwards.</li>
+<li><strong>Results:</strong></li>
+<li>Apart from some word-frequency shifts, most pre-2023 trends simply continued, with no broad break after late 2022.</li>
+<li>Two apparent changes had other explanations: faster growth of computer science co-author teams was concentrated in Asia, and an apparent drop in biomedical topic diversity mostly reflected more standardised article formats.</li>
+<li><strong>The catch:</strong> &ldquo;no visible break yet&rdquo; in text features is not proof that AI isn&rsquo;t changing research practice, and changes may lag publication by years.</li>
+<li><strong>Why it matters for you:</strong> this is a nice model of how to test a hype claim with data: define measurable trends, look for a break at the event date, and check alternative explanations before crediting the obvious cause.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.22975">arXiv:2611.22975</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="4-record-131b-black-friday-online-and-ai-referred-shoppers-converted-68-better">4. Record $13.1B Black Friday online, and AI-referred shoppers converted 68% better</h3>
+<ul>
+<li><strong>What happened:</strong> Adobe Analytics reported on Nov 28 that U.S. Black Friday (Nov 27) online spending reached a record $13.1 billion, up 11.1% from 2025 and above its own $12.9 billion forecast.</li>
+<li><strong>Key details:</strong></li>
+<li>Visits to U.S. retail sites that came from AI chat services or AI browsers doubled (+100%) year over year. That&rsquo;s far slower growth than 2025&rsquo;s +805%, from a much larger base.</li>
+<li>Those AI-referred visits converted to purchases 68% better than other visits (the gap was 38% in 2025), with 126% more revenue per visit.</li>
+<li>Adobe forecasts $15.1 billion for Cyber Monday (+6.2%). Stores went the other way: PassBy counted about 930 million store visits, down 2.2%.</li>
+<li><strong>Background:</strong> &ldquo;conversion rate&rdquo; is the share of visits that end in a purchase. &ldquo;AI-referred&rdquo; here means only clicks on a link inside an AI chatbot or browser; assistants built into retailers&rsquo; own apps aren&rsquo;t counted.</li>
+<li><strong>The catch:</strong> Adobe doesn&rsquo;t disclose what share of all traffic comes from AI, and CMSWire notes that fewer than 17% of U.S. internet users use generative AI weekly for shopping (per EMARKETER). People who click through from a chatbot have often already decided what to buy, so the conversion gap isn&rsquo;t proof that AI <em>causes</em> more buying.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;AI visitors convert 68% better&rdquo; is a classic case for a data scientist to ask &ldquo;compared with whom?&rdquo; Self-selected groups differ before any treatment happens. Today&rsquo;s ML concept works through the numbers.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/">CMSWire</a>, <a target="_blank" rel="noopener" href="https://www.foxbusiness.com/retail/black-friday-online-shopping-sales-beat-expectations">Fox Business</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-selection-bias">Machine Learning: Selection Bias</h3>
+<p><strong>In one sentence:</strong> selection bias happens when the people (or rows) in a group got there in a way that&rsquo;s related to the outcome, so comparing groups mixes up &ldquo;who chose this&rdquo; with &ldquo;what this did.&rdquo;</p>
+<p><strong>Intuition:</strong> gym members are fitter than non-members, but partly because fit people choose to join gyms. Membership and fitness are linked before the gym does anything.</p>
+<p><strong>Formula / Tiny example:</strong> suppose there are two kinds of shoppers, and the channel itself has <em>no effect</em> on either:
+- &ldquo;Ready to buy&rdquo; shoppers convert at 10%; &ldquo;browsers&rdquo; convert at 1%.
+- AI chatbot visitors: 60% ready, 40% browsers → 0.6 × 10% + 0.4 × 1% = 6.4%.
+- Search-ad visitors: 20% ready, 80% browsers → 0.2 × 10% + 0.8 × 1% = 2.8%.
+- 6.4 / 2.8 ≈ 2.29, so AI visitors &ldquo;convert 129% better,&rdquo; purely because of who arrives through each channel.</p>
+<pre><code class="language-python">import numpy as np
+mix = {&quot;ai&quot;: 0.6, &quot;search&quot;: 0.2}            # share of ready-to-buy visitors
+rate = lambda p: p * 0.10 + (1 - p) * 0.01
+print({k: round(rate(p), 3) for k, p in mix.items()})   # {'ai': 0.064, 'search': 0.028}
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> any observational comparison: marketing channels, users who adopt a feature vs. those who don&rsquo;t, patients who choose a treatment. Randomized A/B tests remove it by deciding the group with a coin flip.</p>
+<p><strong>Common pitfalls:</strong> (1) Reading a raw group difference as a causal effect. (2) Training a model only on people who passed an earlier filter (e.g., approved loans) and then applying it to everyone.</p>
+<p><strong>In today&rsquo;s news:</strong> story 4&rsquo;s 68% conversion gap.</p>
+<h3 id="llms-prompt-sensitivity">LLMs: Prompt Sensitivity</h3>
+<p><strong>In one sentence:</strong> prompt sensitivity is how much an LLM&rsquo;s output, or its benchmark score, changes when you change wording that shouldn&rsquo;t matter.</p>
+<p><strong>Intuition:</strong> a student who aces a question when it says &ldquo;apples&rdquo; but fails it when it says &ldquo;oranges&rdquo; hasn&rsquo;t really learned the math. The same test applies to models.</p>
+<p><strong>Formula / Tiny example:</strong> run the same 500 math questions with four prompt templates and get accuracies of 72%, 81%, 76% and 69%.
+- Mean = (72 + 81 + 76 + 69) / 4 = 298 / 4 = 74.5%.
+- Range = 81 − 69 = 12 points. If two models differ by 3 points on a single template, that gap is well inside this spread.</p>
+<pre><code class="language-python">templates = [&quot;Q: {q}\nA:&quot;, &quot;Solve: {q}&quot;, &quot;{q}\nThink step by step.&quot;, &quot;Problem: {q}&quot;]
+scores = [evaluate(model, t) for t in templates]   # report mean AND spread
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> robust evaluation, prompt engineering, and red-teaming (checking whether harmless-looking text changes behaviour).</p>
+<p><strong>Common pitfalls:</strong> (1) Tuning a prompt on the test set and reporting the best score, which is overfitting by another name. (2) Comparing two models that were each run with a different prompt.</p>
+<p><strong>In today&rsquo;s news:</strong> story 2 shows a single irrelevant word can move a 4B model&rsquo;s GSM8K accuracy by 8.9 points (72.3 to 81.2).</p>
+<h3 id="deep-learning-occlusion-leave-one-out-attribution">Deep Learning: Occlusion (Leave-One-Out) Attribution</h3>
+<p><strong>In one sentence:</strong> occlusion attribution measures how important each part of an input is by removing (or masking) that part and seeing how much the model&rsquo;s output changes.</p>
+<p><strong>Intuition:</strong> to find which ingredient makes a soup salty, cook it again leaving out one ingredient at a time and taste each version.</p>
+<p><strong>Formula / Tiny example:</strong> importance(word) = P(answer | full input) − P(answer | input without that word).
+- The model gives the correct answer probability 0.80 with the full prompt.
+- Without &ldquo;Tom&rdquo;: 0.20, so importance = 0.80 − 0.20 = 0.60 (an important word).
+- Without &ldquo;sunny&rdquo;: 0.55, so importance = 0.25. If &ldquo;sunny&rdquo; has nothing to do with the question, that&rsquo;s a warning sign.</p>
+<pre><code class="language-python">base = prob_of_answer(model, tokens)
+scores = {w: base - prob_of_answer(model, tokens[:i] + tokens[i+1:])
+          for i, w in enumerate(tokens)}
+</code></pre>
+<p>For images, the same idea slides a grey patch across the picture and maps where the prediction drops.</p>
+<p><strong>When it&rsquo;s used:</strong> explaining image classifiers, debugging text models, and finding spurious cues. Story 2 compares whole next-token distributions (using Jensen–Shannon divergence) instead of one probability.</p>
+<p><strong>Common pitfalls:</strong> (1) It&rsquo;s slow: one extra forward pass per word or patch. (2) Removing a piece creates an unnatural input the model never saw in training, so some of the change can come from that strangeness rather than the piece&rsquo;s importance.</p>
+<p><strong>In today&rsquo;s news:</strong> story 2 uses leave-one-out to find the &ldquo;pivot&rdquo; words that steer reasoning.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://ultrathink.ai/news/inclusionai-lingsante-3-1-560b-medical-weights">Ultrathink: InclusionAI Posts LingSante-3.1: a 560B Flash Model and a 124B Vision Model, Both MIT</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.orcarouter.ai/blog/lingsante-3-1-flash-medical-parity-one-independent-score">OrcaRouter: LingSante-3.1-flash Tops HealthBench — Outside It&rsquo;s 23.3%</a></li>
+<li><a target="_blank" rel="noopener" href="https://itbrief.asia/story/ant-open-sources-medical-ai-models-for-healthcare-use">iTBrief Asia: Ant open-sources medical AI models for healthcare use</a></li>
+<li><a target="_blank" rel="noopener" href="https://wpnews.pro/news/ant-group-releases-560b-open-weight-medical-moe-model-benchmarks-are-self-window">wpnews: Ant Group Releases 560B Open-Weight Medical MoE Model; Benchmarks Are Self-Reported, Context Window Discrepancy Noted</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/inclusionAI/LingSante-3.1-flash">Hugging Face: inclusionAI/LingSante-3.1-flash</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.27317">arXiv: Do Language Models Know Which Words Steer Their Reasoning? (2611.27317)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.22975">arXiv: Large Language Models Have Not Yet Transformed Science (2611.22975)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/">CMSWire: Adobe Black Friday Data Shows Chatbot Shoppers Outbuy Everyone Else</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.foxbusiness.com/retail/black-friday-online-shopping-sales-beat-expectations">Fox Business: Black Friday online sales hit $13.1 billion, topping Adobe forecast</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.forbes.com/sites/joanverdon/2026/11/28/black-friday-isnt-dead-but-definitely-different-as-ai-and-online-grow/">Forbes: Black Friday Isn&rsquo;t Dead, But Definitely Different As AI, And Online Grow</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

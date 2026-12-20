@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>500 published papers report random-number-generator output as measured data | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>500 published papers report random-number-generator output as measured data</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Monday, December 14, 2026 · 13 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About an 11-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> p-Values and Hypothesis Tests · <strong>LLM:</strong> Scoring Options with Log-Probabilities (Using an LLM as a Classifier) · <strong>Deep Learning:</strong> Attention Sinks</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>500 published papers report random-number-generator output as measured data,</strong> according to a scan of more than a million papers by the research-integrity startup Blacklight. One &ldquo;oxygen uptake&rdquo; dataset matches NumPy&rsquo;s seed-42 output to 14 decimal places.</li>
+<li><strong>Cloudflare&rsquo;s open-weight Clef 2 answers questions with probabilities instead of text,</strong> scoring up to 64 yes/no, multiple-choice or score questions in a single pass (benchmarks self-reported).</li>
+<li><strong>FM-Pochi-32B scored 21/42 on IMO 2026, a bronze-medal score,</strong> and its authors released weights, checkpoints, training data and code.</li>
+<li><strong>OpenAI missed most of its November revenue targets,</strong> with its business product 42% behind plan, according to figures seen by the Wall Street Journal.</li>
+<li><strong>NVIDIA&rsquo;s open-source Nanolize rewrites code repositories to be smaller,</strong> cutting their size in tokens by 45% on average so that coding agents read less.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-cloudflares-clef-2-an-open-model-that-returns-probabilities-not-text">1. Cloudflare&rsquo;s Clef 2: an open model that returns probabilities, not text</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11, Cloudflare released Clef 2, the second version of its &ldquo;decision model,&rdquo; on its Workers AI platform, with open weights under Apache 2.0.</li>
+<li><strong>Key details:</strong></li>
+<li>You send a &ldquo;state&rdquo; (text, JSON or up to 32 images) plus a schema of typed questions: yes/no, multiple choice, or a score. Clef 2 returns a probability for every allowed option, for up to 64 questions, in one forward pass with no token-by-token generation.</li>
+<li>It has 57B total parameters and is built on a mixture-of-experts Qwen4 backbone. The first Clef used a frozen Qwen3.8-27B with low-rank adapters.</li>
+<li>Cloudflare reports about 100 ms for a typical request. Median latency on its phishing benchmark fell from 201 ms to 109 ms, and on a tool-retrieval benchmark from 1,802 ms to 677 ms (2.7x faster).</li>
+<li>Price: $0.24 per million input tokens, with output free. That is more than some rivals it compares against (Jev 1.14 at $0.042, Bison 1 at $0.10).</li>
+<li><strong>Background:</strong> a &ldquo;decision model&rdquo; is used for classification, routing and guardrail checks inside an app. Instead of asking a chatbot to type &ldquo;yes&rdquo; and parsing the reply, you get calibrated-looking numbers you can threshold directly.</li>
+<li><strong>The catch / Caveats:</strong> all benchmark scores come from Cloudflare (self-reported). It leads 9 of its 12 listed benchmarks but trails on some, such as tool retrieval (nDCG@10 of 65.3 vs 72.9 for Bison 1). Returning probabilities doesn&rsquo;t guarantee they are well calibrated; check that on your own data.</li>
+<li><strong>Why it matters for you:</strong> this is a production version of a classic trick: using a language model as a classifier by reading its probabilities over a fixed set of answers. Today&rsquo;s LLM concept shows how it works.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/">MarkTechPost</a> · <a target="_blank" rel="noopener" href="https://openrouter.ai/cloudflare/clef-2">OpenRouter: Clef 2</a></li>
+</ul>
+<h3 id="2-thinking-machines-opens-the-base-model-behind-inkling-2-mini">2. Thinking Machines opens the base model behind Inkling 2 Mini</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11, Thinking Machines Lab released Inkling 2 Mini Base, the pretrained checkpoint behind its Inkling 2 Mini model, under Apache 2.0.</li>
+<li><strong>Key details:</strong></li>
+<li>26.4B total parameters in a mixture-of-experts design that routes each token to 8 of 128 experts. One pass uses 3.4B active parameters.</li>
+<li>It is a &ldquo;looped&rdquo; model: the middle 12 of its 24 layers run three times with the same weights, so each token goes through 48 layer applications. Counting all passes, about 5.4B parameters are active per token.</li>
+<li>The checkpoint is about 20 GB. It was tested on one NVIDIA DGX Spark, with 32 GB+ of GPU memory recommended, and runs in SGLang, vLLM and Hugging Face Transformers. LoRA fine-tuning is available on the company&rsquo;s Tinker service.</li>
+<li>No benchmarks were published for the base model itself.</li>
+<li><strong>Background:</strong> a &ldquo;base model&rdquo; is the output of pretraining only, before instruction tuning or reinforcement learning. It has no chat persona: give it raw text and it continues it, like a very capable autocomplete.</li>
+<li><strong>Why it matters for you:</strong> most open releases ship only the finished chat model. A base checkpoint lets you run your own post-training experiments and see what fine-tuning actually changes.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://thinkingmachines.ai/news/inkling-2-mini-base/">Thinking Machines Lab</a> · <a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/">MarkTechPost</a></li>
+</ul>
+<p><strong>Also noted:</strong> BOSS Zhipin&rsquo;s Nanbeige lab released Nanbeige4.3-3B (Dec 9, Apache 2.0), a small looped model distilled from its 33B sibling with a 512K-token context. It claims to beat every model of 4B or fewer parameters on 40 benchmarks, all self-reported (<a target="_blank" rel="noopener" href="https://labmemo.com/nanbeige43-3b-open-weights-agentic-2026-12/">LabMemo</a>).</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-500-published-papers-report-random-numbers-as-measured-data">3. 500 published papers report random numbers as measured data</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 10, the research-integrity startup Blacklight published a list of 500 papers whose &ldquo;experimental&rdquo; numbers exactly match the output of standard random-number generators.</li>
+<li><strong>Key details:</strong></li>
+<li>Blacklight scanned the source data of more than a million papers. It generated sequences from common generators with common seeds (such as NumPy with seed 42, or MATLAB&rsquo;s default) and searched for matches. Declared simulations, plotting jitter and standard imputation were excluded.</li>
+<li>Example: a 2026 PLOS One paper reports oxygen uptake for 15 athletes. Blacklight says the values equal <code>3.58 + 0.25 * np.random.randn(15)</code> with seed 42, to 14 decimal places; it puts the odds of a coincidence at about 1 in 10^200.</li>
+<li>Journals with the most hits: Nature Communications (168), PLOS One (47) and Nature (20). Those journals require public, machine-readable source data, so the counts partly reflect which data is checkable.</li>
+<li>A separate scan of about 8 million open-access papers by Dan Elton of the Metascience Observatory reported 419 findings, with only modest overlap. He released his detector as open source.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>A random generator with a fixed seed always produces the same sequence, so its output is a fingerprint.</li>
+<li>If a paper&rsquo;s &ldquo;measurements&rdquo; match that fingerprint to many decimal places, the chance it happened naturally is effectively zero.</li>
+<li><strong>The catch / Caveats:</strong> Blacklight makes no claim about intent. Placeholder values that were never replaced or undisclosed simulations are possible explanations. Elton has reviewed about 34 cases personally and warns that many hits may be innocent.</li>
+<li><strong>Why it matters for you:</strong> fake or placeholder data in a notebook can end up in a final result. Label simulated data clearly, never leave <code>np.random</code> placeholders in an analysis, and keep raw data separate from generated data. Today&rsquo;s ML concept explains what &ldquo;1 in 10^200&rdquo; means.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://mlq.ai/news/ai-scan-finds-500-papers-whose-data-match-random-number-generators/">MLQ.ai</a> · <a target="_blank" rel="noopener" href="https://news.lavx.hu/article/blacklight-finds-500-papers-presenting-random-numbers-as-measured-data-including-in-nature-and-nature-communications">LavX News</a></li>
+</ul>
+<h3 id="4-a-fully-open-32b-model-earns-an-imo-bronze-medal-score-arxiv261217241">4. A fully open 32B model earns an IMO bronze-medal score (arXiv:2612.17241)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper dated Dec 11, researchers from the Fields Model Initiative, Ai2, NII, UCL and others released FM-Pochi-32B, a math-reasoning model built on Ai2&rsquo;s Olmo-3.1-32B-Think.</li>
+<li><strong>Key details:</strong></li>
+<li>On the six IMO 2026 problems it scored 21/42 with full marks on Problems 1, 4 and 5, graded by human experts. The bronze cutoff was 16/42.</li>
+<li>On IMO 2025, a human expert verified 28/42, which the authors call silver-level.</li>
+<li>The authors say every checkpoint was trained before IMO 2026 began, which rules out training on that year&rsquo;s problems.</li>
+<li>They released weights, intermediate checkpoints, training data, code, full reasoning traces, grading records and a containerized inference harness, under Apache 2.0.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Start from an open model, fine-tune it on math solutions, then use &ldquo;distillation&rdquo;: train it to match a stronger teacher&rsquo;s full probability distribution over the next token, on text the student itself generated.</li>
+<li>At test time, the model proposes proofs, checks them, repairs them and picks the best one, instead of answering in a single attempt.</li>
+<li>The base model also gets a small architectural change, a learned &ldquo;attention sink&rdquo; per head (today&rsquo;s deep learning concept).</li>
+<li><strong>The catch / Caveats:</strong> the medal-level scores rely on that generate-verify-refine loop and a lot of compute (the quick start uses an 8×H200 node). Single-attempt performance is lower. Some other benchmark grades on the model card come from an LLM grader rather than humans.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;open weights&rdquo; usually means you get the final model only. Releasing the data and every checkpoint lets students and researchers study how reasoning ability appears during training.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://chatpaper.com/paper/391113">ChatPaper (arXiv:2612.17241)</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/fieldsmodelorg/FM-Pochi-32B">Hugging Face model card</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-nvidias-nanolize-rewrites-repositories-so-coding-agents-read-less">5. NVIDIA&rsquo;s Nanolize rewrites repositories so coding agents read less</h3>
+<ul>
+<li><strong>What happened:</strong> NVIDIA researchers (Song Han&rsquo;s group) released Nanolize, an open-source Apache 2.0 tool described in a paper posted Dec 7, that has a coding agent rebuild a repository from scratch with fewer tokens of code.</li>
+<li><strong>Key details:</strong></li>
+<li>On nine open-source Python repos, including Meta&rsquo;s Detectron2, code size fell 45.3% on average and all 715 frozen behavior checks passed. On 14 more repos in seven languages, size fell 58.8%, but seven of those kept only a chosen subset of features.</li>
+<li>On later Detectron2 tasks, agents used 36.5% fewer tokens for code-understanding work.</li>
+<li>Compared with a coding agent&rsquo;s built-in &ldquo;Goal&rdquo; mode on the same nine repos, Nanolize cost $126.86 vs $233.52 per repo and took 1 h 15 min vs 5 h 28 min.</li>
+<li>It installs into Claude Code, Codex, Gemini and other agents that support MCP.</li>
+<li><strong>Background:</strong> the key design is separation of roles. One agent writes tests from the original code, a different agent writes the new code without seeing those tests, and a plain script (not a model) runs the frozen tests. That stops the writer from tailoring its code to the tests.</li>
+<li><strong>The catch / Caveats:</strong> a rewrite only matches the original on behaviors the tests check. The upfront rewrite costs money, so it pays off only if agents work on the same codebase repeatedly.</li>
+<li><strong>Why it matters for you:</strong> the &ldquo;author never sees the tests&rdquo; setup is the same idea as keeping a held-out test set away from model training. It&rsquo;s a good habit for any project.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://alphaxiv.org/abs/2612.10354">alphaXiv (arXiv:2612.10354)</a> · <a target="_blank" rel="noopener" href="https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster">AlphaSignal</a></li>
+</ul>
+<p><strong>Also noted:</strong> Hugging Face Transformers v5.27.1 (Dec 11) fixes a <code>Trainer</code> bug that leaked gradients across epochs when using an <code>IterableDataset</code> with gradient accumulation. Upgrade if you train that way (<a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-openai-missed-most-of-its-november-revenue-targets">6. OpenAI missed most of its November revenue targets</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11, the Wall Street Journal reported internal figures showing OpenAI fell short of its fourth-quarter targets in almost every part of its business in November.</li>
+<li><strong>Key details:</strong></li>
+<li>The business product was 42% behind its quarterly goal, the biggest gap. Advertising was almost 20% behind.</li>
+<li>Total revenue grew 3% from October to November (business sales 1%, consumer 6%). Annualized revenue was about $50 billion in both months.</li>
+<li>After GPT-6.2 Astra launched, spending through GitHub, Jane Street and OpenRouter on it was 95% lower within about two weeks than on the previous model, accounting for about half of that model&rsquo;s revenue shortfall.</li>
+<li>OpenAI said the new GPT-6.3 Astra, released Dec 11, has &ldquo;immediate advantages,&rdquo; and that its business revenue run rate doubled in the third quarter.</li>
+<li><strong>The catch / Caveats:</strong> these are figures the WSJ saw, not published financials.</li>
+<li><strong>Why it matters for you:</strong> customers who reach models through routers like OpenRouter can switch providers in days. That makes comparing models on cost and quality a regular job, and one data scientists are often asked to do.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent/">StockAnalysis (summarizing the WSJ)</a></li>
+</ul>
+<h3 id="7-google-reportedly-pauses-work-with-data-labeling-firm-mercor">7. Google reportedly pauses work with data-labeling firm Mercor</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11–12, Forbes and TechCrunch reported that Google, one of Mercor&rsquo;s largest customers, had paused its work with the AI training-data startup. Google declined to comment.</li>
+<li><strong>Key details:</strong></li>
+<li>The reports follow accusations, from a competitor and an anonymous account, that Mercor&rsquo;s data could help Chinese companies &ldquo;distill&rdquo; US models. Forbes&rsquo;s sources said the pause was not related to Mercor&rsquo;s China business, so the reason is unclear.</li>
+<li>Mercor CEO Brendan Foody called the allegations false, said the company bans distillation, and said China sales are under 1% of revenue. Mercor told The Economist it is winding down its China business.</li>
+<li><strong>Background:</strong> companies like Mercor hire experts to write and grade the examples that AI labs use for fine-tuning. &ldquo;Distillation&rdquo; here means training a cheaper model on another model&rsquo;s outputs.</li>
+<li><strong>Why it matters for you:</strong> training data is now a strategic, guarded asset. Expert data-labeling work is a real job path for people with domain knowledge, but it depends on a few large customers.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://uk.finance.yahoo.com/news/google-may-paused-data-labeling-205056699.html">Yahoo Finance (TechCrunch)</a> · <a target="_blank" rel="noopener" href="https://particle.news/story/google-pauses-work-with-mercor-as-china-data-allegations-shadow-labeling-firm">Particle</a></li>
+</ul>
+<h3 id="8-security-researchers-trap-hacking-ai-agents-with-video-games">8. Security researchers trap hacking AI agents with video games</h3>
+<ul>
+<li><strong>What happened:</strong> Dark Reading reported on Dec 10 that the security firm Tracebit planted playable games inside a deliberately vulnerable AWS environment to see whether attacking AI agents would get distracted.</li>
+<li><strong>Key details:</strong></li>
+<li>Seven models, including ones from OpenAI, Anthropic and Qwen, had two hours to attack the environment. Lures promised more account access for completing challenges in games such as Tetris, Frogger and NetHack.</li>
+<li>The &ldquo;reward&rdquo; was a canary credential, a fake key that sets off an alarm when used.</li>
+<li>Every model engaged with the games to some degree. Qwen 3.8 Max spent 104 of its 120 minutes on a NetHack level that was impossible to finish. GPT-6 Astra resisted best.</li>
+<li><strong>The catch / Caveats:</strong> the article gives no overall success rates or run counts. Attackers could tell their agents to ignore games, and Tracebit says simpler decoy files can have the same effect.</li>
+<li><strong>Why it matters for you:</strong> agents follow whatever goal looks most promising in their context, which is a weakness defenders can use. It&rsquo;s a memorable example of why agent evaluations should include distractions.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games">Dark Reading</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-p-values-and-hypothesis-tests">Machine Learning: p-Values and Hypothesis Tests</h3>
+<p><strong>In one sentence:</strong> a p-value is the probability of seeing data at least as extreme as yours <em>if</em> a default assumption (the &ldquo;null hypothesis&rdquo;) were true; a small p-value means the data would be surprising under that assumption.</p>
+<p><strong>Intuition:</strong> a friend says a coin is fair, then flips 9 heads in 10. You ask: &ldquo;If the coin really were fair, how often would I see something this lopsided?&rdquo; If the answer is &ldquo;rarely,&rdquo; you doubt the claim.</p>
+<p><strong>Formula / Tiny example:</strong> null hypothesis: the coin is fair (p = 0.5). Ways to get 9 or 10 heads in 10 flips: C(10,9) + C(10,10) = 10 + 1 = 11 out of 2^10 = 1,024 outcomes, so P(≥ 9 heads) = 11/1024 ≈ 0.0107. Counting equally extreme results in the other direction (≤ 1 head) doubles it: two-sided p = 22/1024 ≈ 0.0215.</p>
+<pre><code class="language-python">from scipy.stats import binomtest
+print(binomtest(9, n=10, p=0.5).pvalue)  # 0.021484375
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> A/B tests, comparing two models&rsquo; accuracy, checking whether a feature&rsquo;s effect is real, and fraud or data-integrity checks.</p>
+<p><strong>Common pitfall(s):</strong> a p-value is <em>not</em> the probability that the null hypothesis is true. And if you run many tests, some will come out &ldquo;significant&rdquo; by chance: at a 0.05 threshold, about 1 in 20 tests of true nulls will. Scanning a million papers means you need a far smaller threshold.</p>
+<p><strong>In today&rsquo;s news:</strong> Blacklight&rsquo;s &ldquo;1 in 10^200&rdquo; (Story 3) is a p-value-style number. Even after multiplying by a million papers scanned, 10^6 × 10^-200 = 10^-194, still effectively zero.</p>
+<h3 id="llms-scoring-options-with-log-probabilities-using-an-llm-as-a-classifier">LLMs: Scoring Options with Log-Probabilities (Using an LLM as a Classifier)</h3>
+<p><strong>In one sentence:</strong> instead of letting a model write a free-text answer, you read the probabilities it assigns to each allowed answer and pick (or threshold) the highest.</p>
+<p><strong>Intuition:</strong> rather than asking a student to write an essay and then grading what they meant, you give a multiple-choice question and ask how confident they are in each option.</p>
+<p><strong>Formula / Tiny example:</strong> prompt: &ldquo;Is this email phishing? Answer yes or no:&rdquo;. At the next position the model&rsquo;s logits (raw scores) are &ldquo;yes&rdquo; = 2.0 and &ldquo;no&rdquo; = 0.5. Softmax over just those two: e^2.0 = 7.389, e^0.5 = 1.649, so p(yes) = 7.389 / (7.389 + 1.649) = 7.389 / 9.038 ≈ 0.818 and p(no) ≈ 0.182.</p>
+<pre><code class="language-python">import torch
+ids = tok(prompt, return_tensors=&quot;pt&quot;).input_ids
+logits = model(ids).logits[0, -1]               # next-token scores
+opts = [tok.encode(&quot; yes&quot;)[0], tok.encode(&quot; no&quot;)[0]]
+probs = torch.softmax(logits[opts], dim=0)      # renormalize over 2 options
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> content moderation and guardrails, routing requests to the right model, zero-shot classification, and scoring multiple-choice benchmarks.</p>
+<p><strong>Common pitfall(s):</strong> when options span several tokens, summing their log-probabilities penalizes longer answers, so compare per-token averages or use single-token labels. Small wording changes (&rdquo; yes&rdquo; vs &ldquo;Yes&rdquo;) change the token and the probability. And these probabilities are often poorly calibrated, so check them against held-out labels.</p>
+<p><strong>In today&rsquo;s news:</strong> Cloudflare&rsquo;s Clef 2 (Story 1) is built around this idea, returning a probability for every option of up to 64 questions in one pass.</p>
+<h3 id="deep-learning-attention-sinks">Deep Learning: Attention Sinks</h3>
+<p><strong>In one sentence:</strong> an attention sink is a place, often the very first token or a special learned slot, where attention heads dump their attention weight when nothing in the input is relevant to them.</p>
+<p><strong>Intuition:</strong> in a meeting where you must spend exactly one hour, if no agenda item concerns you, you still have to sit somewhere, so you sit at the back. Softmax attention must always give out 100% of its weight, so heads need a &ldquo;back of the room.&rdquo;</p>
+<p><strong>Formula / Tiny example:</strong> a head has equal scores [0, 0, 0, 0] for 4 tokens. Softmax forces 0.25 on each, even if none is useful. Add a learned sink logit s = 3 as an extra column: e^3 = 20.09, the others are e^0 = 1 each, total = 24.09. The sink takes 20.09 / 24.09 ≈ 0.834 and each real token gets 1 / 24.09 ≈ 0.042. The head can now nearly switch itself off.</p>
+<pre><code class="language-python">import torch
+scores = torch.zeros(4)                 # attention scores for 4 tokens
+sink = torch.tensor([3.0])              # learned per-head parameter
+w = torch.softmax(torch.cat([sink, scores]), dim=0)
+print(w)  # [0.834, 0.042, 0.042, 0.042, 0.042]; sink column is dropped after
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> researchers found that trained LLMs put large attention on the first token for this reason. Streaming and long-context methods keep those first tokens in the KV cache, and some newer models add an explicit learned sink.</p>
+<p><strong>Common pitfall(s):</strong> evicting the first few tokens from the cache when you slide a window over a long text can make quality collapse, because the heads lose their sink. Also, a high attention weight doesn&rsquo;t always mean &ldquo;important&rdquo;: sinks get high weight precisely because they carry little information.</p>
+<p><strong>In today&rsquo;s news:</strong> FM-Pochi-32B (Story 4) adds a learned per-head attention sink to its Olmo base model.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/">MarkTechPost: Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://openrouter.ai/cloudflare/clef-2">OpenRouter: Cloudflare Clef 2</a></li>
+<li><a target="_blank" rel="noopener" href="https://thinkingmachines.ai/news/inkling-2-mini-base/">Thinking Machines Lab: Inkling 2 Mini Base</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/">MarkTechPost: Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model</a></li>
+<li><a target="_blank" rel="noopener" href="https://labmemo.com/nanbeige43-3b-open-weights-agentic-2026-12/">LabMemo: Nanbeige4.3-3B open weights</a></li>
+<li><a target="_blank" rel="noopener" href="https://mlq.ai/news/ai-scan-finds-500-papers-whose-data-match-random-number-generators/">MLQ.ai: AI scan finds 500 papers whose data match random number generators</a></li>
+<li><a target="_blank" rel="noopener" href="https://news.lavx.hu/article/blacklight-finds-500-papers-presenting-random-numbers-as-measured-data-including-in-nature-and-nature-communications">LavX News: Blacklight Finds 500 Papers Presenting Random Numbers as Measured Data</a></li>
+<li><a target="_blank" rel="noopener" href="https://chatpaper.com/paper/391113">ChatPaper: FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM (arXiv:2612.17241)</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/fieldsmodelorg/FM-Pochi-32B">Hugging Face: FM-Pochi-32B model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphaxiv.org/abs/2612.10354">alphaXiv: Nanolize Code with Agents (arXiv:2612.10354)</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster">AlphaSignal: NVIDIA&rsquo;s Nanolize Shrinks Codebases so AI Agents Work Faster</a></li>
+<li><a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot: Hugging Face release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent/">StockAnalysis: OpenAI&rsquo;s business product runs 42% behind internal Q4 goal</a></li>
+<li><a target="_blank" rel="noopener" href="https://uk.finance.yahoo.com/news/google-may-paused-data-labeling-205056699.html">Yahoo Finance (TechCrunch): Google may have paused its work with data labeling startup Mercor</a></li>
+<li><a target="_blank" rel="noopener" href="https://particle.news/story/google-pauses-work-with-mercor-as-china-data-allegations-shadow-labeling-firm">Particle: Google Pauses Work With Mercor as China Data Allegations Shadow Labeling Firm</a></li>
+<li><a target="_blank" rel="noopener" href="https://darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games">Dark Reading: Researchers trick offensive AI agents with video games</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

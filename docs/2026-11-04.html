@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of which model answered you | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Proof of which model answered you</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Wednesday, November 4, 2026 · 10 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 6 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Concept Drift · <strong>LLM:</strong> Speculative Decoding · <strong>Deep Learning:</strong> Linear Attention and Recurrent State</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Proof of which model answered you.</strong> Anthropic released FlashProve, a research prototype that cryptographically proves a response came from a specific model, without revealing the weights.</li>
+<li><strong>LLM findings go stale fast.</strong> A Stanford re-test of 50 widely cited claims about LLMs found 44% no longer hold on newer models.</li>
+<li><strong>Long documents still trip up top models.</strong> Ai2&rsquo;s StateBench shows frontier models falling to 13% or lower when they must track values that depend on each other over long inputs.</li>
+<li><strong>vLLM 0.33 is out</strong>, with CUDA 13-only builds, new speculative decoding options and a long list of breaking changes.</li>
+<li><strong>The New York Times and three other papers sued Brave</strong>, alleging it scraped paywalled articles and sold them to AI companies through its search API.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-anthropics-flashprove-a-cryptographic-receipt-for-ai-answers">1. Anthropic&rsquo;s FlashProve: a cryptographic receipt for AI answers</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 3, Anthropic published research and code for FlashProve, a system that lets anyone check that a given output came from a given model.</li>
+<li><strong>Key details:</strong></li>
+<li>The lab publishes a &ldquo;fingerprint&rdquo; (a cryptographic commitment to the exact weights). Each answer can come with a proof that those committed weights produced it. Checking the proof doesn&rsquo;t require the weights.</li>
+<li>Tested on Llama 4 Maverick (400B parameters, about 17B active per token). Reported throughput is about 110 tokens/s of proving on one 80 GB H100, with a proof of about 19 MB for a 1,024-token request. Verifying takes seconds on a CPU.</li>
+<li>The cost is high: proving takes roughly 70–95x the GPU time of normal generation.</li>
+<li>The motivation is model substitution. A provider could quietly swap in a cheaper model to save money, or a stronger one to inflate test results.</li>
+<li><strong>Background:</strong> A <strong>zero-knowledge proof</strong> convinces you a statement is true (&ldquo;these committed weights produced this text&rdquo;) without revealing the secret behind it (the weights).</li>
+<li><strong>The catch:</strong> It&rsquo;s a research prototype that Anthropic has no plans to deploy. It supports only greedy decoding (no sampling or temperature), a 1,024-token context, and integer arithmetic.</li>
+<li><strong>Why it matters for you:</strong> If you benchmark models through an API, you are trusting that the API serves the model it names. This is the first fast attempt at checking that claim. It&rsquo;s also a good reminder to log the model name, version and date with every result.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/">TechCrunch</a> · <a target="_blank" rel="noopener" href="https://alphasignal.ai/news/anthropic-s-flashprove-cryptographically-proves-which-ai-model-answered-you">AlphaSignal technical summary</a></li>
+</ul>
+<h3 id="2-revolut-cut-ai-coding-costs-about-90-by-self-hosting-an-open-model">2. Revolut cut AI coding costs about 90% by self-hosting an open model</h3>
+<ul>
+<li><strong>What happened:</strong> At the AI Engineer conference in New York (reported Nov 3), Revolut said it made self-hosted GLM models its default coding assistant for about 2,000 engineers, instead of mainly paying for commercial tools.</li>
+<li><strong>Key details:</strong></li>
+<li>It started on GLM-5.1 (about 754B total, 40B active parameters) and now runs GLM-5.3 on 56 Nvidia B200 GPUs.</li>
+<li>Self-hosted cost was about $0.30 per million tokens, roughly a tenth of what Codex or Claude Code cost the company.</li>
+<li>Revolut&rsquo;s ops lead said tuning mattered more than adding GPUs, including 4-bit (NVFP4) quantization and splitting prompt processing from token generation onto separate machines.</li>
+<li>GLM is text-only, so a router still sends image tasks to commercial models such as Gemini or GPT.</li>
+<li><strong>The catch:</strong> The productivity figures (60% better coding time, 70% better lead time) are company-reported and weren&rsquo;t measured against a control group.</li>
+<li><strong>Why it matters for you:</strong> Cheap tokens changed how the tools were used, not only what they cost. Engineers stopped rationing and used AI for debugging and tickets. Serving open-weight models (see Story 5) is a growing MLOps skill.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://theregister.com/ai-and-ml/2026/11/03/british-fintech-revolut-slashes-ai-coding-costs-10x-by-cutting-out-claude-and-going-self-hosted/5307345?amp=">The Register</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-statebench-can-models-keep-track-of-things-that-change-ai2">3. StateBench: can models keep track of things that change? (Ai2)</h3>
+<ul>
+<li><strong>What it is:</strong> a benchmark Ai2 released on Nov 3 that tests &ldquo;state tracking,&rdquo; meaning following how values change across a long document.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>It sorts problems into four levels. A value set once (<code>x = 4</code>). A value overwritten (<code>x = 4</code>, later <code>x = 2</code>). A running update (<code>x = x + 5</code>). Variables that copy or swap with each other (<code>x = y</code>), like following a ball under shuffled cups.</li>
+<li>Gemini 3.8 Flash, Claude Opus 5.5, GPT-6 Sol and GPT-6 Luna handle the first two levels well. On the hardest level with the longest inputs, they fall to <strong>13% or lower</strong>.</li>
+<li>Ai2 also trained small 275M-parameter models from scratch on up to 256 assignments and tested them on up to 64,000, which is 250x longer. Recurrent and hybrid designs (Gated DeltaNet) generalized almost perfectly on the first three levels. Transformers got worse as inputs grew and never learned the hardest level.</li>
+<li><strong>The catch:</strong> Changing the format alone (a spreadsheet edit instead of <code>x = 4</code>) dropped some small models to chance. Results depend on how a problem is phrased.</li>
+<li><strong>Why it matters for you:</strong> A long context window doesn&rsquo;t mean the model reliably tracks what&rsquo;s in it. Test the actual pattern your task needs, such as account balances or inventory counts. See today&rsquo;s deep learning concept.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/blog/allenai/statebench">Ai2 on Hugging Face</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.03094">arXiv:2611.03094</a></li>
+</ul>
+<h3 id="4-the-shelf-life-of-an-llm-finding-is-about-15-months-stanford">4. The shelf life of an LLM finding is about 15 months (Stanford)</h3>
+<ul>
+<li><strong>What it is:</strong> Owen Queen and James Zou re-ran 50 widely cited claims about LLM behavior on 20 models from eight developers, released between July 2024 and September 2026. Published Nov 2.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>For each claim they rebuilt the original experiment and measured the effect on each model, scaled so 1 equals the original paper&rsquo;s effect and 0 means it&rsquo;s gone. Then they fit a trend line against model release date.</li>
+<li>A claim counted as &ldquo;expired&rdquo; if its effect shrank to a fifth of the original or less.</li>
+<li><strong>Results:</strong></li>
+<li>44% of claims expired, 34% weakened, 16% persist and 6% got stronger.</li>
+<li>For the 22 expired claims, the average time to expire was 15.7 months (median 14.7).</li>
+<li>Capability failures faded fastest. Fabricated citations fell from 55% in a 2023 study to about 1% or less on current models. Tendencies such as LLM judges preferring their own outputs, or flattering the user, lasted longer.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;LLMs can&rsquo;t count letters&rdquo; may be true for one model in one year and false the next. When you cite or write a finding, record the model, version and date, and share your prompts and code so others can re-run it. See today&rsquo;s ML concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://zou-group.github.io/llm-claims-shelf-life/">Stanford project page</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-vllm-033-faster-serving-cuda-13-only">5. vLLM 0.33: faster serving, CUDA 13 only</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 2, vLLM, the most widely used open-source engine for serving LLMs, released v0.33.0. It includes 927 commits from 389 contributors, 122 of them first-time contributors.</li>
+<li><strong>Key details:</strong></li>
+<li>Moves to PyTorch 2.14 and <strong>drops CUDA 12.9</strong>. Release wheels and Docker images now need CUDA 13.0.</li>
+<li>More <strong>speculative decoding</strong> options (see the LLM concept), including an opt-in &ldquo;lossy&rdquo; verification mode. The older Medusa and MLP-speculator methods were removed.</li>
+<li>New model support includes Reflection&rsquo;s Beam, Meta&rsquo;s Muse Spark Open and several small OCR and embedding models.</li>
+<li>Requests sent while generation is paused now return an HTTP 503 error, and the Rust front end rejects flags it doesn&rsquo;t support instead of silently ignoring them.</li>
+<li><strong>The catch:</strong> The speedups in the notes (for example 39–48% faster first tokens on 100k-token inputs) come from individual pull-request benchmarks on specific hardware.</li>
+<li><strong>Why it matters for you:</strong> Pin your versions. A <code>pip install -U vllm</code> on a machine with older CUDA drivers can break a working setup. Read the &ldquo;breaking changes&rdquo; section before you upgrade any ML library.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3">vLLM release notes on GitHub</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-the-new-york-times-and-three-other-papers-sue-brave-over-ai-scraping">6. The New York Times and three other papers sue Brave over AI scraping</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 2, the Times sued Brave in federal court in Manhattan. The New York Daily News, Chicago Tribune and Orlando Sentinel filed a separate suit hours later.</li>
+<li><strong>Key details:</strong></li>
+<li>The suits say Brave built an index of more than 30 billion pages with a crawler it never named, so publishers couldn&rsquo;t block it by name.</li>
+<li>Brave sells access to that index through its Search API. Both complaints name Anthropic, Perplexity, Mistral, xAI and Cohere as customers.</li>
+<li>They also target a browser setting that gets around paywalls. The three papers say more than 2 million registered articles are affected.</li>
+<li>They want damages, Brave&rsquo;s profits, a permanent injunction and a jury trial. Brave hadn&rsquo;t publicly responded in the coverage we reviewed. It sued News Corp in 2025 seeking a ruling that its indexing is fair use.</li>
+<li><strong>Background:</strong> <strong>robots.txt</strong> is a file that tells web crawlers, by name, what they may access. An unnamed crawler can&rsquo;t be blocked that way. Four AI companies agreed on a shared &ldquo;no training&rdquo; signal last week (Oct 31 brief).</li>
+<li><strong>Why it matters for you:</strong> Where your data came from matters legally, and lawsuits are now reaching the suppliers of web data, not only model makers. If you scrape data for a project, record the source and its terms.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://thenextweb.com/news/nyt-newspapers-sue-brave-ai-scraping">The Next Web</a> · <a target="_blank" rel="noopener" href="https://finance.yahoo.com/technology/ai/articles/york-times-other-outlets-sue-191917731.html">Yahoo Finance (TechCrunch)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-concept-drift">Machine Learning: Concept Drift</h3>
+<p><strong>In one sentence:</strong> Concept drift is when the relationship between your inputs and the correct answer changes over time, so a model that was accurate when you trained it slowly gets worse.</p>
+<p><strong>Intuition:</strong> A map of a city is right on the day it&rsquo;s printed. Then roads close and new ones open. The map isn&rsquo;t broken; the city changed. Models are maps of the world at training time.</p>
+<p><strong>Formula / Tiny example:</strong> A fraud model scores 92% accuracy in January. Scammers change tactics, and June&rsquo;s labeled data gives 81%. The inputs might look similar, but what &ldquo;fraud&rdquo; looks like has changed. A simple monitor compares accuracy on recent labeled data with a baseline:</p>
+<pre><code class="language-python">monthly = df.groupby(&quot;month&quot;).apply(lambda g: (g[&quot;pred&quot;] == g[&quot;label&quot;]).mean())
+drifting = monthly[monthly &lt; 0.92 - 0.05]   # alert when 5+ points below baseline
+</code></pre>
+<p>June (0.81 &lt; 0.87) triggers an alert, which is the cue to retrain on recent data.</p>
+<p><strong>When it&rsquo;s used:</strong> Fraud detection, demand forecasting, spam filters, credit scoring. Anywhere the world or user behavior changes.</p>
+<p><strong>Common pitfalls:</strong> Confusing it with <em>data drift</em>, where the input distribution shifts (for example, younger customers) but the input–label relationship may not. Also, randomly splitting time-ordered data for validation hides drift. Validate on a later time period.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 4 shows drift from the other side: the models changed, so 44% of published &ldquo;facts&rdquo; about them expired within about two years.</p>
+<h3 id="llms-speculative-decoding">LLMs: Speculative Decoding</h3>
+<p><strong>In one sentence:</strong> Speculative decoding speeds up text generation by letting a small, fast &ldquo;draft&rdquo; model guess several tokens ahead, then having the big model check all the guesses in a single pass.</p>
+<p><strong>Intuition:</strong> A junior writer drafts the next few words of a sentence, and the senior editor reads them at once, keeping everything up to the first word they&rsquo;d change. Reading is faster than writing from scratch.</p>
+<p><strong>Formula / Tiny example:</strong> The draft model proposes <em>k</em> tokens. If each guess is accepted with probability α, the expected number of tokens produced per big-model pass is (1 − α^(k+1)) / (1 − α). With α = 0.8 and k = 4: (1 − 0.8⁵) / 0.2 = (1 − 0.328) / 0.2 ≈ <strong>3.36 tokens per pass</strong>, instead of 1. Because rejected tokens are replaced using the big model&rsquo;s own probabilities, the output follows the same distribution as the big model alone. In Hugging Face, <code>model.generate(**inputs, assistant_model=small_model)</code> turns it on.</p>
+<p><strong>When it&rsquo;s used:</strong> Production LLM serving (vLLM, TensorRT-LLM), chat apps and coding assistants where response speed matters.</p>
+<p><strong>Common pitfalls:</strong> Expecting a speedup with any draft model. If the draft disagrees with the big model often (low α), you pay for drafting and get little back. It also helps most at small batch sizes. Busy servers that are already processing many requests gain less.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 5. vLLM 0.33 adds new draft methods and an opt-in &ldquo;lossy&rdquo; check that accepts near-matches, giving up the exact-same-output guarantee for speed.</p>
+<h3 id="deep-learning-linear-attention-and-recurrent-state">Deep Learning: Linear Attention and Recurrent State</h3>
+<p><strong>In one sentence:</strong> Linear attention replaces the transformer&rsquo;s &ldquo;compare every token with every earlier token&rdquo; step with a fixed-size memory matrix that is updated once per token, like an RNN.</p>
+<p><strong>Intuition:</strong> Standard attention is a notebook: you keep every page and reread all of them for each new word. Linear attention is a whiteboard of fixed size: you update it as you go and read only the board.</p>
+<p><strong>Formula / Tiny example:</strong> For a 64,000-token input, full attention compares about 64,000² ≈ 4.1 billion token pairs, and its KV cache grows with every token. A linear-attention layer with head size d = 128 keeps a 128 × 128 state, which is 16,384 numbers no matter how long the input. The &ldquo;delta rule&rdquo; used in DeltaNet overwrites old values instead of piling new ones on top:</p>
+<pre><code class="language-python">S = torch.zeros(d, d)                         # memory: maps keys -&gt; values
+for k, v, q, beta in zip(K, V, Q, betas):
+    S = S + beta * torch.outer(v - S @ k, k)  # replace old value stored at key k
+    out = S @ q                               # read memory with query q
+</code></pre>
+<p>That is exactly what <code>x = 4</code> followed by <code>x = 2</code> needs. <strong>Gated</strong> DeltaNet also adds a forget gate that fades old memories.</p>
+<p><strong>When it&rsquo;s used:</strong> Long-context and hybrid models that mix a few full-attention layers with many linear layers to save memory (for example Olmo Hybrid and several recent open models).</p>
+<p><strong>Common pitfalls:</strong> Assuming a fixed-size memory is always better. It can&rsquo;t recall exact details from far back as well as full attention, which is why most models are hybrids.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3. On StateBench, the Gated DeltaNet and hybrid models tracked changing values far beyond their training length, while pure transformers did not.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/">TechCrunch: Anthropic is working on a system to prove AI models&rsquo; identity</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphasignal.ai/news/anthropic-s-flashprove-cryptographically-proves-which-ai-model-answered-you">AlphaSignal: Anthropic&rsquo;s FlashProve cryptographically proves which AI model answered you</a></li>
+<li><a target="_blank" rel="noopener" href="https://theregister.com/ai-and-ml/2026/11/03/british-fintech-revolut-slashes-ai-coding-costs-10x-by-cutting-out-claude-and-going-self-hosted/5307345?amp=">The Register: Revolut slashes AI coding costs 10x by going self-hosted</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/allenai/statebench">Ai2 on Hugging Face: StateBench, testing how language models track state changes over long documents</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.03094">arXiv: A Fine-Grained Hierarchy and Benchmark for State Tracking in Language Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://zou-group.github.io/llm-claims-shelf-life/">Stanford (Zou group): The shelf life of LLM findings</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3">GitHub: vLLM v0.33.0 release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/nyt-newspapers-sue-brave-ai-scraping">The Next Web: New York Times and three other US papers sue Brave over AI scraping</a></li>
+<li><a target="_blank" rel="noopener" href="https://finance.yahoo.com/technology/ai/articles/york-times-other-outlets-sue-191917731.html">Yahoo Finance (TechCrunch): New York Times and other outlets sue web browser Brave over alleged content scraping</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

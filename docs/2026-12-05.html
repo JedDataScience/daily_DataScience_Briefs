@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first downloadable Qwen4 is out | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>The first downloadable Qwen4 is out</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Saturday, December 5, 2026 · 14 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 12-minute read</strong> · 10 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Monotonic Constraints · <strong>LLM:</strong> Answer Extraction (How LLM Benchmarks Get Scored) · <strong>Deep Learning:</strong> Pruning (Removing Weights a Network Doesn&rsquo;t Need)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>The first downloadable Qwen4 is out:</strong> Qwen4-35B-A3B is Apache 2.0, reads text, images and video, handles a 1M-token context, and runs locally in roughly 21–25 GB at 4-bit.</li>
+<li><strong>Google&rsquo;s MedGemma 2 is built for health agents:</strong> an open model that writes SQL and FHIR queries against patient records and cites its sources, in a 26B MoE and a phone-sized E4B.</li>
+<li><strong>Five LLMs forecast the Nasdaq-100 every day for 15 months and none beat &ldquo;no change&rdquo;:</strong> they mostly chased yesterday&rsquo;s move, and their 80% intervals covered only 57–67% of outcomes.</li>
+<li><strong>Multi-agent debate mostly loses to plain sampling once the evaluation is fixed:</strong> a corrected answer parser and fixed seeds erased or reversed several published gains.</li>
+<li><strong>OpenAI is reportedly about 20% below its internal Q4 revenue target,</strong> DeepSeek published rules that could keep its strongest models off Hugging Face, and the White House set Dec 31 safety deadlines for six labs.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-alibaba-releases-qwen4-35b-a3b-the-first-qwen4-you-can-download">1. Alibaba releases Qwen4-35B-A3B, the first Qwen4 you can download</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4 (China time), Alibaba&rsquo;s Qwen team published Qwen4-35B-A3B on Hugging Face and ModelScope, the first open-weight model in the Qwen4 family.</li>
+<li><strong>Key details:</strong></li>
+<li>Apache 2.0 license, so commercial use is allowed. It reads text, images and video and writes text, with a native context window of 1,048,576 tokens.</li>
+<li>The model card describes it as 35B parameters with 3B active, plus a 20B &ldquo;n-gram embedding&rdquo; lookup table and a 2B multi-token-prediction head. That is why Hugging Face lists about 56B total.</li>
+<li>In Qwen&rsquo;s own table it scores 61.8 on DeepSWE v1.1 (vs 58.7 for Qwen3.8-Flash-Next) but 86.9 on GPQA (vs 91.7). The independent Artificial Analysis Intelligence Index puts it at 25, versus 28 for Flash-Next.</li>
+<li>Unsloth estimates about 21–25 GB of combined RAM and VRAM for 4-bit and about 41 GB for 8-bit, assuming the n-gram table stays on the SSD. Hugging Face transformers added support the same day (story 7).</li>
+<li><strong>Background:</strong> &ldquo;A3B&rdquo; means about 3 billion parameters are active per token. It is a mixture-of-experts model: each token is routed to a few small sub-networks, so it computes like a 3B model while storing far more knowledge.</li>
+<li><strong>The catch / Caveats:</strong> the benchmark table is self-reported, and the &ldquo;35B&rdquo; in the name understates what you must download (quantized builds run 29–59 GB on disk).</li>
+<li><strong>Why it matters for you:</strong> a capable multimodal model with a permissive license you can run on a good laptop or a single workstation GPU is ideal for class projects, especially ones where you can&rsquo;t send data to an API.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://enjoy.dev/blog/qwen4-35b-a3b/">Enjoy Agentic Industries</a>, <a target="_blank" rel="noopener" href="https://pandaily.com/qwen4-35b-a3b-open-weights">Pandaily</a></li>
+</ul>
+<h3 id="2-googles-medgemma-2-is-an-open-model-built-to-power-health-agents">2. Google&rsquo;s MedGemma 2 is an open model built to power health agents</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, Google released MedGemma 2, an open healthcare model built on Gemma 4 and post-trained on anonymized patient records, medical literature and diagnostic images.</li>
+<li><strong>Key details:</strong></li>
+<li>Two sizes: a 26B mixture-of-experts model with about 4B active parameters, aimed at workstations, and an E4B model that runs on phones, tablets and laptops, offline.</li>
+<li>Unlike the first MedGemma, which mostly answered questions, it supports function calling. It can write SQL and FHIR queries to pull data from electronic health records, write Python to compute clinical scores, and cite the passages it relied on.</li>
+<li>The first MedGemma, released about 18 months ago, was downloaded more than 10 million times and spawned more than 1,000 derivative models and apps, according to Google.</li>
+<li>Weights are on Hugging Face (<code>google/medgemma-2-26B-A4B-it</code> and <code>google/medgemma-2-E4B-it</code>), so hospitals can run it on their own hardware and keep data in-house.</li>
+<li><strong>Background:</strong> FHIR (Fast Healthcare Interoperability Resources) is the standard format and API that most modern electronic health record systems use to share patient data.</li>
+<li><strong>The catch / Caveats:</strong> Google published no benchmark numbers in its announcement materials, and nothing here amounts to clinical validation or regulatory approval. Check the model card&rsquo;s terms before building on it.</li>
+<li><strong>Why it matters for you:</strong> healthcare is one of the biggest employers of data scientists, and &ldquo;LLM writes a query, code runs it, LLM explains the result with citations&rdquo; is the agent pattern you&rsquo;ll see across many industries.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/">SiliconANGLE</a>, <a target="_blank" rel="noopener" href="https://discuss.ai.google.dev/t/introducing-medgemma-2-our-most-advanced-open-model-for-healthcare/209597">Google AI Developers Forum</a></li>
+</ul>
+<h3 id="3-gemini-based-agents-help-prove-a-42-year-old-math-prediction-one-case-of-it">3. Gemini-based agents help prove a 42-year-old math prediction (one case of it)</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 3, Google DeepMind posted two preprints on GitHub. The main one, 191 pages, proves that the average &ldquo;5-torsion&rdquo; in class groups of imaginary quadratic fields equals 2, as Henri Cohen and Hendrik Lenstra predicted in 1984.</li>
+<li><strong>Key details:</strong></li>
+<li>Mathematician Carlo Pagano (Google DeepMind and Concordia University) steered agents built on an internal version of Gemini 4, working &ldquo;semiautonomously.&rdquo; The agents ran inside a harness called Cogentic that coordinates several agents with a verification step.</li>
+<li>The proof went in stages: first a growth bound, then a constant bound, then the exact value, which needed tools from ergodic theory.</li>
+<li>A companion 70-page paper shows a related &ldquo;3-torsion&rdquo; quantity stays bounded, but does not prove the exact values the 1984 model predicts.</li>
+<li><strong>Background:</strong> the Cohen-Lenstra heuristics are a famous set of predictions about how often certain algebraic structures appear in number theory. Only this one case is now claimed proven; the broader conjecture is still open.</li>
+<li><strong>The catch / Caveats:</strong> neither paper has been peer reviewed. DeepMind says the main theorems were checked in the Lean 4 proof assistant, but the Lean code isn&rsquo;t public yet, so outsiders can&rsquo;t rerun the check.</li>
+<li><strong>Why it matters for you:</strong> the pattern here is &ldquo;AI proposes, a formal checker verifies, a human expert steers.&rdquo; Pairing a generator with an automatic verifier is the same idea behind unit tests for code agents.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://pasqualepillitteri.it/en/news/38816/gemini-4-cohen-lenstra-conjecture-proof">Pasquale Pillitteri</a>, <a target="_blank" rel="noopener" href="https://wpnews.pro/news/google-deepmind-posts-claimed-proof-of-a-1984-cohen-lenstra-prediction-for">wpnews</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="4-llms-forecasting-the-stock-market-mostly-chase-yesterdays-move-arxiv261204972">4. LLMs forecasting the stock market mostly chase yesterday&rsquo;s move (arXiv:2612.04972)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper posted Dec 4, Yujing Liu reports on five LLMs, all released before the test began, that forecast the Nasdaq-100 every trading day from Sept 2, 2025, to Nov 23, 2026.</li>
+<li><strong>Key details:</strong></li>
+<li>32,527 forecasts at 1, 5 and 21 trading days ahead, each with an 80% prediction interval. Setups varied the price history shown (5, 20 or 60 days) and whether the model saw an anonymous series, the named index, or the named index plus a time-gated news search.</li>
+<li>In 41 of 45 setups, the one-day forecast moved in the same direction as the latest daily return, even though in reality that relationship was slightly negative (coefficient −0.083).</li>
+<li>No setup beat the naive &ldquo;tomorrow equals today&rdquo; forecast on squared error, directional accuracy was at chance, and no long-short strategy beat buy-and-hold.</li>
+<li>The 80% intervals contained the real outcome only 67%, 60% and 57% of the time at the three horizons, so they were overconfident by 13 to 23 percentage points.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Run the test forward in time, after each model&rsquo;s training cutoff, so the model can&rsquo;t have memorized the answers (no &ldquo;look-ahead&rdquo;).</li>
+<li>Then regress the forecasts on past returns to see what the model actually leans on. Here, it weighted the last couple of days heavily (a median half-life of 1.8 trading days), whatever history it was given.</li>
+<li><strong>The catch / Caveats:</strong> one index, one period and five models; a different market regime could look different.</li>
+<li><strong>Why it matters for you:</strong> always compare against a naive baseline and check interval coverage. A model that sounds confident and says &ldquo;80%&rdquo; should be right about 80% of the time; measure it.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.04972">arXiv</a></li>
+</ul>
+<h3 id="5-multi-agent-debate-rarely-beats-just-sampling-more-answers-arxiv261204570">5. Multi-agent debate rarely beats just sampling more answers (arXiv:2612.04570)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper posted Dec 4, Yongsheng Lian re-ran four published &ldquo;multi-agent debate&rdquo; pipelines, where several LLM copies argue before a final vote, and ran new controlled tests with six open-weight models on four reasoning benchmarks.</li>
+<li><strong>Key details:</strong></li>
+<li>Fixing the evaluation changed earlier conclusions. A validated answer parser removed an apparent decline in one study, and fixing seed and chat-template errors turned one reported gain into a 3.9-point loss.</li>
+<li>Against &ldquo;equal-call sampling&rdquo; (the same number of model calls, then a majority vote), debate won only once: Qwen3.8 on MATH with a 4,096-token limit, by 3.1 points. Doubling the token limit shrank that edge to 0.5 points.</li>
+<li>Debate never beat &ldquo;private revision,&rdquo; where each model revises its own answer without seeing the others.</li>
+<li>Weaker models often copied correct answers from stronger peers, while the strong model resisted wrong answers from weaker ones.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Give every method the same budget of model calls, so you compare ideas, not compute.</li>
+<li>Split debate&rsquo;s effect into parts: real corrections, the voting benefit lost when agents converge on one answer, and plain scoring errors.</li>
+<li><strong>The catch / Caveats:</strong> single author, open-weight models only; results for frontier API models may differ.</li>
+<li><strong>Why it matters for you:</strong> before believing a fancy method, ask whether a cheaper baseline got the same budget. Today&rsquo;s LLM concept covers the parser problem in detail.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.04570">arXiv</a></li>
+</ul>
+<h3 id="6-a-bank-swaps-a-black-box-credit-model-for-a-14-term-equation-arxiv261205081">6. A bank swaps a black-box credit model for a 14-term equation (arXiv:2612.05081)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper posted Dec 4 and accepted at IAAI-27, researchers working with GXS Bank, a Singapore digital bank, describe TRACE-SR, which turns a complex credit model into a short, auditable formula for self-employed applicants with thin credit files.</li>
+<li><strong>Key details:</strong></li>
+<li>The final model is a 14-term equation with an out-of-time AUC of 0.769, versus 0.801 for the complex &ldquo;teacher&rdquo; model: a drop of 0.032.</li>
+<li>During a four-month production pilot it scored real applications in &ldquo;shadow mode&rdquo; (without affecting credit decisions) and passed all pre-agreed checks for coverage, latency, reproducibility and score stability.</li>
+<li>It also produced per-term contribution records, which the bank maps to the &ldquo;reason codes&rdquo; lenders give applicants who are declined.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Train a powerful model first, then use symbolic regression (a search over formulas) to find a compact equation that mimics it.</li>
+<li>Let domain experts reject formulas that are too complex, unstable over time, or have a feature pushing the score the wrong way (see today&rsquo;s ML concept).</li>
+<li><strong>The catch / Caveats:</strong> outcomes haven&rsquo;t matured yet (loans take time to default), so it isn&rsquo;t approved for real decisions; the authors call that the next step.</li>
+<li><strong>Why it matters for you:</strong> in regulated fields, a model you can explain line by line often beats a slightly more accurate one. Knowing how to trade a bit of AUC for auditability is a real job skill.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.05081">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="7-hugging-face-transformers-526-adds-qwen4-molmo3-and-a-weather-model">7. Hugging Face transformers 5.26 adds Qwen4, Molmo3 and a weather model</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, Hugging Face released transformers v5.26.0, three days after v5.25.</li>
+<li><strong>Key details:</strong></li>
+<li>New models: Qwen4 and Qwen4 MoE (story 1), Ai2&rsquo;s Molmo3 for spatial and 3D vision tasks (pointing, tracking, segmentation, depth), Google DeepMind&rsquo;s WeatherNext 2 ensemble weather model (0.25° checkpoints plus a lighter 1° &ldquo;Mini&rdquo;), and Liquid Codec, a speech codec.</li>
+<li>Qwen4 mixes Gated DeltaNet (a linear-attention layer) with sparse attention, using <code>Qwen4ForCausalLM</code> for text and <code>Qwen4ForConditionalGeneration</code> for images and video.</li>
+<li>Kernels move to mamba-ssm v6 and flash-attn4 v2, and Flash Attention is re-enabled for Gemma 4 E2B and E4B checkpoints.</li>
+<li>Two breaking changes for people who subclass internals: rotary-embedding classes were renamed (#50537) and indexers were refactored (#51202).</li>
+<li><strong>Background:</strong> a &ldquo;breaking change&rdquo; means code that worked on the previous version may fail on this one. Most users calling <code>from_pretrained</code> won&rsquo;t notice; people with custom model code might.</li>
+<li><strong>Why it matters for you:</strong> pin your library versions in <code>requirements.txt</code>. With releases this frequent, &ldquo;it worked last week&rdquo; is often a version difference.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface/transformers">Releasebot: transformers</a></li>
+</ul>
+<p><strong>Also noted:</strong> Hugging Face Hub now offers <a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Container Repos</a> (Dec 4) for hosting Docker images next to models and datasets · PyTorch <a target="_blank" rel="noopener" href="https://dev-discuss.pytorch.org/t/no-pytorch-2-15-1-release/3536">skipped a 2.15.1 patch</a>; 2.16.0 is planned for Dec 17.</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-openai-is-reportedly-about-20-short-of-its-year-end-revenue-target">8. OpenAI is reportedly about 20% short of its year-end revenue target</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, the Wall Street Journal reported that OpenAI ended November at about $50 billion in annualized revenue, nearly 20% below its internal fourth-quarter target and roughly flat from two months earlier.</li>
+<li><strong>Key details:</strong></li>
+<li>The WSJ attributed the stall mainly to a lukewarm reception for GPT-6.2, released in mid-November.</li>
+<li>OpenAI is reportedly struggling to close a new $20 billion funding round, first planned at $30 billion, ahead of a planned stock listing next year.</li>
+<li>Nasdaq 100 futures fell more than 2% overnight, South Korea&rsquo;s Kospi closed 5% lower, and OpenAI suppliers such as Nvidia, Oracle, CoreWeave and AMD fell in after-hours trading.</li>
+<li><strong>Background:</strong> &ldquo;annualized revenue&rdquo; here is an internal measure that projects recent paid plans and usage over a full year. It isn&rsquo;t the same as revenue in audited accounts.</li>
+<li><strong>The catch / Caveats:</strong> this is a news report based on unnamed sources; an OpenAI spokesperson pointed to growth in advertising and said the company is in the &ldquo;very early stages.&rdquo;</li>
+<li><strong>Why it matters for you:</strong> AI spending drives much of today&rsquo;s tech hiring. Watch whether revenue keeps up with investment, because that shapes how many AI and data jobs exist next year.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall">The Next Web</a></li>
+</ul>
+<h3 id="9-deepseek-publishes-rules-that-could-keep-its-strongest-models-off-hugging-face">9. DeepSeek publishes rules that could keep its strongest models off Hugging Face</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 3, DeepSeek published a systemic-risk policy saying it may withhold open weights for a model that reaches the frontier in a high-risk area without a documented safety margin.</li>
+<li><strong>Key details:</strong></li>
+<li>Four risk areas: cyber-offense, chemical or biological risks, harmful manipulation, and loss of control.</li>
+<li>Three tiers: L1 (below the best comparable open model) can be released; L2 needs extra analysis and ethics-committee approval; L3 (at the frontier) needs a documented safety margin before any open-weight release.</li>
+<li>Every open-weight candidate must be retested with DeepSeek&rsquo;s service safeguards turned off, because those filters don&rsquo;t ship with downloaded weights.</li>
+<li>DeepSeek says it remains committed to open weights, and model cards must explain each release decision.</li>
+<li><strong>Background:</strong> &ldquo;open weights&rdquo; means anyone can download the trained parameters and run or modify the model, unlike an API, where the company controls access and can filter outputs.</li>
+<li><strong>Why it matters for you:</strong> much of the free, high-quality model supply that students rely on comes from Chinese labs. If the top models move behind APIs, the open models you can study and fine-tune may lag the frontier further.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.unite.ai/deepseek-requires-safety-margin-for-frontier-open-weight-releases/">Unite.AI</a></li>
+</ul>
+<h3 id="10-white-house-sets-its-first-ai-safety-deadlines-for-six-labs">10. White House sets its first AI safety deadlines for six labs</h3>
+<ul>
+<li><strong>What happened:</strong> At a Dec 3 meeting, the Trump administration&rsquo;s AI task force, chaired by Director of National Intelligence Jay Clayton, set deadlines for OpenAI, Anthropic, Google, Meta, Nvidia and SpaceX, Semafor reported.</li>
+<li><strong>Key details:</strong></li>
+<li>By Dec 31, the labs commit to set up internal safety teams and bring in outside auditors.</li>
+<li>By Jan 31, they commit to independent committees that review compliance, plus standards for internal controls.</li>
+<li>Officials plan to work through the Frontier Model Forum, an industry group, rather than with each company separately.</li>
+<li><strong>The catch / Caveats:</strong> the accord is voluntary with no stated penalties, and officials haven&rsquo;t defined which &ldquo;critical areas&rdquo; the controls must cover.</li>
+<li><strong>Why it matters for you:</strong> AI auditing and evaluation are becoming formal roles. The skills involved (careful testing, documentation, honest baselines) are the same ones stories 4–6 reward.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://superpowerdaily.com/posts/trump-ai-task-force-sets-year-end-safety-deadlines-under-voluntary-accord">Superpower Daily, citing Semafor</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-monotonic-constraints">Machine Learning: Monotonic Constraints</h3>
+<p><strong>In one sentence:</strong> a monotonic constraint forces a model&rsquo;s prediction to only go up (or only go down) as one feature increases, holding everything else fixed.</p>
+<p><strong>Intuition:</strong> a pricing rule for taxis: a longer trip should never cost less than a shorter one. Even if your historical data has a few odd fares, you&rsquo;d want the rule to respect that common-sense direction.</p>
+<p><strong>Tiny example:</strong> a credit model predicts default risk at three incomes. Unconstrained, noise in the data gives: $40k → 8%, $50k → 6%, $60k → 9%. That bump at $60k makes no business sense and is hard to explain to a regulator. With a &ldquo;decreasing&rdquo; constraint on income, the model can&rsquo;t raise risk as income rises, so it might output 8%, 6%, 6% instead.</p>
+<pre><code class="language-python">from sklearn.ensemble import HistGradientBoostingClassifier
+# features: [income, missed_payments, age]
+# -1 = prediction must not increase with income
+# +1 = must not decrease with missed payments
+#  0 = no constraint on age
+model = HistGradientBoostingClassifier(monotonic_cst=[-1, 1, 0])
+model.fit(X_train, y_train)
+</code></pre>
+<p>XGBoost and LightGBM offer the same option (<code>monotone_constraints</code>).</p>
+<p><strong>When it&rsquo;s used:</strong> credit scoring, insurance pricing, medical risk scores, and any setting where a stakeholder will ask &ldquo;why did the score go up when this got better?&rdquo;</p>
+<p><strong>Common pitfalls:</strong> constraining a feature whose true effect isn&rsquo;t monotonic (age often has a U-shaped effect on risk) costs accuracy. And the constraint holds only &ldquo;with other features fixed,&rdquo; so a model can still behave oddly through interactions you didn&rsquo;t constrain.</p>
+<p><strong>In today&rsquo;s news:</strong> GXS Bank&rsquo;s experts rejected candidate formulas whose features pushed the score in the wrong direction (story 6).</p>
+<h3 id="llms-answer-extraction-how-llm-benchmarks-get-scored">LLMs: Answer Extraction (How LLM Benchmarks Get Scored)</h3>
+<p><strong>In one sentence:</strong> answer extraction is the step that pulls a final answer (like &ldquo;42&rdquo; or &ldquo;B&rdquo;) out of an LLM&rsquo;s free-text response so it can be compared with the correct answer.</p>
+<p><strong>Intuition:</strong> a teacher grading handwritten exams. If she only gives credit when the answer is boxed exactly as instructed, students who got it right but wrote &ldquo;the answer is 42.&rdquo; lose points. Her grading rule, not their math, changed the score.</p>
+<p><strong>Tiny example:</strong> a model answers 100 math questions and is actually right on 80. A strict parser that only accepts <code>Answer: &lt;number&gt;</code> finds a clean answer in 85 responses, of which 70 are correct. Reported accuracy: 70%. A flexible parser that also handles &ldquo;<strong>42</strong>&rdquo;, &ldquo;= 42.&rdquo; and &ldquo;42 apples&rdquo; recovers 9 more correct answers: 79%. Same model, 9-point gap.</p>
+<pre><code class="language-python">import re
+def strict(text):
+    m = re.search(r&quot;Answer:\s*(-?\d+)&quot;, text)
+    return m.group(1) if m else None
+
+def flexible(text):
+    nums = re.findall(r&quot;-?\d+(?:\.\d+)?&quot;, text.replace(&quot;,&quot;, &quot;&quot;))
+    return nums[-1] if nums else None   # last number in the reply
+
+strict(&quot;So the total is **42**.&quot;)    # None -&gt; marked wrong
+flexible(&quot;So the total is **42**.&quot;)  # '42' -&gt; marked right
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> every benchmark run (GSM8K, MATH, MMLU), LLM-as-a-judge pipelines, and any production system that parses model output into a database field.</p>
+<p><strong>Common pitfalls:</strong> comparing two models or methods scored with different parsers. And never checking parser failures by hand: read 20 &ldquo;wrong&rdquo; answers before trusting any accuracy number.</p>
+<p><strong>In today&rsquo;s news:</strong> a validated parser erased an apparent drop in one published debate study (story 5).</p>
+<h3 id="deep-learning-pruning-removing-weights-a-network-doesnt-need">Deep Learning: Pruning (Removing Weights a Network Doesn&rsquo;t Need)</h3>
+<p><strong>In one sentence:</strong> pruning sets a chosen fraction of a trained network&rsquo;s weights (or whole neurons, channels or attention heads) to zero, making the model smaller or faster with as little accuracy loss as possible.</p>
+<p><strong>Intuition:</strong> editing an essay to fit a word limit. You cut the words that carry the least meaning first, then reread and smooth the remaining text.</p>
+<p><strong>Tiny example:</strong> magnitude pruning removes the weights closest to zero. A layer has weights <code>[0.9, -0.05, 0.3, 0.01, -0.6, 0.02]</code>. Pruning 50% zeros the three smallest by absolute value (0.01, 0.02, −0.05), leaving <code>[0.9, 0, 0.3, 0, -0.6, 0]</code>.</p>
+<pre><code class="language-python">import torch.nn as nn
+import torch.nn.utils.prune as prune
+
+layer = nn.Linear(512, 256)
+prune.l1_unstructured(layer, name=&quot;weight&quot;, amount=0.5)  # zero 50% smallest
+print((layer.weight == 0).float().mean())  # ~0.50
+prune.remove(layer, &quot;weight&quot;)  # make the zeros permanent
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> shrinking models for phones and edge devices, speeding up inference, and research into which parts of a network matter. It is often combined with quantization and knowledge distillation.</p>
+<p><strong>Common pitfalls:</strong> &ldquo;unstructured&rdquo; pruning (scattered zeros) shrinks the file after compression but usually doesn&rsquo;t speed up a regular GPU, which still multiplies the zeros; for speed you need &ldquo;structured&rdquo; pruning (removing whole rows, channels or heads) or hardware that supports sparsity. And pruning a lot at once without fine-tuning afterward can wreck accuracy; prune gradually and retrain in between.</p>
+<p><strong>In today&rsquo;s news:</strong> the local builds of Qwen4-35B-A3B and MedGemma 2 (stories 1 and 2) shrink mainly through mixture-of-experts and quantization; pruning is the other main route to a smaller model.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://enjoy.dev/blog/qwen4-35b-a3b/">Enjoy Agentic Industries: Qwen4-35B-A3B is the first open Qwen4. How to run it locally, and how good it is</a></li>
+<li><a target="_blank" rel="noopener" href="https://pandaily.com/qwen4-35b-a3b-open-weights">Pandaily: Alibaba Releases Qwen4-35B-A3B, the First Mid-Size Qwen4 Open Weights</a></li>
+<li><a target="_blank" rel="noopener" href="https://siliconangle.com/2026/12/04/google-unveils-medgemma-2-to-power-ai-agents-in-healthcare/">SiliconANGLE: Google unveils MedGemma 2 to power AI agents in healthcare</a></li>
+<li><a target="_blank" rel="noopener" href="https://discuss.ai.google.dev/t/introducing-medgemma-2-our-most-advanced-open-model-for-healthcare/209597">Google AI Developers Forum: Introducing MedGemma 2</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.biopharmadive.com/news/google-deepens-clinical-ai-push-with-new-open-model-for-developers/876399/">BioPharma Dive: Google deepens clinical AI push with new open model for developers</a></li>
+<li><a target="_blank" rel="noopener" href="https://pasqualepillitteri.it/en/news/38816/gemini-4-cohen-lenstra-conjecture-proof">Pasquale Pillitteri: Gemini 4 arrives at a proof on the Cohen-Lenstra conjecture</a></li>
+<li><a target="_blank" rel="noopener" href="https://wpnews.pro/news/google-deepmind-posts-claimed-proof-of-a-1984-cohen-lenstra-prediction-for">wpnews: Google DeepMind posts claimed proof of a 1984 Cohen-Lenstra prediction</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.04972">arXiv: Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.04570">arXiv: Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.05081">arXiv: Symbolic Knowledge Distillation for Auditable Credit Scoring at GXS Bank</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv: cs.LG new submissions, Dec 4, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface/transformers">Releasebot: transformers updates and release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://releasebot.io/updates/huggingface">Releasebot: Hugging Face release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev-discuss.pytorch.org/t/no-pytorch-2-15-1-release/3536">PyTorch Developer Mailing List: No PyTorch 2.15.1 release</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall">The Next Web: OpenAI&rsquo;s revenue stalls 20% below its internal target, WSJ reports</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/deepseek-requires-safety-margin-for-frontier-open-weight-releases/">Unite.AI: DeepSeek Requires Safety Margin for Frontier Open-Weight Releases</a></li>
+<li><a target="_blank" rel="noopener" href="https://superpowerdaily.com/posts/trump-ai-task-force-sets-year-end-safety-deadlines-under-voluntary-accord">Superpower Daily: Trump AI task force sets year-end safety deadlines under voluntary accord</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

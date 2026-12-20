@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier AI agents mostly fail at real lab work | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Frontier AI agents mostly fail at real lab work</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Tuesday, December 8, 2026 · 14 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 13-minute read</strong> · 10 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Walk-Forward Validation (Cross-Validation for Time Series) · <strong>LLM:</strong> Greedy vs Beam Search Decoding · <strong>Deep Learning:</strong> Encoder-Decoder Models and Cross-Attention</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Frontier AI agents mostly fail at real lab work:</strong> Meta&rsquo;s new Mini-Frontier-Lab benchmark found the best agent hit the expert target on just 2 of 58 attempts.</li>
+<li><strong>Amazon&rsquo;s Chronos-3 lets you nudge a forecast with plain text:</strong> five open forecasting models from 25M to 1.5B parameters, under Apache 2.0.</li>
+<li><strong>Bot detectors for surveys mostly catch lazy humans:</strong> a new paper shows that at a 1% false-positive rate, about 90% of &ldquo;bot&rdquo; accusations can be wrong.</li>
+<li><strong>Three US proposals for regulating frontier AI landed in two days,</strong> from a senator, Microsoft&rsquo;s president and a tech industry group, and they disagree on who should hold the brakes.</li>
+<li><strong>15% of US adults now get news from AI chatbots at least sometimes,</strong> up from 9% a year ago, per Pew.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-coheres-transcribe-2-open-speech-to-text-models-in-two-sizes">1. Cohere&rsquo;s Transcribe 2: open speech-to-text models in two sizes</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 7, Cohere released Transcribe 2 (about 2 billion parameters) and Transcribe 2 Nano (450 million), open-weight speech recognition models for 14 languages.</li>
+<li><strong>Key details:</strong></li>
+<li>Cohere reports a 4.39% word error rate (WER) for Transcribe 2 and 5.22% for Nano, averaged over the 7 English datasets of the Hugging Face Open ASR Leaderboard.</li>
+<li>On CHiME-6, a hard test of conversations recorded by distant microphones, it reports 13.26% (Transcribe 2) and 14.92% (Nano), and says the larger model beat every model it tested, including commercial APIs.</li>
+<li>Both use a Conformer encoder-decoder design (see Concepts), give word-level timestamps, detect the language automatically, and can output either a verbatim transcript or a &ldquo;clean&rdquo; one with filler words removed.</li>
+<li>Weights are on Hugging Face under Apache 2.0. Cohere says Nano matches the original Transcribe&rsquo;s accuracy at a quarter of its size.</li>
+<li><strong>Background:</strong> word error rate counts the words a model gets wrong (substituted, missing or extra) as a share of the words in the true transcript. 4.39% means roughly 1 error every 23 words.</li>
+<li><strong>The catch / Caveats:</strong> all benchmark numbers are self-reported by Cohere. Transformers support for Nano is on the library&rsquo;s main branch but not in a release yet.</li>
+<li><strong>Why it matters for you:</strong> a small, permissively licensed transcription model is a practical way to turn interviews, lectures or call recordings into text you can analyze, without sending audio to a paid API.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://cohere.com/blog/transcribe-2">Cohere blog</a> · <a target="_blank" rel="noopener" href="https://ai.info/news/cohere-transcribe-2-nano-speech-recognition">AI.info summary</a></li>
+</ul>
+<h3 id="2-github-says-copilot-fusion-tops-a-coding-agent-index-at-a-third-of-the-cost">2. GitHub says Copilot Fusion tops a coding-agent index at a third of the cost</h3>
+<ul>
+<li><strong>What happened:</strong> In a blog post covered Dec 7, GitHub said Copilot Fusion Max ranked first of 17 agents on Artificial Analysis&rsquo;s coding-agent index (as of Dec 4), scoring 60 at $4.13 per task.</li>
+<li><strong>Key details:</strong></li>
+<li>Runners-up in GitHub&rsquo;s table: Antigravity CLI with Gemini 4 Neon at 59 ($6.86 per task) and Claude Code with Claude Opus 5.5 at 58 ($12.61 per task). $4.13 is about 33% of $12.61.</li>
+<li>The index averages three coding benchmarks (Terminal-Bench 4.1, FrontierCode-AA 2.0 and SWE-Atlas-QnA-AA) and scores whole agents, not just models.</li>
+<li>Fusion is a router: for each turn it picks a workflow, a model and a reasoning effort. One workflow is a cascade, where a cheap model drafts, a judge scores the draft 1 to 5, and anything below 3 goes to a stronger model.</li>
+<li><strong>The catch / Caveats:</strong> the ranking and cost comparison come from GitHub&rsquo;s own post; the report doesn&rsquo;t confirm Artificial Analysis published the score of 60 itself. Costs use list API prices, not what a subscriber actually pays.</li>
+<li><strong>Why it matters for you:</strong> this is model routing (covered here before) earning its keep in a commercial product: sending easy work to cheap models is often a bigger cost win than picking the single &ldquo;best&rdquo; model.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://ai.info/news/github-copilot-fusion-coding-agent-index-cost">AI.info</a></li>
+</ul>
+<p><strong>Also noted:</strong> OpenEuroLLM&rsquo;s <a target="_blank" rel="noopener" href="https://huggingface.co/openeurollm/prelude">Prelude 9B</a> (announced Dec 3) is a fully open base model for 35 languages, trained on about 10 trillion tokens on Italy&rsquo;s Leonardo supercomputer, with data, code, logs and checkpoints released under Apache 2.0 · Google DeepMind opened a <a target="_blank" rel="noopener" href="https://github.com/google-deepmind/formal-papers">GitHub collection</a> of AI-generated math formalized in the Lean proof language; counts range from about 24,000 to 28,000 papers, and it isn&rsquo;t human-checked.</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-metas-mini-frontier-lab-can-ai-agents-do-an-ai-labs-job-rarely-so-far">3. Meta&rsquo;s Mini-Frontier-Lab: can AI agents do an AI lab&rsquo;s job? Rarely, so far</h3>
+<ul>
+<li><strong>What happened:</strong> Meta&rsquo;s FAIR team released Mini-Frontier-Lab on Dec 7, an open benchmark of 29 research and engineering tasks taken from the work of frontier AI labs.</li>
+<li><strong>Key details:</strong></li>
+<li>Tasks cover pretraining, fine-tuning, reinforcement learning, agents, alignment and serving. Examples: predict the loss of training runs 10 to 50 times bigger than you can afford, or serve a 763B-parameter model on one 8-GPU machine.</li>
+<li>Eight agent setups tried every task twice (8 × 29 × 2 = 464 attempts). Only 5 attempts reached the expert-set target, about 1.1%.</li>
+<li>The best, Fable 5.2 in Claude Code, hit the target on 2 of 58 attempts (3.4%). GPT-6.2 Astra in Codex closed 43.7% of the gap to the expert reference on average.</li>
+<li>In a longer test, seven agents got 54 hours on eight H200 GPUs to train a chat model from scratch. Five produced working models of 970M to 2.14B parameters.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Most coding benchmarks have a pass/fail unit test. Here, each task has an expert-level number to hit (a loss, a speed, a score), so partial progress is measurable.</li>
+<li>The headline 3.4% is the best agent&rsquo;s rate; the overall rate across all agents is about a third of that.</li>
+<li><strong>The catch / Caveats:</strong> 58 attempts is a small sample, so the gap between first and second place is uncertain. Each task needs an 8-GPU node, so few people outside big labs can reproduce it.</li>
+<li><strong>Why it matters for you:</strong> read benchmark headlines carefully: &ldquo;3.4%&rdquo; (best agent) and &ldquo;1.1%&rdquo; (all agents) describe the same results. The code is MIT-licensed if you want to look at how open-ended tasks get scored.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://mini-frontier-lab.ai/paper">Mini-Frontier-Lab paper</a> · <a target="_blank" rel="noopener" href="https://ai.info/news/mini-frontier-lab-ai-agent-research-benchmark">AI.info summary</a></li>
+</ul>
+<h3 id="4-spotting-chatbot-answers-in-surveys-mostly-flags-low-effort-humans-arxiv261209082">4. Spotting chatbot answers in surveys mostly flags low-effort humans (arXiv:2612.09082)</h3>
+<ul>
+<li><strong>What happened:</strong> A paper by Mao Li, in arXiv&rsquo;s Dec 8 cs.CL listings, tests detectors that try to catch LLM-written answers to open-ended survey questions.</li>
+<li><strong>Key details:</strong></li>
+<li>The main signal is effort: real respondents tend to write short, minimal answers, while LLMs write complete, polished ones. A detector using only surface features (punctuation, capitalization, share of common words) nearly matches the full detector, and wrongly flags humans who happen to write neatly.</li>
+<li>Against bots that adapt to the detector, setting it to wrongly flag only 1% of humans also catches only about 1% of bot answers. If 10% of respondents are bots, about 90% of the people it accuses are human (0.9% of all respondents are falsely flagged vs 0.1% correctly).</li>
+<li>Retraining the detector raised recall on very short answers (10 words or fewer) from 4% to 40%, but a screen for informative answers also throws away about a quarter of genuine ones.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>It&rsquo;s a cat-and-mouse game: once bots learn to write short, sloppy answers like humans, there is little left in the text to tell them apart.</li>
+<li>The author&rsquo;s conclusion: a text-only &ldquo;is this human?&rdquo; score should send a response to human review, not decide the verdict.</li>
+<li><strong>Why it matters for you:</strong> if you ever clean survey data, this is base rates in action: a detector that sounds accurate can still be wrong about most of the people it flags when the thing it&rsquo;s looking for is rare.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.09082">arXiv</a></li>
+</ul>
+<h3 id="5-ai-written-reports-cite-whats-easy-to-find-and-read-arxiv261208965">5. AI-written reports cite what&rsquo;s easy to find and read (arXiv:2612.08965)</h3>
+<ul>
+<li><strong>What happened:</strong> Researchers led by Andres Algaba and Vincent Ginis traced the sources behind 80 AI-written policy briefs, in a paper listed Dec 8.</li>
+<li><strong>Key details:</strong></li>
+<li>GPT-5.5 and Claude Opus 4.8 each wrote briefs on 20 tasks from the European Commission&rsquo;s Joint Research Centre. On the same task, the two models&rsquo; bibliographies shared only 4.6% of their sources on average.</li>
+<li>Only about 13.3% (GPT-5.5) and 14.2% (Claude) of their references also appeared in the human-written professional documents.</li>
+<li>In a controlled test, six models picked 5 of 10 candidate sources. Hiding just the longer text excerpt for one source (keeping its title, link and snippet) cut how often it was picked by 19.8 to 39.6 percentage points.</li>
+<li>Giving both models the same excerpts raised the overlap in their picks from 56.3% to 66.4%.</li>
+<li><strong>The idea, simply:</strong> models lean toward sources they can actually read in full, so what a search tool returns shapes the citations as much as the model&rsquo;s judgment does.</li>
+<li><strong>Why it matters for you:</strong> when you use an AI research tool, the reference list reflects what it could reach, not necessarily the best literature. Check for key papers it may have missed.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08965">arXiv</a></li>
+</ul>
+<p><strong>Also noted:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.09347">Fine-Tuned or Just Prompted?</a> (arXiv:2612.09347) found that a rule-based grader wrongly rejected up to 25% of one model&rsquo;s correct answers, and that reusing one random seed shifted results beyond their confidence intervals: two quiet evaluation bugs worth checking in your own projects · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08318">Do Agents Need Optimized Skills?</a> (arXiv:2612.08318) found a coding agent with no extra &ldquo;skill&rdquo; instructions passed 97% of held-out tests, beating agent-optimized skills (53%).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-amazons-chronos-3-forecasting-models-you-can-steer-with-a-sentence">6. Amazon&rsquo;s Chronos-3: forecasting models you can steer with a sentence</h3>
+<ul>
+<li><strong>What happened:</strong> Amazon released Chronos-3 (announced Dec 4), a family of five pretrained time series forecasting models that can take a plain-language note about upcoming events.</li>
+<li><strong>Key details:</strong></li>
+<li>Sizes: tiny (25M parameters), mini (46M), small (156M), base (473M) and large (1.5B), all under Apache 2.0. Tiny is built to run on a CPU; base and large need a GPU.</li>
+<li>They forecast &ldquo;zero-shot&rdquo;, meaning on a new series without training on it, and output 103 quantile levels rather than a single number. Context length rose to 32,768 time steps, from 8,192 in Chronos-2.</li>
+<li>On the fev-bench benchmark, probabilistic skill over a seasonal-naive baseline is 53.5% for large and 49.9% for tiny, versus 47.3% for Chronos-2. Even tiny beats the older model.</li>
+<li>Text steering: an LLM first turns your note (&ldquo;store closed Dec 25&rdquo;, &ldquo;promotion next week&rdquo;) into structured statements, which a small text encoder then embeds and feeds to the forecaster. The documented example uses Claude on Amazon Bedrock and needs AWS credentials.</li>
+<li><strong>Background:</strong> &ldquo;skill over seasonal naive&rdquo; measures how much lower the error is than a simple baseline that repeats last season&rsquo;s values. 50% means half the baseline&rsquo;s error.</li>
+<li><strong>The catch / Caveats:</strong> benchmark results are Amazon&rsquo;s own. Plain forecasting runs locally, but the documented text path relies on a cloud LLM. Fine-tuning is listed as &ldquo;coming soon&rdquo;.</li>
+<li><strong>Why it matters for you:</strong> <code>pip install "chronos-forecasting&gt;=3.0"</code> gives you a strong baseline to compare against your own models in a forecasting project. Evaluate it with walk-forward validation (see Concepts).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/amazon/chronos-3-tiny">Hugging Face model card</a> · <a target="_blank" rel="noopener" href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">Amazon Science</a></li>
+</ul>
+<h3 id="7-meta-hands-velox-a-shared-query-engine-core-to-the-linux-foundation">7. Meta hands Velox, a shared query engine core, to the Linux Foundation</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 7, the Linux Foundation announced plans for a Velox Foundation after Meta contributed Velox, its open-source C++ library for building data processing engines.</li>
+<li><strong>Key details:</strong></li>
+<li>Velox supplies the parts of a database that actually execute a query (filters, joins, aggregations) so different engines don&rsquo;t each rebuild them. It powers, for example, Presto&rsquo;s C++ workers and Apache Gluten, which speeds up Spark.</li>
+<li>Backers include Ant Group, DataPelago, Google, IBM, Meta, Microsoft, Nvidia and Uber. Hundreds of engineers have contributed since Meta introduced it in 2022.</li>
+<li>It stays under the Apache 2.0 license, now with neutral governance instead of one company in charge.</li>
+<li><strong>Why it matters for you:</strong> you won&rsquo;t call Velox directly, but the SQL or Spark job you run at an internship may well execute on it. Neutral foundations tend to make a project safer to build on for the long term.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-velox-foundation">Linux Foundation</a> · <a target="_blank" rel="noopener" href="https://ai.info/news/linux-foundation-plans-velox-foundation">AI.info summary</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-three-us-plans-for-regulating-frontier-ai-in-two-days">8. Three US plans for regulating frontier AI, in two days</h3>
+<ul>
+<li><strong>What happened:</strong> Between Dec 7 and Dec 8, Sen. Elissa Slotkin, the Information Technology Industry Council (ITI) and Microsoft President Brad Smith each put forward proposals for regulating the most powerful AI models.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Slotkin (Dec 7):</strong> an immediate pause on frontier AI development, new data center construction and sales of the most capable chips to China; an independent agency to test models before release; and an &ldquo;AI bill of rights&rdquo;, including the right to know when AI is used in decisions about loans or medical care. TIME reports she also wants a tax of up to 10% of revenue on AI companies to fund help for displaced workers.</li>
+<li><strong>ITI (Dec 7):</strong> the tech trade group wants one federal law that overrides state rules, covering only models past risk thresholds (such as bioweapons or advanced cyberattacks), with risk-management programs, public disclosures and independent audits. It opposes a government remote &ldquo;shutdown switch&rdquo;.</li>
+<li><strong>Brad Smith (reported Dec 8):</strong> wrote that AI &ldquo;is slipping beyond our control&rdquo; and the industry &ldquo;will not save itself&rdquo;. He backs government testing before release and authority to &ldquo;halt and delay the release of a model&rdquo;.</li>
+<li><strong>The catch / Caveats:</strong> these are proposals, not bills with votes. TIME notes Slotkin&rsquo;s pause is not the Democratic consensus.</li>
+<li><strong>Why it matters for you:</strong> pre-release testing and disclosure rules would create real jobs in AI evaluation and auditing, which is data science work.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.slotkin.senate.gov/2026/12/07/slotkin-rolls-out-ai-plan-for-critical-ai-oversight-an-ai-bill-of-rights-and-corporate-accountability/">Sen. Slotkin&rsquo;s office</a> · <a target="_blank" rel="noopener" href="https://www.itic.org/article/iti-outlines-new-federal-frontier-ai-safety-framework/">ITI</a> · <a target="_blank" rel="noopener" href="https://abcnews.com/GMA/News/microsoft-president-warns-ai-slipping-control/story?id=138743253">ABC News</a></li>
+</ul>
+<h3 id="9-irelands-privacy-regulator-ai-agents-access-to-your-messages-isnt-training-data">9. Ireland&rsquo;s privacy regulator: AI agents&rsquo; access to your messages isn&rsquo;t training data</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, Ireland&rsquo;s Data Protection Commission (DPC), the lead EU privacy regulator for most big US tech firms, said several companies had committed not to train AI models on private messages that their AI agents read.</li>
+<li><strong>Key details:</strong></li>
+<li>The commitments cover private communications accessed through agents and &ldquo;personalised intelligence&rdquo; tools that read your email or chats to help you.</li>
+<li>Several companies also committed not to train on &ldquo;special category&rdquo; data such as health information; the DPC says talks on that continue.</li>
+<li>The DPC&rsquo;s view is that training on private communications intrudes on users and on non-users (the people who wrote to them), and doesn&rsquo;t comply with the GDPR. It did not name the companies.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;data we can access&rdquo; and &ldquo;data we may train on&rdquo; are different permissions. Keeping them separate in your own projects is basic good practice under privacy law.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.dataprotection.ie/en/news-media/latest-news/dpc-statement-ai-agents-other-personalised-intelligence-tools-and-ai-model-training">Data Protection Commission</a></li>
+</ul>
+<h3 id="10-pew-15-of-americans-get-news-from-ai-chatbots-and-most-have-seen-errors">10. Pew: 15% of Americans get news from AI chatbots, and most have seen errors</h3>
+<ul>
+<li><strong>What happened:</strong> Pew Research Center published survey results on Dec 7 showing 15% of US adults get news from AI chatbots at least sometimes, up from 9% in 2025.</li>
+<li><strong>Key details:</strong></li>
+<li>The survey covered 5,166 adults, Aug 24–30, 2026. Breakdown: 3% often, 12% sometimes, 20% rarely, 65% never (down from 75%). Only 1% call chatbots their preferred news source.</li>
+<li>Among chatbot news users, 57% say they at least sometimes see news they think is inaccurate, and 36% find it hard to tell what&rsquo;s true.</li>
+<li>Separately, 53% of people who get news through search engines say it at least sometimes comes from AI-generated summaries.</li>
+<li><strong>Why it matters for you:</strong> Pew publishes its methods and question wording, which makes these short reads a good model for how to report survey results honestly: sample size, dates and exact categories.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/">Pew Research Center</a></li>
+</ul>
+<p><strong>Also noted:</strong> Caris Life Sciences will present <a target="_blank" rel="noopener" href="https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-to-present-featured-research-at-the-2026-san-antonio-breast-cancer-symposium/">a model</a> that combines tissue images and clinical data to predict breast cancer recurrence at the San Antonio Breast Cancer Symposium, which starts today; it is a research result, not a replacement for clinical tests.</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-walk-forward-validation-cross-validation-for-time-series">Machine Learning: Walk-Forward Validation (Cross-Validation for Time Series)</h3>
+<p><strong>In one sentence:</strong> Walk-forward validation tests a forecasting model by always training on the past and testing on the period right after it, then sliding forward and repeating.</p>
+<p><strong>Intuition:</strong> It&rsquo;s like testing a weather forecaster by giving them the weather up to Monday and checking their Tuesday forecast, then giving them up to Tuesday and checking Wednesday. You never let them peek at Thursday first.</p>
+<p><strong>Formula / Tiny example:</strong> 12 months of sales: <code>[10,12,13,12,15,16,18,17,19,21,22,24]</code>. With scikit-learn:</p>
+<pre><code class="language-python">from sklearn.model_selection import TimeSeriesSplit
+tscv = TimeSeriesSplit(n_splits=3, test_size=2)
+# fold 1: train months 0-5, test 6-7
+# fold 2: train months 0-7, test 8-9
+# fold 3: train months 0-9, test 10-11
+</code></pre>
+<p>Using a &ldquo;repeat last value&rdquo; forecast: fold 1 predicts 16 for actuals 18, 17 (MAE 1.5); fold 2 predicts 17 for 19, 21 (MAE 3.0); fold 3 predicts 21 for 22, 24 (MAE 2.0). Average MAE = 6.5 / 3 ≈ 2.17. Any real model should beat that.</p>
+<p><strong>When it&rsquo;s used:</strong> sales and demand forecasting, stock and energy models, and benchmarking pretrained forecasters like Chronos-3.</p>
+<p><strong>Common pitfalls:</strong> using ordinary shuffled <code>KFold</code>, which trains on the future to predict the past and makes results look far better than they are. Also, scaling or creating features from the whole series before splitting, which leaks future information.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 6. Before trusting Chronos-3&rsquo;s benchmark numbers for your data, walk it forward over your own history.</p>
+<h3 id="llms-greedy-vs-beam-search-decoding">LLMs: Greedy vs Beam Search Decoding</h3>
+<p><strong>In one sentence:</strong> Greedy decoding picks the single most likely next token at each step, while beam search keeps the top few partial outputs alive and picks the best complete one at the end.</p>
+<p><strong>Intuition:</strong> Greedy is choosing each turn on a road trip by whichever road looks best right now. Beam search keeps a few routes open for a while in case a slightly worse first turn leads somewhere much better.</p>
+<p><strong>Formula / Tiny example:</strong> The score of a sequence is the product of its token probabilities. Step 1: P(A)=0.5, P(B)=0.4, P(C)=0.1. Greedy takes A. Step 2: after A, the best token has P=0.4, so greedy ends with 0.5 × 0.4 = <strong>0.20</strong>. Beam search with width 2 also keeps B; after B, one token has P=0.9, giving 0.4 × 0.9 = <strong>0.36</strong>. Beam search finds the better sequence.</p>
+<pre><code class="language-python">out = model.generate(**inputs, num_beams=4, do_sample=False)  # Hugging Face
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> tasks with one &ldquo;right&rdquo; answer: speech recognition, translation and summarization. Chatbots usually use sampling (temperature/top-p, covered earlier) instead, for more varied text.</p>
+<p><strong>Common pitfalls:</strong> assuming wider beams are always better: very wide beams can favor short or repetitive outputs, which is why length penalties exist. Also, beam search costs roughly beam-width times more compute.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 1. Speech recognizers like Transcribe 2 write text token by token from audio, and decoding choices like these affect word error rate.</p>
+<h3 id="deep-learning-encoder-decoder-models-and-cross-attention">Deep Learning: Encoder-Decoder Models and Cross-Attention</h3>
+<p><strong>In one sentence:</strong> An encoder-decoder model has one network that reads the input into a set of vectors and a second network that generates the output while &ldquo;looking back&rdquo; at those vectors through cross-attention.</p>
+<p><strong>Intuition:</strong> An interpreter first listens to a whole sentence (encoder), then speaks the translation word by word, glancing back at their notes as needed (decoder with cross-attention).</p>
+<p><strong>Formula / Tiny example:</strong> In cross-attention, the query comes from the decoder and the keys and values come from the encoder. Say a decoder token scores three audio frames at [2, 1, 0]. Softmax gives e²/(e²+e¹+e⁰) = 7.39/11.11 ≈ 0.665, then 0.245 and 0.090. So the token&rsquo;s context is mostly frame 1.</p>
+<pre><code class="language-python">import torch, torch.nn as nn
+enc = torch.randn(1, 50, 64)   # 50 encoded audio frames
+dec = torch.randn(1, 7, 64)    # 7 output tokens so far
+xattn = nn.MultiheadAttention(64, num_heads=4, batch_first=True)
+out, w = xattn(query=dec, key=enc, value=enc)  # out: (1,7,64), w: (1,7,50)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> speech-to-text (Whisper-style models), machine translation, and models like T5. Decoder-only models (GPT-style) drop the separate encoder; encoder-only models (BERT-style) drop the decoder.</p>
+<p><strong>Common pitfalls:</strong> mixing up self-attention (tokens attend to their own sequence) with cross-attention (decoder attends to the encoder). Also forgetting the decoder still needs a causal mask so it can&rsquo;t see future output tokens.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 1 (Transcribe 2 is a Conformer encoder-decoder). By contrast, Chronos-3 (Story 6) is encoder-only.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://cohere.com/blog/transcribe-2">Cohere: Transcribe 2</a></li>
+<li><a target="_blank" rel="noopener" href="https://ai.info/news/cohere-transcribe-2-nano-speech-recognition">AI.info: Cohere releases Transcribe 2 and a smaller Nano speech model</a></li>
+<li><a target="_blank" rel="noopener" href="https://ai.info/news/github-copilot-fusion-coding-agent-index-cost">AI.info: GitHub says Copilot Fusion leads coding index at about one-third of rival&rsquo;s cost</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/openeurollm/prelude">Hugging Face: OpenEuroLLM Prelude 9B</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/google-deepmind/formal-papers">GitHub: google-deepmind/formal-papers</a></li>
+<li><a target="_blank" rel="noopener" href="https://mini-frontier-lab.ai/paper">Mini-Frontier-Lab: paper</a></li>
+<li><a target="_blank" rel="noopener" href="https://ai.info/news/mini-frontier-lab-ai-agent-research-benchmark">AI.info: Mini-Frontier-Lab benchmark</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.09082">arXiv: Too Perfect to Be Human: Detecting LLM Contamination in Survey Open-Ends Depends on Respondent Satisficing</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08965">arXiv: Large language models cite what they can find and read</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.09347">arXiv: Fine-Tuned or Just Prompted? Pitfalls in Evaluating Reasoning Compression for Small Language Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.08318">arXiv: Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/amazon/chronos-3-tiny">Hugging Face: amazon/chronos-3-tiny model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">Amazon Science: Introducing Chronos-3</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-velox-foundation">Linux Foundation: Intent to launch Velox Foundation</a></li>
+<li><a target="_blank" rel="noopener" href="https://ai.info/news/linux-foundation-plans-velox-foundation">AI.info: Linux Foundation plans Velox Foundation after Meta contribution</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.slotkin.senate.gov/2026/12/07/slotkin-rolls-out-ai-plan-for-critical-ai-oversight-an-ai-bill-of-rights-and-corporate-accountability/">Office of Sen. Elissa Slotkin: AI plan</a></li>
+<li><a target="_blank" rel="noopener" href="https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/">TIME: Slotkin calls for pause on advanced AI development, chip sales to China</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.itic.org/article/iti-outlines-new-federal-frontier-ai-safety-framework/">ITI: ITI outlines new federal frontier AI safety framework</a></li>
+<li><a target="_blank" rel="noopener" href="https://abcnews.com/GMA/News/microsoft-president-warns-ai-slipping-control/story?id=138743253">ABC News: Microsoft president warns AI is &ldquo;slipping beyond our control&rdquo;</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.dataprotection.ie/en/news-media/latest-news/dpc-statement-ai-agents-other-personalised-intelligence-tools-and-ai-model-training">Data Protection Commission: Statement on AI agents and AI model training</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/">Pew Research Center: The share of Americans who get news from AI chatbots has ticked up since 2025</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.carislifesciences.com/about/news-and-media/caris-life-sciences-to-present-featured-research-at-the-2026-san-antonio-breast-cancer-symposium/">Caris Life Sciences: San Antonio Breast Cancer Symposium research</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

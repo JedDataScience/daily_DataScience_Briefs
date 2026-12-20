@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A strong coding model now runs on a laptop | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>A strong coding model now runs on a laptop</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Thursday, October 22, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Data Leakage · <strong>LLM:</strong> Quantization · <strong>Deep Learning:</strong> Optimizers (SGD, Momentum and Adam)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>A strong coding model now runs on a laptop.</strong> Recursive&rsquo;s Flint (40B total parameters, 2.5B active, Apache 2.0) reports over 125 tokens/sec on an M4 Pro MacBook Pro.</li>
+<li><strong>AI found two critical PHP bugs.</strong> PHP, which runs about 70% of websites, shipped emergency patches on Oct 21 for flaws that Wiz found with frontier AI models.</li>
+<li><strong>LiteLLM 1.107.0 was malware.</strong> For about 1 hour 44 minutes on Oct 21, a popular Python LLM library on PyPI carried a credential stealer. Pin to 1.106.2.</li>
+<li><strong>DuckDB 2.0 LTS is out.</strong> It adds a server mode, triggers and a VARIANT type for JSON-like data, with support until at least October 2027.</li>
+<li><strong>Barclays will cut about 5,000 jobs this year</strong> and says AI means it needs fewer developers and operations staff.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-recursive-releases-flint-an-open-coding-model-built-to-run-locally">1. Recursive releases Flint, an open coding model built to run locally</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, the startup Recursive released Flint, its first model, with open weights on Hugging Face.</li>
+<li><strong>Key details:</strong></li>
+<li>39.8B total parameters, about 2.5B active per token (256 experts, 6 picked per token, plus one shared expert).</li>
+<li>Context window up to 512K tokens, with 256K recommended. Apache 2.0 license.</li>
+<li>Self-reported scores: 89.7% on SWE-bench Pro v2, 74.2% on SWE-bench Verified, 54.9% on Terminal-Bench 2.1.</li>
+<li>Over 125 tokens/sec on an M4 Pro MacBook Pro at short contexts, using quantized weights. Recursive says the 4-bit NVFP4 version scores within 0.7 points of the 16-bit one.</li>
+<li>Recursive says its automated research system, the &ldquo;Eureka Machine,&rdquo; did much of the design work, and a small team built the model in under four months.</li>
+<li><strong>Background:</strong> &ldquo;Active parameters&rdquo; are the ones that actually run for each token in a mixture-of-experts model. They set the speed. Total parameters set how much memory you need.</li>
+<li><strong>The catch:</strong> every number comes from Recursive, and no independent leaderboard has tested Flint yet. It also isn&rsquo;t a cheap laptop model: a 48 GB-RAM machine is the suggested setup.</li>
+<li><strong>Why it matters for you:</strong> A free, offline coding assistant is becoming realistic for students with a well-equipped laptop. The 4-bit trick that makes it fit is today&rsquo;s LLM concept.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://cryptobriefing.com/recursive-launches-flint-local-coding-model/">Crypto Briefing</a> · <a target="_blank" rel="noopener" href="https://cellcog.ai/blog/recursive-flint/">CellCog spec summary</a></li>
+</ul>
+<h3 id="2-ai-models-helped-find-php2shell-two-critical-bugs-in-php-itself">2. AI models helped find &ldquo;PHP2Shell,&rdquo; two critical bugs in PHP itself</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, PHP released emergency patches for two remote-code-execution flaws (CVE-2026-109618 and CVE-2026-109619) found by security firm Wiz with the help of AI models.</li>
+<li><strong>Key details:</strong></li>
+<li>Severity up to CVSS 9.2 out of 10. The bugs reach back to PHP 5.4, and an attacker needs no login.</li>
+<li>The bugs are memory-safety errors. When a request crashes from running out of memory, PHP can leave corrupted state behind for the next request to reuse. That can leak passwords and API keys from other users&rsquo; requests, or let an attacker run their own code.</li>
+<li>Wiz used Gemini 4 Argon, GPT-5.6 Sol and its own tools to find the bugs, build working attacks on WordPress, Drupal and Joomla, and test the fixes. It says one researcher did in a week what used to take a top team months.</li>
+<li>Fixed versions: 8.5.12, 8.4.27, 8.3.36 and 8.2.35. Cloudflare said it saw early attacks before the patches shipped.</li>
+<li><strong>Background:</strong> CVSS is the standard 0–10 severity score for security bugs. &ldquo;Remote code execution&rdquo; means an attacker can run their own programs on your server.</li>
+<li><strong>Why it matters for you:</strong> AI is speeding up bug-finding for both defenders and attackers, so how fast you update matters more each month. If you host a PHP project, update it today.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.wiz.io/blog/php2shell-php-rce">Wiz Research</a> · <a target="_blank" rel="noopener" href="https://www.bleepingcomputer.com/news/security/php-ships-emergency-patches-for-critical-php2shell-flaws/">BleepingComputer</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-human-guided-ai-agents-help-prove-a-31-year-old-math-conjecture-kls">3. Human-guided AI agents help prove a 31-year-old math conjecture (KLS)</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, Microsoft Research published an account of how Xinzhi Zhang and Zhao Song proved the Kannan–Lovász–Simonovits (KLS) conjecture from 1995, using AI agents steered by humans (arXiv 2610.01447).</li>
+<li><strong>The idea, simply:</strong></li>
+<li>KLS asks how easy it is to cut a high-dimensional &ldquo;blob&rdquo; of probability into two pieces. It predicts a simple flat cut is always nearly as good as the best possible cut, within a constant that doesn&rsquo;t grow with dimension.</li>
+<li>This matters because it controls how fast random-walk sampling algorithms (the family behind MCMC, Markov chain Monte Carlo) explore high-dimensional distributions.</li>
+<li>Several AI agents explored about 100 lines of attack in parallel while a researcher pruned the dead ends. The key new criterion came out of that search and was applied recursively until the bound became a fixed constant.</li>
+<li><strong>Results:</strong> two other groups posted proofs building on the same idea, and a Lean 4 formalization (machine-checked proof) has been released. Unguided AI runs with a similar compute budget did not reach the goal.</li>
+<li><strong>The catch:</strong> the Microsoft post doesn&rsquo;t say the proof has been peer-reviewed or name the AI models used.</li>
+<li><strong>Why it matters for you:</strong> In this case the humans supplied the direction and the judgment, and the AI supplied fast, broad exploration. That split is a sensible model for how to use AI in your own analysis work.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/">Microsoft Research blog</a></li>
+</ul>
+<h3 id="4-big-claims-small-margins-llm-graph-methods-barely-beat-simple-baselines-arxiv-261028714">4. &ldquo;Big Claims, Small Margins&rdquo;: LLM graph methods barely beat simple baselines (arXiv 2610.28714)</h3>
+<ul>
+<li><strong>What it is:</strong> a paper by Michal Podstawski, posted Oct 22, that reruns cheap baselines against published &ldquo;GraphLLM&rdquo; results. These methods use LLMs to classify nodes in graphs where each node has text, such as papers in a citation network.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Run simple methods on the same data splits the LLM papers used.</li>
+<li><strong>Correct &amp; Smooth</strong> on TF-IDF word counts trails the reported LLM results by a median of just 2.3 percentage points.</li>
+<li>A plain MLP (a small feed-forward neural network) on frozen e5-large-v2 text embeddings trails by 2.8 points.</li>
+<li><strong>Problems it found:</strong> some work picked hyperparameters using the <em>test</em> set, and one widely used Cora data loader had text and labels misaligned.</li>
+<li><strong>Why it matters for you:</strong> Always report a simple baseline. If a big model wins by 2 points at 100x the cost, that&rsquo;s the real headline. Picking settings on the test set is a form of data leakage (today&rsquo;s ML concept).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28714">arXiv</a></li>
+</ul>
+<p><strong>Also noted:</strong> A new paper proposes a &ldquo;feedback contract&rdquo; for AI agents that tune ML models: the agent sees a validation score only when the gain clears a noise threshold. On a task with zero real gain, agents with exact scores &ldquo;found&rdquo; a 0.0157 improvement versus 0.0033 under the contract (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28798">arXiv 2610.28798</a>). Another paper finds that dropping to a lower precision usually beats adding 2:4 sparsity for faster LLM inference. Sparsity still helps once you&rsquo;re at the lowest precision the hardware supports: a 2:4 FP8 model got 27% higher prefill throughput on an H100 (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28947">arXiv 2610.28947</a>). A theory paper studies why Muon-style &ldquo;orthogonalized&rdquo; optimizer updates suit the curvature of neural-network loss surfaces (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28975">arXiv 2610.28975</a>).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-duckdb-20-lts-adds-a-server-mode-triggers-and-a-variant-type">5. DuckDB 2.0 LTS adds a server mode, triggers and a VARIANT type</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, DuckDB released version 2.0.0 &ldquo;Cinnamon Teal,&rdquo; a long-term-support (LTS) release supported until at least October 2027.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Server mode:</strong> any DuckDB process can now serve its databases to other clients (<code>CALL quack_serve(...)</code> on the server, <code>ATTACH 'quack:host'</code> on the client). It listens only on localhost by default.</li>
+<li><strong>VARIANT type:</strong> stores JSON-like data with mixed shapes in a compressed columnar format, including reading and writing Parquet.</li>
+<li><strong>Triggers:</strong> <code>CREATE TRIGGER</code> lets the database run SQL automatically when rows change, for example to keep a summary table up to date.</li>
+<li><strong>Agent mode</strong> in the CLI gives AI coding agents compact output and cut the text a model had to read by 59% on TPC-H. Reads from S3 and other remote storage now use asynchronous I/O.</li>
+<li><strong>Breaking changes:</strong> older DuckDB versions can&rsquo;t open database files created by 2.0. Single-arrow lambdas (<code>x -&gt; x + 1</code>) are off by default, so write <code>lambda x: x + 1</code>. Intel Macs are being phased out.</li>
+<li><strong>Why it matters for you:</strong> <code>pip install -U duckdb</code> gets you the new version. For course projects, the VARIANT type is the bigger change: messy API data no longer needs to stay as raw text.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://duckdb.org/2026/10/21/announcing-duckdb-200">DuckDB blog</a></li>
+</ul>
+<h3 id="6-litellm-11070-on-pypi-shipped-a-credential-stealer">6. LiteLLM 1.107.0 on PyPI shipped a credential stealer</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, attackers used stolen GitHub tokens from three LiteLLM engineers to publish malicious versions of the library to PyPI and Docker. LiteLLM is a popular Python library that gives one interface to many LLM APIs.</li>
+<li><strong>Key details:</strong></li>
+<li>The bad <code>litellm==1.107.0</code> was on PyPI for about 1 hour 44 minutes (11:39–13:23 UTC). The affected Docker tags, including <code>latest</code>, were live for about 2.5 hours.</li>
+<li>The malware added a <code>cook.pth</code> file and <code>sitecustomize.py</code> that run on <em>every</em> Python startup, even <code>pip</code>. It steals cloud credentials and API keys and installs a backdoor that waits for remote commands.</li>
+<li>The official source code was clean. The packages were built from an attacker-controlled copy.</li>
+<li><strong>Fix:</strong> don&rsquo;t run <code>pip install</code> in an affected environment first. Delete the malicious files, rebuild the environment, pin <code>litellm==1.106.2</code>, and rotate every key the machine could reach.</li>
+<li><strong>Background:</strong> a &ldquo;supply-chain attack&rdquo; poisons a package you trust instead of attacking you directly. A <code>.pth</code> file in <code>site-packages</code> can run code automatically whenever Python starts, which is why it&rsquo;s a favorite hiding spot.</li>
+<li><strong>Why it matters for you:</strong> Pin your dependency versions (<code>requirements.txt</code> with <code>==</code>, or a lockfile from <code>uv</code> or <code>poetry</code>). Keep API keys in a <code>.env</code> file or secrets manager with spending limits, never hard-coded in scripts.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://docs.litellm.ai/blog/security-incident-oct-21-2026">LiteLLM security incident report</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-barclays-to-cut-about-5000-jobs-citing-ai-efficiency">7. Barclays to cut about 5,000 jobs, citing AI efficiency</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 22, Barclays said it expects to cut about 5,000 staff by the end of 2026, around 5% of its roughly 93,000 employees.</li>
+<li><strong>Key details:</strong></li>
+<li>About 1,000 roles went in the first half of the year. Most cuts are in operations and support roles, and the bank says it needs fewer developers as AI speeds up some work.</li>
+<li>CEO C.S. Venkatakrishnan said most of the gain comes from years of modernizing systems and called AI &ldquo;the icing on the cake – it&rsquo;s not the cake.&rdquo;</li>
+<li>Q3 pre-tax profit rose 12% year over year to £2.3 billion.</li>
+<li><strong>Why it matters for you:</strong> This fits a pattern this month, alongside Anthropic&rsquo;s data on fewer junior hires (Oct 18 brief). Banks still need people who can modernize data systems and check model output. Clean data pipelines are the &ldquo;cake&rdquo; the CEO is talking about.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.irishnews.com/news/uk/barclays-to-cut-5000-jobs-this-year-as-ai-makes-work-more-efficient-2S3ZBFLBS5PYRNGMSWRAZEBR6U/">The Irish News (PA)</a></li>
+</ul>
+<h3 id="8-metas-ai-spending-floor-rises-to-135b-this-year">8. Meta&rsquo;s AI spending floor rises to $135B this year</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, Meta reported Q3 revenue of $64.6B, up 26% year over year, and narrowed its 2026 capital spending (capex) guidance to $135–145B.</li>
+<li><strong>Key details:</strong></li>
+<li>Q3 capex alone was $34.9B.</li>
+<li>Net income was $9.8B, versus $2.7B a year earlier, which had included a roughly $16B one-time tax charge.</li>
+<li>A 2-for-1 stock split will give each Class A holder a new <em>non-voting</em> Class C share, which keeps Mark Zuckerberg&rsquo;s control while Meta raises money.</li>
+<li>Zuckerberg said he expects compute cost efficiency to improve tenfold within a year.</li>
+<li><strong>Background:</strong> Capex is money spent on long-lived assets such as buildings and servers, as opposed to day-to-day costs like salaries.</li>
+<li><strong>Why it matters for you:</strong> Tech giants are spending this much on compute partly to make models cheaper to run. That is the same efficiency problem quantization (below) attacks at small scale.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.forbes.com/sites/antoniopequenoiv/2026/10/21/meta-posts-64-billion-in-revenue-and-announces-stock-split-in-q3-earnings/">Forbes</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-data-leakage">Machine Learning: Data Leakage</h3>
+<p><strong>In one sentence:</strong> Data leakage is when information your model wouldn&rsquo;t have at prediction time sneaks into training or model selection, so your evaluation looks better than real-world performance will be.</p>
+<p><strong>Intuition:</strong> It&rsquo;s like a student who saw the exam questions while &ldquo;practicing.&rdquo; Their practice score is great, but it tells you nothing about how they&rsquo;ll do on a new exam. Any time the test set influences a decision, it stops being a fair exam.</p>
+<p><strong>Tiny example:</strong> You try 20 hyperparameter settings that all have true accuracy 80%, and you score each on the same 200-example test set. Each score has noise: standard deviation = √(0.8 × 0.2 / 200) ≈ 2.8 points. If you pick the <em>best</em> of 20 noisy scores, you&rsquo;ll report about <strong>85%</strong> on average (a simulation gives 85.1%), even though nothing is better than 80%. The fix: choose settings on a validation set or with cross-validation, and touch the test set once. Also put preprocessing inside a pipeline so it&rsquo;s fit only on training folds:</p>
+<pre><code class="language-python">from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+pipe = make_pipeline(StandardScaler(), LogisticRegression())
+print(cross_val_score(pipe, X_train, y_train, cv=5).mean())  # scaler refit per fold
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> checking for leakage belongs in every project. It&rsquo;s especially easy to miss in time series (future data in training), medical data (the same patient in both train and test) and Kaggle-style competitions.</p>
+<p><strong>Common pitfalls:</strong>
+- Scaling, imputing or selecting features on the <em>full</em> dataset before splitting.
+- <em>Target leakage:</em> using a feature that&rsquo;s only known after the outcome, such as &ldquo;refund issued&rdquo; when predicting fraud.</p>
+<p><strong>In today&rsquo;s news:</strong> Story #4 found hyperparameters chosen on the test set, and the feedback-contract paper (Also noted) shows AI agents overfitting to validation noise the same way.</p>
+<h3 id="llms-quantization">LLMs: Quantization</h3>
+<p><strong>In one sentence:</strong> Quantization stores a model&rsquo;s weights with fewer bits, for example 8 or 4 instead of 16, so the model takes less memory and runs faster, at the cost of a little precision.</p>
+<p><strong>Intuition:</strong> It&rsquo;s like rounding prices to the nearest dollar. You lose the cents, but the totals barely change, and the list is much shorter to write down. Neural networks have millions of slightly redundant weights, so they usually tolerate this rounding well.</p>
+<p><strong>Tiny example (symmetric 8-bit):</strong> weights = [0.12, −0.50, 0.31, 0.95]. Scale = max|w| / 127 = 0.95 / 127 ≈ 0.00748. Divide each weight by the scale and round to an integer: [16, −67, 41, 127]. To use them, multiply back: [0.1197, −0.5012, 0.3067, 0.95], so every error is under 0.002.</p>
+<p>The memory math for Flint (story #1): 39.8B weights × 2 bytes (16-bit) ≈ <strong>79.6 GB</strong>, but × 0.5 bytes (4-bit) ≈ <strong>19.9 GB</strong>, plus a little extra for the scales. That&rsquo;s the difference between a server GPU and a laptop.</p>
+<pre><code class="language-python">import torch
+w = torch.tensor([0.12, -0.50, 0.31, 0.95])
+scale = w.abs().max() / 127
+q = torch.round(w / scale).to(torch.int8)   # stored
+w_hat = q.float() * scale                    # used at runtime
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> running LLMs locally (GGUF, MLX and NVFP4 files), cheaper cloud serving, and phones.</p>
+<p><strong>Common pitfalls:</strong>
+- <em>Outliers:</em> one huge weight stretches the scale so all the small weights get rounded to nearly zero. Real methods use a separate scale for each small group of weights.
+- Benchmarks are often reported for the full-precision model. Check scores for the quantized version you&rsquo;ll actually run.</p>
+<p><strong>In today&rsquo;s news:</strong> Flint&rsquo;s 4-bit version scores within 0.7 points of 16-bit (story #1), and the 2:4 sparsity paper (Also noted) finds lower precision usually beats pruning for speed.</p>
+<h3 id="deep-learning-optimizers-sgd-momentum-and-adam">Deep Learning: Optimizers (SGD, Momentum and Adam)</h3>
+<p><strong>In one sentence:</strong> An optimizer is the rule that turns the gradient (the direction that reduces the loss) into an actual update to the weights.</p>
+<p><strong>Intuition:</strong> Imagine walking downhill in fog. <strong>SGD</strong> takes a step proportional to how steep the ground is under your feet. <strong>Momentum</strong> is like a rolling ball: it builds up speed in directions that stay consistent and smooths out zig-zags. <strong>Adam</strong> also gives each weight its own step size: it shrinks steps for weights whose gradients are large or jumpy and enlarges them for weights with small, steady gradients.</p>
+<p><strong>Formula:</strong> SGD: w ← w − lr · g. Adam keeps running averages m (of g) and v (of g²), then w ← w − lr · m̂ / (√v̂ + ε).</p>
+<p><strong>Tiny example (first step, lr = 0.001, β₁ = 0.9, β₂ = 0.999, g = 0.5):</strong>
+- m = 0.1 × 0.5 = 0.05 → bias-corrected m̂ = 0.05 / (1 − 0.9) = 0.5
+- v = 0.001 × 0.25 = 0.00025 → v̂ = 0.00025 / (1 − 0.999) = 0.25
+- Adam step = 0.001 × 0.5 / √0.25 = <strong>0.001</strong>. SGD step = 0.001 × 0.5 = 0.0005.
+- If the gradient were 50 instead, SGD would jump 0.05, but Adam&rsquo;s first step would still be about 0.001. Adam is far less sensitive to gradient scale.</p>
+<pre><code class="language-python">opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)
+for x, y in loader:
+    opt.zero_grad(); loss_fn(model(x), y).backward(); opt.step()
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> AdamW is the default for transformers and most deep learning. SGD with momentum is still common for CNNs on images, where it often generalizes slightly better.</p>
+<p><strong>Common pitfalls:</strong>
+- Forgetting <code>opt.zero_grad()</code>. PyTorch <em>adds</em> new gradients to old ones by default, so updates silently grow.
+- Reusing a learning rate across optimizers: a good SGD rate (around 0.1) is usually far too large for Adam (around 0.001).</p>
+<p><strong>In today&rsquo;s news:</strong> The Muon theory paper (Also noted under Research) studies a newer optimizer that &ldquo;orthogonalizes&rdquo; each update matrix, a step beyond Adam&rsquo;s per-weight scaling.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/recursive-launches-flint-local-coding-model/">Crypto Briefing: Recursive launches Flint, a fast open-weight coding model</a></li>
+<li><a target="_blank" rel="noopener" href="https://cellcog.ai/blog/recursive-flint/">CellCog: Recursive Flint specs and scores</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.wiz.io/blog/php2shell-php-rce">Wiz Research: PHP2Shell</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.bleepingcomputer.com/news/security/php-ships-emergency-patches-for-critical-php2shell-flaws/">BleepingComputer: PHP ships emergency patches for critical PHP2Shell flaws</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/">Microsoft Research: Solving a 31-year-old grand challenge in mathematics, the KLS conjecture</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28714">arXiv: Big Claims, Small Margins (2610.28714)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28798">arXiv: An Explicit Feedback Contract for Iterative ML-Agent Harnesses (2610.28798)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28947">arXiv: Is 2:4 Sparsity Still Worth It? (2610.28947)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.28975">arXiv: How Does Orthogonalization Adapt to the Neural Network Hessian Structure? (2610.28975)</a></li>
+<li><a target="_blank" rel="noopener" href="https://duckdb.org/2026/10/21/announcing-duckdb-200">DuckDB: Announcing DuckDB 2.0.0 LTS &ldquo;Cinnamon Teal&rdquo;</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.litellm.ai/blog/security-incident-oct-21-2026">LiteLLM: Oct 21, 2026 release v1.107.0 compromised</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.irishnews.com/news/uk/barclays-to-cut-5000-jobs-this-year-as-ai-makes-work-more-efficient-2S3ZBFLBS5PYRNGMSWRAZEBR6U/">The Irish News: Barclays to cut 5,000 jobs this year as AI makes work more efficient</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.forbes.com/sites/antoniopequenoiv/2026/10/21/meta-posts-64-billion-in-revenue-and-announces-stock-split-in-q3-earnings/">Forbes: Meta posts $64 billion in revenue and announces stock split</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

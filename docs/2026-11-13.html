@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jensen Huang resigned as Nvidia&#x27;s CEO | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Jensen Huang resigned as Nvidia&#x27;s CEO</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, November 13, 2026 · 9 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 6 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Feature Scaling (Standardization) · <strong>LLM:</strong> Perplexity · <strong>Deep Learning:</strong> Early Stopping</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Jensen Huang resigned as Nvidia&rsquo;s CEO</strong> on Nov 12. CFO Colette Kress is interim CEO, and Nvidia reports earnings on Tuesday.</li>
+<li><strong>Google released Gemini 4 Hydrogen</strong>, a fast, cheaper Gemini 4 model with four &ldquo;thinking levels,&rdquo; at $1.50/$7.50 per million tokens.</li>
+<li><strong>Thinking Machines published Inkling 2 Small&rsquo;s weights</strong> (594B parameters, 17B active) under Apache 2.0, as promised last week.</li>
+<li><strong>LLM labelers follow your definition only partly.</strong> A new paper shows swapping a concept&rsquo;s definition changes more labels than rewording it, and suggests reporting that sensitivity.</li>
+<li><strong>Huawei open-sourced MACaQ</strong>, a 4-bit quantizer that it says shrank a 122B model in 64 minutes on one 32.5 GB GPU.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-googles-gemini-4-hydrogen-a-cheaper-gemini-4-with-adjustable-thinking">1. Google&rsquo;s Gemini 4 Hydrogen: a cheaper Gemini 4 with adjustable &ldquo;thinking&rdquo;</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 12, Google released Gemini 4 Hydrogen, a fast, lower-cost model adapted from its larger Gemini 4 Carbon. It is the recommended upgrade from Gemini 3.8 Flash.</li>
+<li><strong>Key details:</strong></li>
+<li>Price: $1.50 per million input tokens and $7.50 per million output tokens. That is double Gemini 3.8 Flash&rsquo;s current price ($0.75/$3.75), but Flash rises to the same price on Jan 1, 2027.</li>
+<li>1-million-token context window (shared by input, thinking and output), and four thinking levels: low, medium, high and xhigh. Google warns that xhigh can &ldquo;overthink&rdquo; simple prompts.</li>
+<li>Independent Artificial Analysis Intelligence Index: 51 at default settings (54 at xhigh), vs 31 for 3.8 Flash and 55 for Claude Sonnet 5.5.</li>
+<li>A new Antigravity &ldquo;Orchestrator&rdquo; mode has Carbon plan and Hydrogen do the work. Google says it gets near-Carbon results on Terminal-Bench with 24% less quota and 19% faster (self-reported).</li>
+<li><strong>Background:</strong> A &ldquo;thinking level&rdquo; sets how many hidden reasoning tokens the model may spend before answering. More thinking usually means better answers on hard problems, but higher cost and slower replies.</li>
+<li><strong>The catch:</strong> Most head-to-head benchmarks come from Google&rsquo;s own table. Its model card also reports unjustified refusals rose 5.57 percentage points vs 3.8 Flash, and Hydrogen outputs text only.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Plan with a big model, execute with a small one&rdquo; is now a product feature, not just a research idea. When you build with LLM APIs, compare cost per finished task, not just price per token.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://felloai.com/gemini-4-hydrogen/">Fello AI</a> · <a target="_blank" rel="noopener" href="https://aiunderstanding.org/news/google-unveils-gemini-4-hydrogen-with-new-pricing-and-multi-model-orchestrator">AI Understanding</a></li>
+</ul>
+<h3 id="2-thinking-machines-opens-inkling-2-smalls-weights-under-apache-20">2. Thinking Machines opens Inkling 2 Small&rsquo;s weights under Apache 2.0</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 12, Thinking Machines Lab posted the weights for Inkling 2 Small on Hugging Face. It launched on Nov 5 as hosted-only, and we reported then that open weights were promised after safety testing.</li>
+<li><strong>Key details:</strong></li>
+<li>594B total parameters, 17B active per token (about 2.9%). It is a mixture-of-experts model that routes each token to 8 of 384 experts.</li>
+<li>Takes text and images, with up to 1M tokens of context.</li>
+<li>Artificial Analysis Intelligence Index: 31, up from 13 for the first Inkling Small. It is weak on terminal coding (13% on Terminal-Bench 4.0 vs 30% for Claude Sonnet 5.5).</li>
+<li>Self-hosting is a cluster job: about 500 GB of combined GPU memory for the 4-bit (NVFP4) checkpoint, or about 800 GB for 8-bit. Hosted use on Tinker costs $0.30/$1.00 per million input/output tokens.</li>
+<li><strong>Background:</strong> At 4 bits (half a byte) per weight, 594B parameters is about 297 GB of raw weights. Real memory needs are higher because the model also needs room for activations and the KV cache.</li>
+<li><strong>The catch:</strong> The lab&rsquo;s own report says the model trails closed systems on alignment tests, and outside red-team results haven&rsquo;t been published.</li>
+<li><strong>Why it matters for you:</strong> Apache 2.0 means you can use, modify and sell it with few strings attached. The hardware bill is now the barrier, not the license, so &ldquo;open&rdquo; doesn&rsquo;t automatically mean you can run it on your laptop.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://alphasignal.ai/news/thinking-machines-opens-inkling-2-small-s-594b-weights-to-developers">AlphaSignal</a> · <a target="_blank" rel="noopener" href="https://dev.to/paullovelace/inkling-2-small-weights-are-open-download-fine-tune-self-host-3l8b">DEV Community</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-do-llm-labelers-follow-your-definition-only-partly-arxiv261113339">3. Do LLM labelers follow your definition? Only partly (arXiv:2611.13339)</h3>
+<ul>
+<li><strong>What happened:</strong> A paper posted Nov 11 by researchers including Bogdan Mamaev and Christopher Leckie tests whether LLMs used as data annotators really apply the definition in the prompt, or fall back on what they learned in pretraining.</li>
+<li><strong>Key details:</strong></li>
+<li>The authors labeled the same texts under two <em>competing</em> definitions of a concept, and under <em>paraphrased</em> versions of one definition as a control.</li>
+<li>Across six social-science concepts and three LLMs, swapping the definition always changed more labels, on average, than paraphrasing it. So models do respond to definitions.</li>
+<li>The size of that effect varies by concept and model, so the definition you write can quietly shape your dataset.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>If a model is really reading your definition, changing <em>what</em> it says should move labels much more than changing <em>how</em> it&rsquo;s worded.</li>
+<li>The paraphrase control tells you how much labels jump around for no real reason. The definition swap tells you how much the definition matters.</li>
+<li>The authors recommend reporting this &ldquo;definition sensitivity&rdquo; alongside any LLM-labeled dataset.</li>
+<li><strong>Why it matters for you:</strong> Using an LLM to label data is now routine in class projects and jobs. Before you trust the labels, rerun on a sample with a reworded prompt and with an alternative definition, and report how much the labels change.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.CL/new">arXiv: cs.CL new submissions, Nov 11</a></li>
+</ul>
+<h3 id="4-the-token-tax-indian-languages-can-cost-up-to-5x-more-to-process-arxiv261113058">4. The &ldquo;token tax&rdquo;: Indian languages can cost up to 5x more to process (arXiv:2611.13058)</h3>
+<ul>
+<li><strong>What happened:</strong> A paper posted Nov 11 by Johin Johny Arimbur, Ankur Ashit Ghosh and Shervin Sam measures how many more tokens Indian languages need than English across nine public tokenizers.</li>
+<li><strong>Key details:</strong></li>
+<li>Using translated parallel text (FLORES-200), GPT-4o&rsquo;s tokenizer needs 1.57x the English token count for Hindi and 5.01x for Odia to say the same thing.</li>
+<li>Because APIs bill per token, the same request can cost several times more, and a fixed context window holds less text.</li>
+<li>A separate paper the same day (arXiv:2611.13441) found premiums of up to 10x for Amharic in older tokenizers and 6.8x in the newest commercial one.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Tokenizers learn their vocabulary mostly from English-heavy data, so English words often become one token while other scripts get split into many small pieces.</li>
+<li>Take the same sentences in two languages, count tokens in each, and divide. That ratio is the &ldquo;tax.&rdquo;</li>
+<li>The cost figures are the authors&rsquo; estimates from token counts, not measured bills.</li>
+<li><strong>Why it matters for you:</strong> If your project handles multilingual text, measure token counts per language before you budget API costs or pick a context length. It&rsquo;s a five-line script with any tokenizer library.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.CL/new">arXiv: cs.CL new submissions, Nov 11</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-huawei-open-sources-macaq-a-fast-4-bit-quantizer-for-many-model-types">5. Huawei open-sources MACaQ, a fast 4-bit quantizer for many model types</h3>
+<ul>
+<li><strong>What happened:</strong> Huawei&rsquo;s Computing Systems Lab released MACaQ on GitHub under Apache 2.0, with a paper (arXiv:2611.10649, submitted Nov 7) describing the method. It drew attention this week.</li>
+<li><strong>Key details:</strong></li>
+<li>Quantizes both weights and activations to 4 bits (W4A4) and exports 2- to 4-bit GGUF files for llama.cpp, plus vLLM, Diffusers (image/video/audio) and PyTorch speech models.</li>
+<li>Claims a 122B-parameter model was quantized in 64 minutes using 32.5 GB of GPU memory.</li>
+<li>Llama-3-8B perplexity on WikiText-2: 6.90 with MACaQ vs 7.13 for MR-GPTQ, 7.48 for DuQuant++ and 6.14 at full 16-bit precision (lower is better; self-reported).</li>
+<li>On Qwen3.8-27B in vLLM, perplexity goes from 2.8463 (BF16) to 2.8994 (about 1.9% worse) while prefill runs about 2.3x and decode about 2.6x faster (self-reported).</li>
+<li><strong>Background:</strong> Each layer rescales its input channels and applies a fast &ldquo;Hadamard rotation&rdquo; so a few huge activation values don&rsquo;t wreck the 4-bit rounding. Because each layer is handled on its own, the tool works on new architectures without custom code. The rescaling is a close cousin to today&rsquo;s ML concept, feature scaling.</li>
+<li><strong>The catch:</strong> The repo is new (16 commits, 35 stars), installation is per-backend with no single pip package, and all numbers so far are the authors&rsquo; own.</li>
+<li><strong>Why it matters for you:</strong> Quantization is how big open models end up running on student hardware. MACaQ reports results in perplexity, so today&rsquo;s LLM concept will help you read tables like this one.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://github.com/huawei-csl/MACaQ">GitHub: huawei-csl/MACaQ</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/html/2611.10649">arXiv:2611.10649</a></li>
+</ul>
+<p><strong>Also noted:</strong> Zyphra released <a target="_blank" rel="noopener" href="https://www.llmreference.com/model/zonos3-mini">ZONOS3-Mini</a>, an Apache 2.0 text-to-speech model with 800M total and 100M active parameters that it says runs in real time on phones and in the browser.</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-jensen-huang-resigns-as-nvidias-ceo">6. Jensen Huang resigns as Nvidia&rsquo;s CEO</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 12, Nvidia said co-founder Jensen Huang resigned as president, CEO and board member, effective immediately, after 33 years leading the company.</li>
+<li><strong>Key details:</strong></li>
+<li>CFO Colette Kress is interim CEO and stays CFO. Former Synopsys CEO Harvey C. Jones becomes the board&rsquo;s first-ever chair. The board will consider internal and external candidates.</li>
+<li>Nvidia&rsquo;s filing gives no reason. News reports tie the exit to Huang&rsquo;s reported relationship with a former Megaspeed executive whom US intelligence reportedly suspects is a Chinese operative, plus relationships with Nvidia employees. (We covered the board&rsquo;s investigation on Nov 9.)</li>
+<li>Nvidia&rsquo;s market value fell below $4 trillion for the first time since July 2025, per Al Jazeera.</li>
+<li>Q3 fiscal 2027 earnings are still set for Tuesday, Nov 17.</li>
+<li><strong>Why it matters for you:</strong> Nvidia&rsquo;s GPUs and its CUDA software underpin almost all deep learning. A leadership change won&rsquo;t change your PyTorch code tomorrow, but it adds uncertainty to chip supply, pricing and China export policy, which shape the cost of compute across the industry.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">Nvidia 8-K press release (SEC)</a> · <a target="_blank" rel="noopener" href="https://www.aljazeera.com/news/2026/11/12/ai-titan-jensen-huang-out-as-nvidia-ceo">Al Jazeera</a></li>
+</ul>
+<p><strong>Also noted:</strong> TSMC&rsquo;s board approved up to <a target="_blank" rel="noopener" href="https://www.thestar.com.my/tech/tech-news/2026/11/10/tsmc-to-invest-up-to-1-billion-in-anthropic-openai">$1 billion in AI-lab stakes</a>: $500M of Anthropic shares at its IPO price and $500M of OpenAI preferred stock.</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-feature-scaling-standardization">Machine Learning: Feature Scaling (Standardization)</h3>
+<p><strong>In one sentence:</strong> Feature scaling puts numeric features on comparable ranges, most often by standardizing each one to mean 0 and standard deviation 1.</p>
+<p><strong>Intuition:</strong> Comparing a runner&rsquo;s time in seconds with their weight in grams makes weight look enormous just because of its units. Scaling converts both to &ldquo;how unusual is this value for this feature,&rdquo; so neither dominates by accident.</p>
+<p><strong>Formula / Tiny example:</strong> z = (x − mean) / std. Heights 150, 170, 190 cm have mean 170 and std 16.33, so they become −1.22, 0, 1.22. Incomes of $30k, $50k, $70k become the same −1.22, 0, 1.22, even though they started 200x larger.</p>
+<pre><code class="language-python">from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+
+model = make_pipeline(StandardScaler(), KNeighborsClassifier())
+model.fit(X_train, y_train)   # scaler learns mean/std from training data only
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Distance-based models (k-NN, k-means, SVMs), PCA, and anything trained by gradient descent, including regularized logistic regression and neural networks. Tree models (random forests, gradient boosting) generally don&rsquo;t need it.</p>
+<p><strong>Common pitfall(s):</strong> Fitting the scaler on the full dataset before splitting leaks test-set information into training. Put the scaler inside a pipeline so it is fit on training folds only. Also, standardization is sensitive to outliers; <code>RobustScaler</code> (median and IQR) is safer when a few values are extreme.</p>
+<p><strong>In today&rsquo;s news:</strong> MACaQ (story 5) rescales each layer&rsquo;s input channels before rounding to 4 bits, the same idea of taming very different value ranges.</p>
+<h3 id="llms-perplexity">LLMs: Perplexity</h3>
+<p><strong>In one sentence:</strong> Perplexity measures how surprised a language model is by real text: lower means it predicted the actual next tokens with higher probability.</p>
+<p><strong>Intuition:</strong> A perplexity of 4 means the model is, on average, as unsure as if it were choosing fairly among 4 equally likely next tokens. A perfect model that always knew the next token would score 1.</p>
+<p><strong>Formula / Tiny example:</strong> Perplexity = exp(average negative log-probability of the true tokens). Say a model gave the true next tokens probabilities 0.5, 0.25, 0.5 and 0.125. In bits that&rsquo;s 1, 2, 1 and 3, averaging 1.75 bits, so perplexity = 2^1.75 ≈ 3.36.</p>
+<pre><code class="language-python">import math
+probs = [0.5, 0.25, 0.5, 0.125]
+ppl = math.exp(-sum(math.log(p) for p in probs) / len(probs))  # 3.36
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Tracking pretraining progress, comparing quantized models with their originals, and checking whether a fine-tune damaged general language ability.</p>
+<p><strong>Common pitfall(s):</strong> Perplexities are only comparable with the same tokenizer and the same test text. A tokenizer that splits text into more, easier pieces changes the score without the model getting better. Also, low perplexity doesn&rsquo;t guarantee good answers to instructions or correct facts.</p>
+<p><strong>In today&rsquo;s news:</strong> MACaQ (story 5) reports 6.90 vs 6.14 at full precision on Llama-3-8B, and the token-tax paper (story 4) is a reminder of why tokenizers make cross-model comparisons tricky.</p>
+<h3 id="deep-learning-early-stopping">Deep Learning: Early Stopping</h3>
+<p><strong>In one sentence:</strong> Early stopping ends training when performance on a validation set stops improving, and keeps the weights from the best epoch.</p>
+<p><strong>Intuition:</strong> It&rsquo;s like studying for an exam with practice tests: once your practice scores start dropping because you&rsquo;ve memorized the answer key instead of learning, you stop and go with your best version.</p>
+<p><strong>Formula / Tiny example:</strong> Validation loss by epoch: 0.90, 0.70, 0.62, <strong>0.60</strong>, 0.61, 0.63. With &ldquo;patience&rdquo; = 2 (allow two epochs without improvement), training stops after epoch 6 and restores the epoch-4 weights.</p>
+<pre><code class="language-python">best, bad, patience = float(&quot;inf&quot;), 0, 2
+for epoch in range(100):
+    train_one_epoch(model)
+    val = evaluate(model, val_loader)
+    if val &lt; best:
+        best, bad = val, 0
+        torch.save(model.state_dict(), &quot;best.pt&quot;)
+    else:
+        bad += 1
+        if bad &gt;= patience:
+            break
+model.load_state_dict(torch.load(&quot;best.pt&quot;))
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Almost any neural network training run, and gradient-boosting libraries (XGBoost, LightGBM <code>early_stopping_rounds</code>). It acts as cheap regularization and saves compute.</p>
+<p><strong>Common pitfall(s):</strong> Using the test set to decide when to stop, which makes your reported test score optimistic; stop on a separate validation set. Setting patience too low on a noisy validation curve can stop training before it has really plateaued.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://felloai.com/gemini-4-hydrogen/">Fello AI: Gemini 4 Hydrogen: Price, Benchmarks and Who Gets It</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiunderstanding.org/news/google-unveils-gemini-4-hydrogen-with-new-pricing-and-multi-model-orchestrator">AI Understanding: Google unveils Gemini 4 Hydrogen with new pricing and multi-model Orchestrator</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphasignal.ai/news/thinking-machines-opens-inkling-2-small-s-594b-weights-to-developers">AlphaSignal: Thinking Machines Opens Inkling 2 Small&rsquo;s 594B Weights to Developers</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev.to/paullovelace/inkling-2-small-weights-are-open-download-fine-tune-self-host-3l8b">DEV Community: Inkling 2 Small Weights Are Open</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.CL/new">arXiv: cs.CL new submissions (Nov 11, 2026), incl. 2611.13339, 2611.13058, 2611.13441</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/huawei-csl/MACaQ">GitHub: huawei-csl/MACaQ</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/html/2611.10649">arXiv: MACaQ: Fast, Model Agnostic Calibrated Quantization (2611.10649)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.llmreference.com/model/zonos3-mini">LLM Reference: ZONOS3-Mini</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">SEC: NVIDIA Announces CEO Transition (8-K exhibit)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.aljazeera.com/news/2026/11/12/ai-titan-jensen-huang-out-as-nvidia-ceo">Al Jazeera: AI titan Jensen Huang out as Nvidia CEO</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.thestar.com.my/tech/tech-news/2026/11/10/tsmc-to-invest-up-to-1-billion-in-anthropic-openai">The Star (Reuters): TSMC to invest up to $1 billion in Anthropic, OpenAI</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

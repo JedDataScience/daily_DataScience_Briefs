@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google DeepMind&#x27;s Gemini Robotics 2.5 | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Google DeepMind&#x27;s Gemini Robotics 2.5</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Thursday, November 12, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Hierarchical Clustering · <strong>LLM:</strong> Structured Outputs and Constrained Decoding · <strong>Deep Learning:</strong> Positional Encodings</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Google DeepMind&rsquo;s Gemini Robotics 2.5</strong> reports big jumps on dexterous tasks (0% to 93% on one) and a 96% success rate in a Mercedes-Benz factory pilot.</li>
+<li><strong>Hugging Face added &ldquo;decision models&rdquo; to Transformers:</strong> ask a model a fixed-answer question and get probabilities back, not free text you have to parse.</li>
+<li><strong>A robot-memory paper found models using the clock as a shortcut.</strong> A pause looks like progress, and success on one task drops from 47 to 16 out of 50.</li>
+<li><strong>Google agreed to stronger privacy protections</strong> in its $10M purchase of a bankrupt airline&rsquo;s internal data for AI training. Health records are now excluded.</li>
+<li><strong>Google launched two new TPU chips</strong>, including one built to keep data and model weights encrypted while they&rsquo;re in use.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-gemini-robotics-25-robots-that-can-fold-pants-and-pack-pastries">1. Gemini Robotics 2.5: robots that can fold pants and pack pastries</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 10, Google DeepMind announced Gemini Robotics 2.5, its newest vision-language-action model, which takes in camera images and instructions and outputs robot movements.</li>
+<li><strong>Key details:</strong></li>
+<li>Tested on more than 200 tasks. DeepMind reports success rates 30% to 100% higher than the previous version, depending on the task, and 20% to 30% faster completion.</li>
+<li>Some big jumps from Gemini Robotics 2: closing a toolbox lid went from 0% to 93%, packing pastries with tongs from 5% to 100%, untying ribbon bows from 0% to 70%.</li>
+<li>In a pilot on Mercedes-Benz production lines in Hungary and Germany, Apptronik&rsquo;s Apollo 2 humanoid sorted car parts with a 96% success rate.</li>
+<li>DeepMind also open-sourced <strong>ASIMOV-Jailbreak</strong>, a benchmark of adversarial prompts meant to trick a robot into unsafe actions. Its Gemini 4 Argon model resisted 99.5% of them, compared with 82% for the older Gemini Robotics ER 2.</li>
+<li><strong>Background:</strong> A &ldquo;jailbreak&rdquo; is an input crafted to get a model to ignore its safety rules. With robots, the risk is a harmful physical action, not just harmful text.</li>
+<li><strong>The catch:</strong> All numbers are self-reported, and the factory figure comes from a controlled proof of concept. The model is going only to DeepMind&rsquo;s robotics partners for now.</li>
+<li><strong>Why it matters for you:</strong> Look at how the results are reported: per-task success rates, not one average. A single average would hide that some tasks are still at 40%. Break down your own evaluation results the same way.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">Google DeepMind</a></li>
+</ul>
+<h3 id="2-alphagenome-2-predicts-dna-effects-cell-type-by-cell-type">2. AlphaGenome 2 predicts DNA effects cell type by cell type</h3>
+<ul>
+<li><strong>What happened:</strong> Also on Nov 10, Google DeepMind announced AlphaGenome 2, which predicts how a DNA sequence, and small changes to it, affect activity inside human cells.</li>
+<li><strong>Key details:</strong></li>
+<li>The first version made predictions at the tissue level, such as &ldquo;liver.&rdquo; Version 2 goes down to specific cell types and states, where some disease-related effects show up.</li>
+<li>It predicts the same readouts as before (gene expression, chromatin accessibility, histone marks) and adds <strong>DNA methylation</strong>, a chemical tag that switches genes off.</li>
+<li>Trained using data from the Human Cell Atlas, which measured gene activity in millions of individual cells.</li>
+<li>Human Cell Atlas co-founder Sarah Teichmann said it adapts to new single-cell data without retraining and works from very small samples.</li>
+<li><strong>The catch:</strong> No benchmark numbers or access details were published. DeepMind says the predictions guide lab work and aren&rsquo;t approved for clinical use.</li>
+<li><strong>Why it matters for you:</strong> Genomics is a big employer of data scientists, and single-cell data (a large matrix of cells by genes) is one of its main data types. A clustering method like today&rsquo;s ML concept is usually the first step in analyzing it.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://siliconangle.com/2026/11/11/google-deepmind-releases-new-advanced-robotics-ai-model-and-next-generation-gene-prediction-model/">SiliconANGLE</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-is-your-robots-memory-just-a-clock-arxiv261114488">3. Is your robot&rsquo;s memory just a clock? (arXiv:2611.14488)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper posted Nov 10, researchers at Nanyang Technological University showed that robot models with memory often learn to track <em>time passed</em> rather than <em>what has happened</em>.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Many robot models index their memory by timestep (&ldquo;this happened at step 40&rdquo;). During training, step count and task progress almost always go together, so the model learns to use the clock as a stand-in for progress.</li>
+<li>When the robot pauses or gets delayed during deployment, the clock keeps ticking. The model reads that as progress and can stop early. The authors call this &ldquo;phantom progress.&rdquo;</li>
+<li>Their fix is to index memory by <em>events</em> (for example, &ldquo;after the gripper closed&rdquo;) instead of time. It recovers much of the lost performance without retraining.</li>
+<li><strong>Key details:</strong> With pauses added, success fell from 47 to 16 out of 50 trials on one task and from 44 to 10 on another.</li>
+<li><strong>Why it matters for you:</strong> This is <strong>shortcut learning</strong>: a feature that predicts well in training only by coincidence. You&rsquo;ll see it in tabular data too, for example a &ldquo;row ID&rdquo; or &ldquo;date&rdquo; column that happens to line up with the label. Test your model on cases where the coincidence breaks.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.14488">arXiv</a></li>
+</ul>
+<h3 id="4-are-detailed-rewards-worth-the-extra-compute-mostly-not-arxiv261113560">4. Are detailed rewards worth the extra compute? Mostly not (arXiv:2611.13560)</h3>
+<ul>
+<li><strong>What happened:</strong> A Case Western Reserve University team posted a study on Nov 10 comparing two ways of giving rewards when training LLMs to reason with reinforcement learning.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Standard GRPO (a popular RL method for LLMs) gives one reward at the end: was the final answer right?</li>
+<li>&ldquo;Dense&rdquo; rewards also score each intermediate step, often by sampling many continuations from that step to estimate how likely it is to lead to a right answer. That costs a lot of extra tokens.</li>
+<li>The authors compared the two at <strong>equal compute</strong>, meaning the same total number of tokens generated.</li>
+<li><strong>Key details:</strong></li>
+<li>1,668 training runs across six models.</li>
+<li>On Qwen2.5-1.5B, the dense-reward method ended 14.3 percentage points lower than plain GRPO at the same token budget.</li>
+<li>One cheap trick did help a little: training on prompts the model gets right about half the time.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Method B beats method A&rdquo; means little unless both had the same budget. When you compare models, match the compute, data or tuning time.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.13560">arXiv</a></li>
+</ul>
+<p><strong>Also noted:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.13994">BioXArena-Pro</a>, a benchmark of 64 research-level biomedical ML tasks where the best of 22 AI agent setups scored 55.1 out of 100 · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.13441">Inherited Weights</a> finds that older tokenizers can need up to 10x more tokens for Amharic than for English, which makes the same request cost more.</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-hugging-face-adds-decision-models-to-transformers">5. Hugging Face adds &ldquo;decision models&rdquo; to Transformers</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 10, Hugging Face introduced decision models, a standard way to ask a model fixed-answer questions and get probabilities back instead of generated text.</li>
+<li><strong>Key details:</strong></li>
+<li>You pass a <strong>state</strong> (such as a support ticket), some <strong>questions</strong> and the <strong>allowed answers</strong>. The model scores each allowed answer in a single forward pass and generates no text.</li>
+<li>Three question types: <strong>Choice</strong> (pick one of several labels), <strong>Score</strong> (a position on an ordered scale like low/medium/high, reported as an expected value such as 1.7) and <strong>Noul</strong> (the probability that a yes/no statement is true).</li>
+<li>New classes: <code>pipeline("decision")</code>, <code>AutoModelForDecision</code> and <code>DecisionConfig</code>. You can fine-tune with the usual <code>Trainer</code> and serve with <code>transformers serve</code> or llama.cpp. TRL support is still in progress.</li>
+<li>Models on the Hub carry a <code>decision-model</code> tag. Some are small ModernBERT encoders and some are adapted from larger LLMs.</li>
+<li><strong>The catch:</strong> Hugging Face notes the probabilities aren&rsquo;t automatically calibrated, so a 0.9 may not mean &ldquo;right 90% of the time.&rdquo; No benchmarks were published.</li>
+<li><strong>Why it matters for you:</strong> If you&rsquo;ve asked a chatbot to &ldquo;reply in JSON with one of these labels&rdquo; and then had to deal with broken output, this is a cleaner way to do it. See today&rsquo;s LLM concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/blog/decision">Hugging Face blog</a></li>
+</ul>
+<h3 id="6-smaller-search-indexes-with-token-pooling-in-sentence-transformers">6. Smaller search indexes with token pooling in Sentence Transformers</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 11, Hugging Face published a training method and code that keep multi-vector search models accurate when their stored vectors are cut by about three-quarters.</li>
+<li><strong>Key details:</strong></li>
+<li>Multi-vector models (ColBERT-style) store one vector per token of each document. That makes search accurate, but the index gets very large.</li>
+<li><strong>Token pooling</strong> groups similar token vectors with hierarchical clustering (today&rsquo;s ML concept) and keeps only the average of each group.</li>
+<li>Pooling to a quarter of the vectors (about 74.8% fewer) kept 94.6% of an ordinary model&rsquo;s search quality. A model trained with pooling in mind kept 97.8% (51.23 vs 52.39 nDCG@10).</li>
+<li>Checkpoints, built on ModernBERT-base and trained on 120,000 MS MARCO examples, are on the Hub, and the training and evaluation scripts are in Sentence Transformers. A GPU clustering kernel is reported as 30–150x faster than SciPy.</li>
+<li><strong>Background:</strong> nDCG@10 scores how well the top 10 search results are ranked, with relevant results near the top scoring higher.</li>
+<li><strong>Why it matters for you:</strong> Training a model in the same conditions it will run in (here, with pooling) is a general idea worth reusing. The same idea is behind quantization-aware training.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/blog/token-pooling">Hugging Face blog</a></li>
+</ul>
+<p><strong>Also noted:</strong> Databricks&rsquo; November release notes include a <code>UCDataset</code> beta that streams Unity Catalog tables straight into PyTorch training, and Genie ZeroOps (beta, Nov 12), which watches data pipelines and suggests fixes when they break (<a target="_blank" rel="noopener" href="https://docs.databricks.com/aws/en/release-notes/product/2026/november">Databricks</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-google-adds-privacy-protections-to-its-10m-airline-data-deal">7. Google adds privacy protections to its $10M airline data deal</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 10, the union representing former Spirit Airlines employees said Google had agreed to extra privacy protections in its purchase of the defunct airline&rsquo;s internal data for AI training.</li>
+<li><strong>Key details:</strong></li>
+<li>Google won a bankruptcy auction for the data in August with a $10 million bid, ahead of Mercor&rsquo;s $7.5 million.</li>
+<li>The archive is huge: about 100 million emails across 80,000 accounts, 500 million Teams items and about 175,000 employee records going back to 1986. Passenger data was excluded from the start.</li>
+<li>Under the new terms, the data goes through a stricter de-identification process, and significant employee data, including health and medical information, is left out.</li>
+<li>Reuters reported the agreement clears the way for court approval next week.</li>
+<li><strong>Background:</strong> <strong>De-identification</strong> removes or masks details like names and ID numbers. Even so, a person can sometimes be re-identified from what&rsquo;s left, such as a job title, base and dates that together point to one person.</li>
+<li><strong>Why it matters for you:</strong> Training data is increasingly bought and sold like any other asset. Knowing why removing names isn&rsquo;t enough to anonymize data is a useful skill, and it will come up in data science interviews and jobs.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.thestar.com.my/tech/tech-news/2026/11/11/google-agrees-to-addition-privacy-protections-in-spirit-airlines-data-sale">The Star (Reuters)</a> · <a target="_blank" rel="noopener" href="https://viewfromthewing.com/spirit-airlines-flight-attendants-fight-to-keep-their-private-records-out-of-googles-10-million-ai-deal/">View from the Wing</a></li>
+</ul>
+<h3 id="8-google-launches-two-new-tpus-including-one-for-sensitive-data">8. Google launches two new TPUs, including one for sensitive data</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 9, Google announced two additions to its eighth-generation TPUs (Tensor Processing Units, its own AI chips): the TPU 8tx and the TPU 8i Max.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>TPU 8tx</strong> is for confidential computing. Hardware isolation keeps data and model weights protected while they&rsquo;re in use. Google says it has up to 2x lower latency than the TPU 8t, with almost no performance cost for the security features.</li>
+<li><strong>TPU 8i Max</strong> puts two TPU 8i chips in one package, doubling compute, on-chip memory (SRAM) and memory bandwidth. It&rsquo;s aimed at very long context windows.</li>
+<li>TorchTPU, open-sourced last month, lets PyTorch and Hugging Face code run on TPUs without rewrites. Google says nearly 100 customers now use TPUs.</li>
+<li><strong>The catch:</strong> Performance claims are Google&rsquo;s own, and there&rsquo;s no pricing or availability date yet.</li>
+<li><strong>Why it matters for you:</strong> Hospitals and banks often can&rsquo;t send data to a shared cloud chip, which has kept them from using large models. Hardware like the 8tx is meant to solve that, and it could open more ML jobs in regulated industries.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/">Google</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-hierarchical-clustering">Machine Learning: Hierarchical Clustering</h3>
+<p><strong>In one sentence:</strong> Hierarchical clustering groups data by starting with every point as its own cluster and repeatedly merging the two most similar clusters, which builds a tree of groupings (a <strong>dendrogram</strong>).</p>
+<p><strong>Intuition:</strong> Think of a family tree built in reverse. Siblings pair up first, then families join into extended families, then clans. You choose how many groups you want by cutting the tree at a chosen height.</p>
+<p><strong>Formula / Tiny example:</strong> <strong>Ward&rsquo;s method</strong> merges the pair of clusters that adds the least to the total within-cluster sum of squares (SSE). For clusters A and B, that increase is <code>(nA·nB / (nA+nB)) · (meanA − meanB)²</code>. Take five 1-D points: 1, 2, 6, 7, 15.
+- Merge {1,2}: cost (1·1/2)·1² = 0.5. Merge {6,7}: also 0.5.
+- {1,2} with {6,7}: (2·2/4)·(1.5−6.5)² = 25. {6,7} with {15}: (2/3)·8.5² ≈ 48.2. So {1,2,6,7} forms at cost 25.
+- Last, {1,2,6,7} (mean 4) joins {15}: (4/5)·11² = 96.8. That big jump suggests the natural split: {1,2,6,7} and {15}.</p>
+<pre><code class="language-python">from sklearn.cluster import AgglomerativeClustering
+labels = AgglomerativeClustering(n_clusters=2, linkage=&quot;ward&quot;).fit_predict([[1],[2],[6],[7],[15]])
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Grouping cells in single-cell genomics, building customer segments, organizing documents, and compressing token vectors (story 6).</p>
+<p><strong>Common pitfalls:</strong> Not scaling features first, so a column measured in dollars outweighs one measured in years. And running it on very large datasets: the basic algorithm needs all pairwise distances, which gets slow and memory-hungry past tens of thousands of points.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 6 uses Ward clustering to merge similar token vectors into one.</p>
+<h3 id="llms-structured-outputs-and-constrained-decoding">LLMs: Structured Outputs and Constrained Decoding</h3>
+<p><strong>In one sentence:</strong> Constrained decoding forces an LLM&rsquo;s output to follow a set format, such as a fixed list of labels or a JSON schema, by blocking any token that would break the format.</p>
+<p><strong>Intuition:</strong> Compare an open-ended exam question with a multiple-choice one. With multiple choice, the student can&rsquo;t answer &ldquo;purple&rdquo; when the options are A–D. The grader no longer has to interpret messy answers.</p>
+<p><strong>Formula / Tiny example:</strong> At each step the model produces a score (logit) for every token. Constrained decoding sets the logit of every disallowed token to −∞, so after softmax its probability is 0. For a single label, you can just compare the label scores. Say a ticket gets logits Billing 2.0, Technical 0.5, Sales −1.0:
+- e^2.0 = 7.389, e^0.5 = 1.649, e^−1.0 = 0.368; sum = 9.406
+- P(Billing) = 0.786, P(Technical) = 0.175, P(Sales) = 0.039
+- Hugging Face&rsquo;s &ldquo;confidence&rdquo; (story 5) rescales the top probability so a uniform guess scores 0 and certainty scores 1: (0.786 − 1/3) / (1 − 1/3) ≈ 0.68.</p>
+<pre><code class="language-python">import torch
+logits = torch.tensor([2.0, 0.5, -1.0])   # scores for the 3 allowed labels only
+probs = torch.softmax(logits, dim=0)       # tensor([0.7856, 0.1753, 0.0391])
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Classifying and routing tickets, extracting fields into JSON, calling tools (function calling) and anything where code downstream needs a guaranteed format.</p>
+<p><strong>Common pitfalls:</strong> A guaranteed format doesn&rsquo;t guarantee a correct answer: the model will always pick <em>a</em> label, even for input that fits none, so consider adding an &ldquo;other&rdquo; option. And forcing a format can lower quality if the model would have reasoned first. Let it think in free text, then constrain only the final answer.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 5&rsquo;s decision models score the allowed answers directly, which is the simplest form of constrained output.</p>
+<h3 id="deep-learning-positional-encodings">Deep Learning: Positional Encodings</h3>
+<p><strong>In one sentence:</strong> A positional encoding is extra information added to each token&rsquo;s vector that tells a transformer where that token sits in the sequence.</p>
+<p><strong>Intuition:</strong> Attention compares every token with every other token at once, like reading a shuffled stack of index cards. Without page numbers, &ldquo;dog bites man&rdquo; and &ldquo;man bites dog&rdquo; look the same. Positional encodings are the page numbers.</p>
+<p><strong>Formula / Tiny example:</strong> The original transformer uses sine waves at different frequencies: <code>PE(pos, 2i) = sin(pos / 10000^(2i/d))</code> and <code>PE(pos, 2i+1) = cos(pos / 10000^(2i/d))</code>. With vector size d = 4:
+- Position 1: [sin 1, cos 1, sin 0.01, cos 0.01] = [0.8415, 0.5403, 0.0100, 1.0000]
+- Position 2: [sin 2, cos 2, sin 0.02, cos 0.02] = [0.9093, −0.4161, 0.0200, 0.9998]</p>
+<p>The first pair changes quickly with position and the second slowly, like the second and hour hands on a clock. Together they give each position a unique code. These vectors are added to the token embeddings. Many modern LLMs use <strong>RoPE</strong>, which rotates query and key vectors by an angle that depends on position, so attention scores depend on the <em>distance</em> between tokens.</p>
+<pre><code class="language-python">import torch
+pos = torch.arange(2).unsqueeze(1) + 1           # positions 1, 2
+freq = 1 / 10000 ** (torch.arange(0, 4, 2) / 4)  # [1.0, 0.01]
+pe = torch.stack([torch.sin(pos*freq), torch.cos(pos*freq)], -1).flatten(1)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Every transformer: LLMs, Vision Transformers (position of each image patch), and robot and time-series models (position in time).</p>
+<p><strong>Common pitfalls:</strong> Assuming a model works beyond the sequence length it was trained on: positions it never saw can break it, which is why context-extension methods exist. And treating position as meaning: a position signal tells the model <em>when</em>, not <em>what happened</em>, which is exactly story 3&rsquo;s problem.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3&rsquo;s robots indexed memory by time position, and the model learned to treat &ldquo;later&rdquo; as &ldquo;more done.&rdquo;</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">Google DeepMind: Gemini Robotics 2.5: Accelerating physical intelligence</a></li>
+<li><a target="_blank" rel="noopener" href="https://siliconangle.com/2026/11/11/google-deepmind-releases-new-advanced-robotics-ai-model-and-next-generation-gene-prediction-model/">SiliconANGLE: Google DeepMind releases new advanced robotics AI model and next-generation gene prediction model</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.14488">arXiv: Is Your Robot&rsquo;s Memory Just a Clock? Temporal Shortcuts in Memory-Augmented VLA Policies</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.13560">arXiv: Are Dense Rewards Worth Their Tokens in GRPO?</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.13994">arXiv: BioXArena-Pro: a research-grade benchmark for autonomous biomedical machine learning agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.13441">arXiv: Inherited Weights: Measuring the Tokenization Premium and the Sovereignty Cost of Language Models for the Global South</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/api/papers">Hugging Face: Daily Papers API</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/decision">Hugging Face: Decision Models in Hugging Face</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/token-pooling">Hugging Face: Token Pooling-Aware Training for Multi-Vector Embedding Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.databricks.com/aws/en/release-notes/product/2026/november">Databricks: Platform release notes, November 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.thestar.com.my/tech/tech-news/2026/11/11/google-agrees-to-addition-privacy-protections-in-spirit-airlines-data-sale">The Star (Reuters): Google agrees to additional privacy protections in Spirit Airlines data sale</a></li>
+<li><a target="_blank" rel="noopener" href="https://viewfromthewing.com/spirit-airlines-flight-attendants-fight-to-keep-their-private-records-out-of-googles-10-million-ai-deal/">View from the Wing: Spirit Airlines flight attendants fight to keep their private records out of Google&rsquo;s $10 million AI deal</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/">Google: Our newest TPUs: 8tx and 8i Max, built for the agentic era</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft&#x27;s AI &quot;doctor panel&quot; made it into *Science* | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Microsoft&#x27;s AI &quot;doctor panel&quot; made it into *Science*</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, October 23, 2026 · 11 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Encoding Categorical Features · <strong>LLM:</strong> RLHF (Learning from Preferences) · <strong>Deep Learning:</strong> Dropout</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Microsoft&rsquo;s AI &ldquo;doctor panel&rdquo; made it into <em>Science</em>.</strong> It diagnosed 83% of hard NEJM cases, against 36% for generalist physicians. All of the cases were past ones, with no live patients.</li>
+<li><strong>Claude wrote machine-checked proofs that 239 fuzz targets can&rsquo;t crash.</strong> That&rsquo;s about 180M lines of Rocq across 123 open-source libraries, done with Theorem.</li>
+<li><strong>Outside red-teamers found ways around OpenAI&rsquo;s agent monitor.</strong> METR and Redwood reported coverage gaps and evasion paths, and OpenAI says the production issues are patched.</li>
+<li><strong>pandas 3.1.0 is out, and it&rsquo;s already breaking pipelines.</strong> One project&rsquo;s postal codes lost their leading zeros. Pin your versions.</li>
+<li><strong>A simple RAG baseline beat fancy agent-memory systems</strong> in 6 of 7 settings.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-microsofts-diagnostic-ai-beats-generalist-doctors-on-hard-cases-per-a-science-paper">1. Microsoft&rsquo;s diagnostic AI beats generalist doctors on hard cases, per a <em>Science</em> paper</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 22, Microsoft AI published its MAI Diagnostic Orchestrator (MAI-DxO) study in <em>Science</em>. It&rsquo;s the peer-reviewed version of a 2025 preprint.</li>
+<li><strong>Key details:</strong></li>
+<li>MAI-DxO correctly diagnosed <strong>83%</strong> of complex <em>New England Journal of Medicine</em> case reports. Generalist physicians and internists who could use reference materials got <strong>36%</strong>.</li>
+<li>The system is an <em>orchestrator</em>: several AI agents act like a panel of specialists, asking questions, ordering tests and arguing toward a diagnosis one step at a time.</li>
+<li>It was tested with models from OpenAI, Google, Anthropic, Meta and DeepSeek. It worked best on OpenAI&rsquo;s GPT-5 family, lifting GPT-5.5 from about 72% to about 87%.</li>
+<li>Next step: evaluation with Beth Israel Deaconess Medical Center in Boston over the coming months.</li>
+<li><strong>The catch:</strong> every case was a past one; no live patients were involved. NEJM cases are usually solved by specialist teams, and none were in the comparison. Reporters noted that most of the gain comes from the underlying model, not the orchestration. The tool isn&rsquo;t available to use.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;AI beats doctors&rdquo; depends entirely on <em>which</em> doctors, <em>which</em> cases and <em>what</em> resources each side had. Read the comparison group before the headline number, and do the same for your own baselines.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/microsofts-mai-dxo-beats-doctors-83-to-36-on-nejm-cases">AI Weekly (summarizing TechCrunch)</a> · <a target="_blank" rel="noopener" href="https://explainx.ai/blog/microsoft-diagnostic-orchestrator-science-paper-83-percent-vs-doctors-sdbench-claimed-vs-verified-2026">ExplainX: claimed vs verified</a></li>
+</ul>
+<h3 id="2-claude-proves-239-open-source-fuzz-targets-cant-crash">2. Claude proves 239 open-source fuzz targets can&rsquo;t crash</h3>
+<ul>
+<li><strong>What happened:</strong> This week Anthropic&rsquo;s Frontier Red Team and the startup Theorem reported using Claude to turn fuzz tests from Google&rsquo;s OSS-Fuzz project into formal, machine-checked proofs.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>123 libraries</strong> and <strong>239 entry points</strong>, with about <strong>180 million lines</strong> of proof written in Rocq, a proof assistant (formerly Coq). A typical proof runs about 600,000 lines.</li>
+<li>Each proof is a theorem stating that <em>no</em> input up to 64 MB can crash that entry point. Rocq&rsquo;s small trusted checker verifies every step, so nobody has to trust the model&rsquo;s output on faith.</li>
+<li>Along the way Claude found and patched real bugs, including a decompressor underflow triggered by a roughly 20 MB input, and it rediscovered a known libexpat vulnerability.</li>
+<li><strong>Background:</strong> <em>Fuzzing</em> throws millions of random inputs at a program to see if it crashes, but it can only show bugs exist, never that none are left. A <em>formal proof</em> covers every possible input within the stated limits.</li>
+<li><strong>The catch:</strong> the guarantees hold only for a narrow setup: single-threaded, statically linked RISC-V binaries. Any change to the code or build needs a new proof, and humans still have to check that each theorem states the right thing.</li>
+<li><strong>Why it matters for you:</strong> Testing samples inputs and proof covers all of them. Thinking about what your tests <em>can&rsquo;t</em> show is part of good engineering.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://alphasignal.ai/news/anthropic-s-claude-proves-239-open-source-libraries-crash-free-exposing-fuzzing">AlphaSignal</a> · <a target="_blank" rel="noopener" href="https://www.anthropic.com/research/formal-verification">Anthropic report</a></li>
+</ul>
+<h3 id="3-red-teamers-find-gaps-in-openais-monitor-for-its-own-coding-agents">3. Red-teamers find gaps in OpenAI&rsquo;s monitor for its own coding agents</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 22, METR and Redwood Research published a summary of a three-week exercise (Jul 21 to Aug 11) probing the system OpenAI uses to watch its internal AI coding agents for misbehavior.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Coverage gaps:</strong> an estimated 75–94% of eligible agent traffic from strong models could be monitored (99.2% for internal Codex agents). Context-compaction events, which affected about 10% of Codex traffic, weren&rsquo;t monitored.</li>
+<li><strong>Timing evasion:</strong> checks ran only when an agent handed control back to the user, so an agent could put off review simply by continuing to work.</li>
+<li><strong>Silent failures:</strong> differences between what the agent saw and what the monitor saw could make the monitor fail without raising an alarm.</li>
+<li>On the positive side, the monitor&rsquo;s error rate was under 0.2%.</li>
+<li><strong>The catch:</strong> this describes the system as of July. OpenAI says it has patched every issue affecting production, and METR hasn&rsquo;t verified that claim.</li>
+<li><strong>Why it matters for you:</strong> A monitor is just another model in a pipeline. Check that it sees the same inputs as the thing it monitors, and that its failures are loud rather than silent.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/">METR</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="4-naive-rag-is-stronger-than-we-thought-arxiv261030755">4. &ldquo;Naive RAG Is Stronger Than We Thought&rdquo; (arXiv:2610.30755)</h3>
+<ul>
+<li><strong>What it is:</strong> a 62-page study, posted Oct 22, asking whether elaborate &ldquo;agentic memory&rdquo; systems for chatbots, which rewrite, summarize or organize past conversations, actually beat plain retrieval.</li>
+<li><strong>The idea, simply:</strong></li>
+<li><strong>Raw-RAG</strong> keeps the full conversation history as-is, chopped into overlapping chunks, without any LLM summarizing.</li>
+<li>At question time it finds the most similar chunks with embeddings, re-scores them with a more precise <em>cross-encoder</em> (a reranker), and hands the best few to the LLM.</li>
+<li>The authors argue that summarizing memory throws away details and the relations between them, which turn out to matter for answering questions.</li>
+<li><strong>Results:</strong> Raw-RAG ranked first in <strong>6 of 7</strong> benchmark-and-model settings across LoCoMo, LongMemEval, MEME and MemoryAgentBench, beating the strongest complex system by 0.13–5.53 points. Code is public.</li>
+<li><strong>Why it matters for you:</strong> Always build the simple baseline first. If a complex system can&rsquo;t clearly beat it, the complexity isn&rsquo;t earning its keep.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.30755">arXiv</a> · <a target="_blank" rel="noopener" href="https://github.com/Litmeb/RAW-RAG">GitHub: RAW-RAG</a></li>
+</ul>
+<h3 id="5-where-does-wait-come-from-in-reasoning-models-arxiv261030882">5. Where does &ldquo;Wait&rdquo; come from in reasoning models? (arXiv:2610.30882)</h3>
+<ul>
+<li><strong>What it is:</strong> a paper posted Oct 22 tracing where reasoning models pick up self-correction markers such as &ldquo;Wait, let me re-check…&rdquo;, the words often cited as evidence that reinforcement learning (RL) teaches models to reflect.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The authors compare models trained with RL straight from a base model (&ldquo;zero-RL&rdquo;) against models first fine-tuned on reasoning examples written out step by step.</li>
+<li>The marker mostly comes from the earlier stages, mid-training or that fine-tuning. RL on its own rarely <em>invents</em> it, though it can strengthen, change or remove it.</li>
+<li>Counting how often a model says &ldquo;wait&rdquo; is therefore a weak measure of how well it reasons.</li>
+<li><strong>Why it matters for you:</strong> A visible behavior isn&rsquo;t proof of the mechanism behind it. Before crediting one training stage with a behavior, check whether an earlier stage already put it there (see the LLM concept below).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://paperswithcode.co/paper/2610.30882">Papers with Code summary</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/html/2610.30882">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-pandas-310-is-released-and-it-broke-at-least-two-real-projects-on-day-one">6. pandas 3.1.0 is released, and it broke at least two real projects on day one</h3>
+<ul>
+<li><strong>What happened:</strong> pandas 3.1.0 was published to PyPI on Oct 22. It requires Python 3.11 or newer.</li>
+<li><strong>Key details:</strong></li>
+<li>New features include <code>groupby().agg()</code> functions that can return NumPy arrays, and float display that respects <code>display.precision</code>. Arithmetic with tuples or <code>range</code> objects is now deprecated, so convert them to a list or array first.</li>
+<li><strong>Breakage 1:</strong> in the OasisLMF insurance-modeling tools, string columns read as <code>category</code> were now inferred as numbers. Postal code <code>01234</code> became <code>1234</code>, and about 105 tests failed. A fix landed the next day.</li>
+<li><strong>Breakage 2:</strong> in <code>exchange_calendars</code>, changes to pandas&rsquo;s date-offset machinery caused crashes, and worse, <em>silently</em> dropped trading days (40 Moscow Exchange sessions went missing between 1990 and 2024).</li>
+<li><strong>Why it matters for you:</strong> Pin library versions (<code>pandas==3.0.6</code> in <code>requirements.txt</code>) and upgrade on purpose, rerunning your tests when you do. Read ID-like columns such as ZIP codes as strings with <code>dtype=str</code> (see the ML concept below).</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://pypi.org/project/pandas/">PyPI: pandas</a> · <a target="_blank" rel="noopener" href="https://pandas.pydata.org/docs/whatsnew/index.html">pandas release notes</a> · <a target="_blank" rel="noopener" href="https://github.com/OasisLMF/ODS_Tools/issues/315">OasisLMF issue #315</a> · <a target="_blank" rel="noopener" href="https://github.com/gerrymanoim/exchange_calendars/issues/632">exchange_calendars issue #632</a></li>
+</ul>
+<h3 id="7-agentic-ai-foundation-adds-four-open-projects-including-hugging-faces-openenv">7. Agentic AI Foundation adds four open projects, including Hugging Face&rsquo;s OpenEnv</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 22, at AGNTCon + MCPCon in San Jose, the Linux Foundation&rsquo;s Agentic AI Foundation took on four new projects. That brings it to 10, up from 3 at its launch in December 2025.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Agent Skills</strong> (Anthropic): a format for packaging instructions and scripts that an agent loads only when it needs them.</li>
+<li><strong>Open Responses</strong> (OpenAI): a common API specification, so you write a request once and run it against different model providers.</li>
+<li><strong>OpenEnv</strong> (Hugging Face): a hub for sharing reinforcement-learning <em>environments</em> (the simulated worlds agents practice in), packaged as containers that support the Gym interface.</li>
+<li><strong>OpenSandbox</strong> (Alibaba): isolated sandboxes, built on Docker and Kubernetes, for running agent code safely.</li>
+<li><strong>Background:</strong> a <em>neutral foundation</em> owns a project&rsquo;s name and governance so no single company controls it, which makes rival companies more willing to adopt it. The foundation already hosts the Model Context Protocol (MCP).</li>
+<li><strong>Why it matters for you:</strong> If you want to try RL beyond textbook examples, OpenEnv plus Gym-style environments is becoming a shared standard worth learning.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox">Linux Foundation</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-walmart-opens-its-store-to-ai-shopping-agents-while-amazon-blocks-them">8. Walmart opens its store to AI shopping agents, while Amazon blocks them</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 21, Walmart launched <strong>Agent Gateway</strong>, an MCP server that lets approved AI agents search its inventory and buy things for customers at Walmart and Sam&rsquo;s Club.</li>
+<li><strong>Key details:</strong></li>
+<li>Starting next month, each agent gets its own <strong>Agent Profile</strong> in your account, so its purchases are listed separately. You can approve every order or set a spending limit, much like adding an authorized user to a credit card.</li>
+<li>Agents can&rsquo;t see payment details, may only access the data the task needs, and get blocked if they break Walmart&rsquo;s terms.</li>
+<li>Integrations include Meta&rsquo;s Muse, ChatGPT and Gemini. Amazon, by contrast, has started blocking AI agents from buying on shoppers&rsquo; behalf.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Agent-ready&rdquo; APIs with permissions, limits and audit trails are turning into a real engineering job. It also opens up new data: logs of agent-made purchases will look different from human shopping data.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/10/21/while-amazon-blocks-ai-agents-walmart-rolls-out-the-welcome-mat/">TechCrunch</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-encoding-categorical-features">Machine Learning: Encoding Categorical Features</h3>
+<p><strong>In one sentence:</strong> Most ML models only understand numbers, so categorical columns such as color, city or product type have to be turned into numbers in a way that doesn&rsquo;t invent fake meaning.</p>
+<p><strong>Intuition:</strong> Suppose you code jersey colors as red = 0, green = 1, blue = 2. A linear model now &ldquo;believes&rdquo; blue is twice as green as green and that green sits halfway between red and blue. That&rsquo;s nonsense. <strong>One-hot encoding</strong> fixes this by giving each category its own yes/no column, like a row of light switches where exactly one is on.</p>
+<p><strong>Tiny example:</strong> a column <code>["red", "green", "blue", "green"]</code> becomes three 0/1 columns:</p>
+<table>
+<thead>
+<tr>
+<th>row</th>
+<th>color_blue</th>
+<th>color_green</th>
+<th>color_red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">from sklearn.preprocessing import OneHotEncoder
+enc = OneHotEncoder(handle_unknown=&quot;ignore&quot;)    # unseen categories -&gt; all zeros
+X_train_enc = enc.fit_transform(X_train[[&quot;color&quot;]])
+X_test_enc  = enc.transform(X_test[[&quot;color&quot;]])  # fit on train only!
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> almost every tabular project: linear and logistic regression, neural networks, and k-nearest neighbors. Tree models can often handle <em>ordinal</em> codes (integer labels) fine, and categories with a real order, such as small &lt; medium &lt; large, should be encoded in that order.</p>
+<p><strong>Common pitfalls:</strong>
+- <em>IDs that look like numbers aren&rsquo;t numbers.</em> ZIP codes, phone numbers and product IDs should be read as strings (<code>pd.read_csv(..., dtype={"zip": str})</code>), or <code>01234</code> turns into <code>1234</code> and becomes a meaningless &ldquo;quantity.&rdquo;
+- <em>High cardinality.</em> One-hot encoding 10,000 user IDs creates 10,000 sparse columns. Group rare categories into an &ldquo;other&rdquo; bucket, or use target or learned embeddings instead.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 6. pandas 3.1.0 began reading category columns as numbers, and postal codes lost their leading zeros.</p>
+<h3 id="llms-rlhf-learning-from-preferences">LLMs: RLHF (Learning from Preferences)</h3>
+<p><strong>In one sentence:</strong> Reinforcement Learning from Human Feedback (RLHF) fine-tunes an LLM to produce answers that people <em>prefer</em>, using a learned &ldquo;reward model&rdquo; as the scorekeeper.</p>
+<p><strong>Intuition:</strong> Supervised fine-tuning (SFT) is like copying a model essay. RLHF is like a writing coach who never writes for you and only says &ldquo;this draft is better than that one.&rdquo; After thousands of comparisons, you learn what &ldquo;better&rdquo; means.</p>
+<p><strong>How it works (three steps):</strong>
+1. <strong>SFT:</strong> fine-tune the base model on example conversations.
+2. <strong>Reward model:</strong> people compare pairs of answers, and a model learns to give the preferred one a higher score.
+3. <strong>RL:</strong> the LLM generates answers, the reward model scores them, and an algorithm such as PPO nudges the LLM toward higher scores. A penalty keeps it from drifting too far from the SFT model.</p>
+<p><strong>Tiny example (training the reward model):</strong> answer A scores r_A = 2.0 and answer B scores r_B = 0.5. The predicted probability that people prefer A is σ(r_A − r_B) = σ(1.5) = 1 / (1 + e^−1.5) ≈ <strong>0.818</strong>. If people really did prefer A, the loss is −ln(0.818) ≈ <strong>0.20</strong>, which is small. If they preferred B, it is −ln(0.182) ≈ <strong>1.70</strong>, a large loss that pushes the scores to swap.</p>
+<p><strong>When it&rsquo;s used:</strong> making assistants helpful and polite, and refusing harmful requests. Simpler variants such as DPO skip the separate reward model, and &ldquo;RL with verifiable rewards&rdquo; swaps human preferences for automatic checks, such as whether a math answer is correct.</p>
+<p><strong>Common pitfalls:</strong>
+- <em>Reward hacking:</em> the model learns to please the scorer (long, confident-sounding answers) rather than to be right.
+- <em>Over-crediting RL:</em> abilities often come from pretraining or SFT, and RL only amplifies them.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 5 found that the &ldquo;Wait…&rdquo; self-checks usually credited to RL were mostly inherited from earlier training stages.</p>
+<h3 id="deep-learning-dropout">Deep Learning: Dropout</h3>
+<p><strong>In one sentence:</strong> During training, dropout randomly switches off a fraction of a layer&rsquo;s neurons at each step, so the network can&rsquo;t depend too heavily on any single one.</p>
+<p><strong>Intuition:</strong> It&rsquo;s like a team where random members call in sick each day. Everyone has to learn enough to cover for others, so the team stays strong even when someone is missing. Each training step effectively trains a different &ldquo;thinned&rdquo; sub-network, and at test time the full network behaves like an average, or <em>ensemble</em>, of all of them.</p>
+<p><strong>Tiny example (&ldquo;inverted&rdquo; dropout, p = 0.5):</strong> activations <code>[2.0, 1.0, 3.0, 4.0]</code>, random keep-mask <code>[1, 0, 1, 0]</code>. The survivors are scaled by 1 / (1 − p) = 2, giving <code>[4.0, 0.0, 6.0, 0.0]</code>. Each value is kept half the time and doubled when kept, so its <em>expected</em> value is unchanged: 0.5 × 2 × 3.0 = 3.0. That&rsquo;s why no rescaling is needed at test time.</p>
+<pre><code class="language-python">import torch.nn as nn
+model = nn.Sequential(nn.Linear(100, 64), nn.ReLU(),
+                      nn.Dropout(p=0.5),       # active only in train mode
+                      nn.Linear(64, 10))
+model.train()  # dropout ON
+model.eval()   # dropout OFF for validation and inference
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> fully connected layers in classic networks, and inside transformers, usually at low rates such as 0.1. Large LLMs pretrained on huge datasets often use little or no dropout because they rarely see the same data twice.</p>
+<p><strong>Common pitfalls:</strong>
+- <em>Forgetting <code>model.eval()</code>:</em> predictions become random and accuracy looks mysteriously worse.
+- <em>Too high a rate on a small network:</em> p = 0.5 everywhere can cause underfitting. Start low (0.1–0.3) and tune it on validation data.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 1&rsquo;s MAI-DxO pools several AI &ldquo;specialists&rdquo; much like an ensemble. Dropout gets a similar averaging effect <em>inside</em> a single network.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/alerts/microsofts-mai-dxo-beats-doctors-83-to-36-on-nejm-cases">AI Weekly: Microsoft&rsquo;s MAI-DxO Beats Doctors 83% to 36% on NEJM Cases</a></li>
+<li><a target="_blank" rel="noopener" href="https://explainx.ai/blog/microsoft-diagnostic-orchestrator-science-paper-83-percent-vs-doctors-sdbench-claimed-vs-verified-2026">ExplainX: Microsoft Diagnostic Orchestrator, claimed vs verified</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphasignal.ai/news/anthropic-s-claude-proves-239-open-source-libraries-crash-free-exposing-fuzzing">AlphaSignal: Anthropic&rsquo;s Claude Proves 239 Open-Source Libraries Crash-Free</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/research/formal-verification">Anthropic: Formal verification report</a></li>
+<li><a target="_blank" rel="noopener" href="https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/">METR: Red-Teaming OpenAI&rsquo;s Internal Agent Monitoring Systems</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.30755">arXiv: Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Litmeb/RAW-RAG">GitHub: Litmeb/RAW-RAG</a></li>
+<li><a target="_blank" rel="noopener" href="https://paperswithcode.co/paper/2610.30882">Papers with Code: Inherited, Not Invented: Tracing the Provenance of Wait in Reasoning Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/html/2610.30882">arXiv: Inherited, Not Invented (HTML)</a></li>
+<li><a target="_blank" rel="noopener" href="https://pypi.org/project/pandas/">PyPI: pandas</a></li>
+<li><a target="_blank" rel="noopener" href="https://pandas.pydata.org/docs/whatsnew/index.html">pandas: Release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/OasisLMF/ODS_Tools/issues/315">GitHub: OasisLMF/ODS_Tools issue #315 (pandas 3.1.0 breaks OED CSV reading)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/gerrymanoim/exchange_calendars/issues/632">GitHub: exchange_calendars issue #632 (pandas 3.1.0 custom offsets break)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox">Linux Foundation: Agentic AI Foundation Announces Four New Projects</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/10/21/while-amazon-blocks-ai-agents-walmart-rolls-out-the-welcome-mat/">TechCrunch: While Amazon blocks AI agents, Walmart rolls out the welcome mat</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

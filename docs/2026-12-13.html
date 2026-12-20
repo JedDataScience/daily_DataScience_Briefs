@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI posted 12 AI-written math papers | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>OpenAI posted 12 AI-written math papers</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Sunday, December 13, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 12-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> k-Nearest Neighbors · <strong>LLM:</strong> Training Objectives (Causal vs Masked Language Modeling) · <strong>Deep Learning:</strong> Teacher Forcing and Exposure Bias</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>OpenAI posted 12 AI-written math papers</strong> that claim proofs of the abc conjecture, Schanuel&rsquo;s conjecture and an extended Riemann hypothesis. No outside mathematician has checked them yet.</li>
+<li><strong>Reflection&rsquo;s Beam 2.0 scored 31 on Artificial Analysis&rsquo;s index before its RL stage,</strong> up from 18 for Beam 1.0, in an independent evaluation of an unfinished checkpoint.</li>
+<li><strong>Adding a &ldquo;fill in the blanks&rdquo; objective to next-word training cut overfitting nearly in half</strong> when data is repeated, according to a new NeurIPS paper from Kilian Weinberger&rsquo;s group.</li>
+<li><strong>LLM leaderboards rarely agree with each other.</strong> A study of 46,559 evaluation records found that prompt format alone explained 27% of the score variance on a math benchmark.</li>
+<li><strong>California and NIST both moved on frontier-AI oversight this week:</strong> a Newsom executive order on self-improving AI and emergency shutdowns, and a draft federal risk framework open for comment until Feb 8.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-openai-posts-ai-written-papers-claiming-proofs-of-three-famous-conjectures">1. OpenAI posts AI-written papers claiming proofs of three famous conjectures</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 12, OpenAI added 12 new manuscripts (dated Dec 11) to its public <code>openai/math</code> GitHub repository. Each was produced by an unreleased internal model and is credited to &ldquo;OpenAI.&rdquo;</li>
+<li><strong>Key details:</strong></li>
+<li>The headline claims are proofs of the abc conjecture over every number field (an 82-page paper), Schanuel&rsquo;s conjecture (21 pages) and the extended Riemann hypothesis for Dedekind zeta functions (145 pages). The last one would include the classical Riemann hypothesis.</li>
+<li>OpenAI says the headline statements come with Lean formalizations. Across the whole repository, about 42% of top-line results are formalized, and the README warns that &ldquo;some of the unformalized results could have issues.&rdquo;</li>
+<li>The repository now holds about 748 manuscripts. In October OpenAI withdrew three earlier papers after a sign error was found.</li>
+<li>Anthropic-affiliated mathematician Levent Alpöge claimed a Claude-assisted Riemann hypothesis proof on Nov 20, which independent Lean checkers accepted. OpenAI says its work is independent and claims no priority.</li>
+<li><strong>Background:</strong> Lean is a &ldquo;proof assistant,&rdquo; a programming language in which every logical step of a proof is checked by a computer. A Lean check confirms that the code proves the Lean <em>statement</em>. Whether that statement means exactly what the paper claims is a separate question that humans still have to check.</li>
+<li><strong>The catch / Caveats:</strong> as of Saturday no independent expert had worked through the papers, and independent Lean checks were reported to be still running. Treat these as claims, not results.</li>
+<li><strong>Why it matters for you:</strong> this is the same lesson as validating a model. A passing automated check is only as good as the specification it tests, so always ask what was actually verified.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://cellcog.ai/blog/openai-abc-riemann-proofs/">CellCog</a> · <a target="_blank" rel="noopener" href="https://madrobot.blog/2026/12/13/openai-abc-schanuel-riemann-proofs-lean/">Mad Robot</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/HEAD/README.md">OpenAI math README (GitHub)</a></li>
+</ul>
+<h3 id="2-reflections-beam-20-jumps-13-points-before-its-training-is-finished">2. Reflection&rsquo;s Beam 2.0 jumps 13 points before its training is finished</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11, Artificial Analysis published independent scores for a &ldquo;pre-RL&rdquo; checkpoint of Reflection&rsquo;s Beam 2.0, a model saved before its final reinforcement-learning stage.</li>
+<li><strong>Key details:</strong></li>
+<li>Intelligence Index: 31, vs 18 for Beam 1.0, which put it in the middle of the 187 models listed.</li>
+<li>Terminal-Bench 4.1 (command-line agent tasks) rose from 3% to 36.4%; Terminal-Bench-Science from under 1% to 23.3%; FrontierCode-AA 2.0 from 5% to 19.2%.</li>
+<li>Beam 1.0 was an open-weight mixture-of-experts model (501.3B total parameters, 23.4B active) under Apache 2.0. Beam 2.0&rsquo;s size, license and weights have not been released. Artificial Analysis lists a 1M-token context window and text-only input.</li>
+<li><strong>Background:</strong> &ldquo;pre-RL&rdquo; means after pretraining and supervised fine-tuning, but before the reinforcement-learning stage that rewards the model for outcomes such as passing tests. That stage usually adds the biggest gains on agent tasks, so the final model may score higher (or trade off some abilities).</li>
+<li><strong>The catch / Caveats:</strong> these scores come from an unfinished, unreleased checkpoint, so they say more about the base model than the product. Reflection hasn&rsquo;t confirmed when weights will ship.</li>
+<li><strong>Why it matters for you:</strong> it is rare to see how much of a model&rsquo;s ability comes from pretraining versus the final RL stage. Comparing the pre-RL and final scores, once both exist, will be a good case study.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint">Artificial Analysis</a> · <a target="_blank" rel="noopener" href="https://alphasignal.ai/news/reflection-s-beam-2-0-jumps-13-points-on-agent-benchmarks-before-training-ends">AlphaSignal</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-mixing-in-fill-in-the-blanks-helps-when-you-have-to-reuse-data-arxiv261216107">3. Mixing in &ldquo;fill in the blanks&rdquo; helps when you have to reuse data (arXiv:2612.16107)</h3>
+<ul>
+<li><strong>What happened:</strong> Posted Dec 10 and accepted at NeurIPS 2026, &ldquo;Language Denoising Objectives Extend the Value of Limited Data&rdquo; by Justin Lovelace, Christian Belardi, Srivatsa Kundurthy, Shriya Sudhakar and Kilian Q. Weinberger tests what happens when you add denoising objectives to ordinary next-word training.</li>
+<li><strong>Key details:</strong></li>
+<li>With repeated data, adding denoising cut overfitting by &ldquo;nearly half,&rdquo; at negligible cost when the data is seen only once.</li>
+<li>Models could train for more epochs on the same text and reach a lower loss than standard next-word training alone.</li>
+<li>The gains carried over to math reasoning when a small domain corpus was repeated during pretraining or &ldquo;midtraining&rdquo; (an extra training stage on focused data).</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Standard training (&ldquo;causal language modeling&rdquo;) asks the model to predict the next word, again and again. Repeat the same text for many epochs and the model starts memorizing it.</li>
+<li>Denoising hides random spans of text and asks the model to fill them in. Because new spans are hidden on every pass, the same document becomes a slightly different puzzle each epoch.</li>
+<li>That variety works like data augmentation for text: more learning signal from the same data.</li>
+<li><strong>The catch / Caveats:</strong> the abstract gives no model sizes or token counts, so check the paper for the scale tested before assuming it holds for frontier-size models.</li>
+<li><strong>Why it matters for you:</strong> high-quality text is running short, so &ldquo;how do I get more out of data I already have?&rdquo; is a central question. Today&rsquo;s LLM concept explains both objectives.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.16107">arXiv</a></li>
+</ul>
+<h3 id="4-llm-leaderboards-rarely-agree-and-nobody-records-why-arxiv261211906">4. LLM leaderboards rarely agree, and nobody records why (arXiv:2612.11906)</h3>
+<ul>
+<li><strong>What happened:</strong> Posted Dec 7, &ldquo;LLM Evaluation Discrepancies and How to Prevent Them&rdquo; (Stylianos Psychias, Hanna Hubarava, Juri Opitz, Pius von Däniken, Andrianos Michail) combined 46,559 evaluation records from 12 public sources, covering 7,398 models and 1,954 benchmarks.</li>
+<li><strong>Key details:</strong></li>
+<li>Only 0.69% of model-and-benchmark pairs appear in more than one source, and most of those disagree, sometimes by more than 30 percentage points.</li>
+<li>No source records the scoring mode, and none of ten leaderboard interfaces says which evaluation harness (the code that runs the test) was used.</li>
+<li>On GSM8K (grade-school math), prompt format alone explained 27% of the variance in scores. Sampling temperature explained under 1%.</li>
+<li>Some reports reuse other sources&rsquo; numbers, so they can look like independent confirmations when they are not.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Treat every benchmark score as a measurement with settings, like a lab result.</li>
+<li>The authors propose EvalSpec, a minimum list of fields (prompt format, scoring mode, harness, and so on) that should travel with every reported number.</li>
+<li><strong>Why it matters for you:</strong> when you compare models in a project or report, write down the prompt, the scoring rule and the code you used. Otherwise your numbers can&rsquo;t be compared with anyone else&rsquo;s.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://readsearch.ai/paper/arxiv/2612.11906v1">ReadSearch (arXiv:2612.11906)</a></li>
+</ul>
+<h3 id="5-four-small-models-on-a-laptop-do-better-when-they-share-notes">5. Four small models on a laptop do better when they share notes</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11, Hugging Face posted part 2 of its &ldquo;Training Swarms&rdquo; series, testing whether a team of small agents beats one agent when they share the same budget.</li>
+<li><strong>Key details:</strong></li>
+<li>Four copies of a 4-bit Qwen3-4B-Instruct model (no training, weights frozen) answered 60 held-out science questions where each agent saw different clues.</li>
+<li>With a shared message board, the team solved 29 questions, vs 18 for four independent agents with a majority vote and 24 for one solo agent given every clue.</li>
+<li>Hiding the board dropped the team from 29 to 17, so the gain came from reading each other&rsquo;s posts. Forwarding facts worked better than open-ended debate.</li>
+<li>The full run took about 40 minutes and 7,200 model calls on a 64 GB M3 Max laptop.</li>
+<li><strong>The catch / Caveats:</strong> 60 multiple-choice questions is a small test set, and the tasks were designed so that information is split between agents. Training the swarm is left for future work.</li>
+<li><strong>Why it matters for you:</strong> this is a reproducible multi-agent experiment you could run on your own machine, and a good example of using an ablation (hiding the board) to find where a gain comes from.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/blog/training-swarms-part-2">Hugging Face blog</a> · <a target="_blank" rel="noopener" href="https://explainx.ai/blog/hugging-face-training-swarms-part-2-messageboard-laptop-december-2026">ExplainX summary</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-langchain-16-lets-agents-search-for-the-tools-they-need">6. LangChain 1.6 lets agents search for the tools they need</h3>
+<ul>
+<li><strong>What happened:</strong> LangChain 1.6.0, released Dec 10, adds <code>ToolSearchMiddleware</code>, so an agent can look up the right tools on demand instead of seeing every tool in every prompt.</li>
+<li><strong>Key details:</strong></li>
+<li>Search can run on your side with an embedding retriever or BM25 keyword search, or use the model provider&rsquo;s built-in tool search with <code>loading="native"</code> (Anthropic or OpenAI).</li>
+<li>The release also adds per-user tool search and a <code>fallback_on</code> option for <code>ModelFallbackMiddleware</code>, which switches to a backup model on chosen errors.</li>
+<li><strong>Background:</strong> each tool an agent can call has a name and description that take up space in the prompt. With hundreds of tools this costs tokens and confuses the model, so retrieving only the few relevant tools works like retrieval-augmented generation for tools.</li>
+<li><strong>Why it matters for you:</strong> if you build agent projects, tool search is now one import away. Under the hood, the embedding option is a nearest-neighbor lookup (today&rsquo;s ML concept).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0">GitHub release</a> · <a target="_blank" rel="noopener" href="https://ai-tldr.dev/releases/langchain-1-6-0/index.md">AI-TLDR</a></li>
+</ul>
+<h3 id="7-ollama-04022-pages-idle-chats-to-disk-on-macs">7. Ollama 0.40.22 pages idle chats to disk on Macs</h3>
+<ul>
+<li><strong>What happened:</strong> Ollama, a popular tool for running LLMs locally, shipped version 0.40.22 on Dec 11.</li>
+<li><strong>Key details:</strong></li>
+<li>Inactive chats on Apple&rsquo;s MLX backend are now paged to disk and restored when you return to them, instead of being recomputed.</li>
+<li>Unused disk checkpoints expire after 24 hours by default; the new settings are <code>OLLAMA_KV_CACHE_DISK_TTL</code> and <code>OLLAMA_KV_CACHE_DISK_SIZE</code>.</li>
+<li>It adds local support for DeepSeek V4.1 Flash on Apple hardware, but that needs about 300 GB of memory, so it is for high-end machines only.</li>
+<li><strong>Why it matters for you:</strong> saving a conversation&rsquo;s cache to disk is a practical version of the KV-cache idea: you pay for the computation once and reuse it. If you run models locally, switching between chats should get faster.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://releasebot.io/updates/ollama">Releasebot: Ollama release notes</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-california-prepares-rules-for-self-improving-ai-and-emergency-shutdowns">8. California prepares rules for self-improving AI and emergency shutdowns</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 11, Governor Gavin Newsom signed executive order N-16-26 on AI implementation.</li>
+<li><strong>Key details:</strong></li>
+<li>State agencies must draft metrics on automated AI research and development, to inform any future cap on &ldquo;recursive self-improvement&rdquo; (AI systems speeding up their own development).</li>
+<li>The Office of Emergency Services, with the Department of Justice, will write guidance on how large frontier developers can shut down a model in an orderly way in an emergency.</li>
+<li>Within 72 hours, state entities must be told to retire known or suspected weak encryption and move to methods resistant to AI- and quantum-enabled attacks.</li>
+<li>It also starts updating state hiring classifications and pay scales for AI expertise.</li>
+<li><strong>The catch / Caveats:</strong> the order itself caps nothing. Making developers report those metrics, or enforcing shutdowns, would need new legislation.</li>
+<li><strong>Why it matters for you:</strong> government is starting to ask for measurable definitions of risky AI behavior, which is a measurement and metrics problem: the kind of work data scientists do.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf">Office of the Governor (signed order, PDF)</a></li>
+</ul>
+<h3 id="9-nist-drafts-version-20-of-its-ai-risk-framework">9. NIST drafts version 2.0 of its AI risk framework</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 9, NIST released a public draft of its Super Intelligence Risk Management Framework 2.0, an update of the voluntary AI Risk Management Framework from January 2023. Comments are due Feb 8, 2027.</li>
+<li><strong>Key details:</strong></li>
+<li>It keeps the four core functions (Govern, Map, Measure, Manage) and 72 subcategories.</li>
+<li>New guidance for AI agents asks for traceable activity logs and least-privilege permissions (giving an agent only the access it needs).</li>
+<li>&ldquo;Accuracy&rdquo; becomes a separate trustworthiness characteristic, taking the list from seven to eight. The environmental-impact item becomes a cost-benefit review of energy and compute use, and the diversity-focused workforce category is replaced by one on cross-functional expertise.</li>
+<li>The rename follows a September executive order. A public webinar is set for Dec 15.</li>
+<li><strong>Why it matters for you:</strong> the NIST framework is what many companies use to organize AI governance work. Logging, permissions and measurement are skills you can show in your own projects.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.unite.ai/nist-seeks-feedback-on-draft-super-intelligence-risk-framework/">Unite.AI</a> · <a target="_blank" rel="noopener" href="https://www.nist.gov/itl/si-risk-management-framework">NIST</a></li>
+</ul>
+<p><strong>Also noted:</strong> Exa, a search engine built for AI agents, raised a $500 million Series D at a $7 billion valuation led by Menlo Ventures (Dec 9). It reports more than $100 million in annual recurring revenue (<a target="_blank" rel="noopener" href="https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/">Unite.AI</a>).</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-k-nearest-neighbors">Machine Learning: k-Nearest Neighbors</h3>
+<p><strong>In one sentence:</strong> k-nearest neighbors (kNN) predicts a new point&rsquo;s label by looking at the k most similar training points and taking a majority vote (for classification) or an average (for regression).</p>
+<p><strong>Intuition:</strong> to guess whether you&rsquo;ll like a new restaurant, ask the three friends whose taste is closest to yours and go with the majority.</p>
+<p><strong>Formula / Tiny example:</strong> training points: A (1, 1) red, B (2, 1) red, C (4, 4) blue, D (5, 4) blue, E (4, 5) blue. New point (2, 2), k = 3. Euclidean distances: B = √(0² + 1²) = 1.00, A = √(1² + 1²) ≈ 1.41, C = √(2² + 2²) ≈ 2.83, D = √(3² + 2²) ≈ 3.61, E = √(2² + 3²) ≈ 3.61. The 3 nearest are B, A and C: 2 red vs 1 blue, so the prediction is <strong>red</strong>.</p>
+<pre><code class="language-python">from sklearn.neighbors import KNeighborsClassifier
+X = [[1, 1], [2, 1], [4, 4], [5, 4], [4, 5]]
+y = [&quot;red&quot;, &quot;red&quot;, &quot;blue&quot;, &quot;blue&quot;, &quot;blue&quot;]
+knn = KNeighborsClassifier(n_neighbors=3).fit(X, y)
+print(knn.predict([[2, 2]]))  # ['red']
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> recommendation (&ldquo;users like you also bought&rdquo;), anomaly detection, filling in missing values (<code>KNNImputer</code>), and, using embeddings, semantic search and retrieval.</p>
+<p><strong>Common pitfall(s):</strong> forgetting to scale features. If one feature is in dollars and another in years, the dollars dominate the distance. Also, kNN &ldquo;training&rdquo; is just storing the data, so predictions get slow on big datasets without an approximate-nearest-neighbor index.</p>
+<p><strong>In today&rsquo;s news:</strong> LangChain&rsquo;s embedding-based tool search (Story 6) finds the tools whose description vectors are nearest to the user&rsquo;s request.</p>
+<h3 id="llms-training-objectives-causal-vs-masked-language-modeling">LLMs: Training Objectives (Causal vs Masked Language Modeling)</h3>
+<p><strong>In one sentence:</strong> a training objective is the &ldquo;exercise&rdquo; a model practices during pretraining: causal language modeling predicts the next token from the ones before it, while masked (denoising) objectives hide pieces of text and ask the model to fill them back in.</p>
+<p><strong>Intuition:</strong> causal training is like finishing someone&rsquo;s sentence. Masked training is a cloze test in a language class: fill in the blanks using context on both sides.</p>
+<p><strong>Formula / Tiny example:</strong> take the 6-token sentence &ldquo;the cat sat on the mat.&rdquo;
+- <em>Causal:</em> the model makes 5 predictions: &ldquo;cat&rdquo; given &ldquo;the&rdquo;, &ldquo;sat&rdquo; given &ldquo;the cat&rdquo;, and so on up to &ldquo;mat&rdquo;. Every epoch, the same 5 questions.
+- <em>Span corruption (denoising):</em> hide a span, e.g. input <code>the cat &lt;X&gt; the mat</code> with target <code>&lt;X&gt; sat on</code>. Next epoch a different span may be hidden, e.g. <code>the &lt;X&gt; sat on the mat</code> with target <code>&lt;X&gt; cat</code>. Same sentence, new puzzle.</p>
+<pre><code class="language-python">import random
+def span_mask(tokens, span_len=2):
+    i = random.randrange(len(tokens) - span_len + 1)  # new span each call
+    return tokens[:i] + [&quot;&lt;X&gt;&quot;] + tokens[i+span_len:], [&quot;&lt;X&gt;&quot;] + tokens[i:i+span_len]
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> GPT-style chat models are trained mainly with the causal objective because it matches how they generate text. BERT (masked tokens) and T5 (span corruption) use denoising, and some recent models mix both.</p>
+<p><strong>Common pitfall(s):</strong> thinking a masked model can generate long text as easily as a causal one; it was never trained to write left to right. Also, mixing objectives changes the loss you are tracking, so compare runs on the same evaluation loss.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3 found that mixing denoising into causal training nearly halves overfitting when data is repeated.</p>
+<h3 id="deep-learning-teacher-forcing-and-exposure-bias">Deep Learning: Teacher Forcing and Exposure Bias</h3>
+<p><strong>In one sentence:</strong> teacher forcing trains a sequence model by feeding it the <em>true</em> previous tokens at every step rather than its own earlier guesses, and exposure bias is the mismatch this creates at generation time, when the model must rely on its own outputs.</p>
+<p><strong>Intuition:</strong> learning to play a song when a teacher plays the correct previous note for you every time. Fast to learn, but on stage nobody fixes your mistakes, and one wrong note can throw you off.</p>
+<p><strong>Formula / Tiny example:</strong> target sequence &ldquo;I like tea.&rdquo; Suppose the model gives the correct next token these probabilities: p(&ldquo;I&rdquo;) = 0.5, p(&ldquo;like&rdquo; | &ldquo;I&rdquo;) = 0.8, p(&ldquo;tea&rdquo; | &ldquo;I like&rdquo;) = 0.25. With teacher forcing, the second and third predictions are conditioned on the true prefix even if the model would have guessed &ldquo;We&rdquo; first. Cross-entropy losses: −ln 0.5 = 0.693, −ln 0.8 = 0.223, −ln 0.25 = 1.386. Total = 2.303, mean ≈ 0.768.</p>
+<pre><code class="language-python">import torch.nn.functional as F
+# x: (batch, seq_len) token ids; the model sees the true prefix everywhere
+logits = model(x[:, :-1])                      # predict positions 1..T
+loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)),
+                       x[:, 1:].reshape(-1))   # shifted true tokens
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> almost every LLM, translation model and speech recognizer is trained this way, because all positions can be computed in parallel in one forward pass (with a causal mask).</p>
+<p><strong>Common pitfall(s):</strong> judging a model only by its teacher-forced validation loss. A low loss doesn&rsquo;t guarantee good free-running generation, so also sample outputs and evaluate them. Shifting inputs and targets by the wrong amount is another classic bug: the model then &ldquo;predicts&rdquo; a token it can already see.</p>
+<p><strong>In today&rsquo;s news:</strong> the causal objective in Story 3 is teacher forcing on every position of every document.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://cellcog.ai/blog/openai-abc-riemann-proofs/">CellCog: OpenAI Claims Proofs of abc and Riemann: What&rsquo;s Checked</a></li>
+<li><a target="_blank" rel="noopener" href="https://madrobot.blog/2026/12/13/openai-abc-schanuel-riemann-proofs-lean/">Mad Robot: OpenAI claims AI proofs of abc conjecture and Riemann Hypothesis</a></li>
+<li><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/HEAD/README.md">OpenAI (GitHub): openai/math README</a></li>
+<li><a target="_blank" rel="noopener" href="https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint">Artificial Analysis: Beam 2.0 (Pre-RL Checkpoint)</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphasignal.ai/news/reflection-s-beam-2-0-jumps-13-points-on-agent-benchmarks-before-training-ends">AlphaSignal: Reflection&rsquo;s Beam 2.0 Jumps 13 Points on Agent Benchmarks Before Training Ends</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.16107">arXiv: Language Denoising Objectives Extend the Value of Limited Data</a></li>
+<li><a target="_blank" rel="noopener" href="https://readsearch.ai/paper/arxiv/2612.11906v1">ReadSearch: LLM Evaluation Discrepancies and How to Prevent Them (arXiv:2612.11906)</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/training-swarms-part-2">Hugging Face: Training Swarms, Part 2</a></li>
+<li><a target="_blank" rel="noopener" href="https://explainx.ai/blog/hugging-face-training-swarms-part-2-messageboard-laptop-december-2026">ExplainX: Hugging Face Training Swarms Part 2</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0">GitHub: LangChain 1.6.0 release</a></li>
+<li><a target="_blank" rel="noopener" href="https://ai-tldr.dev/releases/langchain-1-6-0/index.md">AI-TLDR: LangChain 1.6.0, tool search middleware</a></li>
+<li><a target="_blank" rel="noopener" href="https://releasebot.io/updates/ollama">Releasebot: Ollama release notes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf">Office of the Governor of California: Executive Order N-16-26 (PDF)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/nist-seeks-feedback-on-draft-super-intelligence-risk-framework/">Unite.AI: NIST seeks feedback on draft Super Intelligence Risk Framework</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/si-risk-management-framework">NIST: SI Risk Management Framework</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/">Unite.AI: Exa raises $500M Series D at $7B valuation</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

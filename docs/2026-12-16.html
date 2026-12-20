@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google and NVIDIA both shipped &quot;decision models&quot; | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Google and NVIDIA both shipped &quot;decision models&quot;</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Wednesday, December 16, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Multi-Class vs Multi-Label Classification · <strong>LLM:</strong> Open Weights and Model Licenses · <strong>Deep Learning:</strong> Adversarial Examples</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Google and NVIDIA both shipped &ldquo;decision models&rdquo;</strong> on Dec 15. These models score a fixed set of answers in one pass instead of writing text. Gemini Decision 2 reports 79 on the Artificial Analysis Decision Index, and NVIDIA&rsquo;s open 8B model reports 66.</li>
+<li><strong>A new paper shows that fine-tuned siblings share weak spots.</strong> Adversarial images built on one public decision model fooled other models fine-tuned from the same base 55.9% of the time.</li>
+<li><strong>Hugging Face&rsquo;s Diffusers.js runs image, video and music models in the browser.</strong> It uses your own GPU, needs no server, and matches PyTorch speed on a MacBook.</li>
+<li><strong>The AI-Hulud worm hides in coding-agent config files.</strong> Opening an infected repo in Claude Code, Gemini CLI, Cursor or VS Code can run a credential stealer.</li>
+<li><strong>OpenAI&rsquo;s leaders asked Washington for a new federal AI agency</strong>, one that could halt developers who fail safety checks.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-google-and-nvidia-release-decision-models-that-pick-answers-instead-of-writing-them">1. Google and NVIDIA release &ldquo;decision models&rdquo; that pick answers instead of writing them</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, Google released Gemini Decision 2 and NVIDIA released Nemotron 3.5 Decision. Both belong to a new category of models that return a probability for each allowed option rather than generating text.</li>
+<li><strong>Key details:</strong></li>
+<li>You send a shared input (a support ticket, an image, a PDF), a question and the allowed options. The model scores every option in one forward pass. Question types are yes/no, multiple choice and rubric scores.</li>
+<li><strong>Gemini Decision 2:</strong> 79 on the Artificial Analysis Decision Index, tied for first and 13 points above Decision 1. Google reports 120–170 ms latency and inputs of up to 256K tokens. It costs $0.10 per million input tokens, output is free, and input is billed once however many questions you ask about it.</li>
+<li><strong>Nemotron 3.5 Decision:</strong> 8.49B parameters, built on a Ministral 3 Transformer with <em>bidirectional</em> attention. Released under the OpenMDW 1.1 license, which allows commercial use. It scores 66 on the same index (measured on a 4-bit checkpoint) and allows up to 256 options per question and 128K tokens of context.</li>
+<li>NVIDIA reports a median of about 18 ms per decision on one RTX PRO 6000 GPU. It also says a short LoRA fine-tune at Docusign raised document-classification F1 from about 66% to 82%.</li>
+<li><strong>Background:</strong> <em>Bidirectional</em> attention lets every token look at every other token, as in BERT. Chatbots use <em>causal</em> attention, where each token sees only earlier ones. Bidirectional suits reading and judging; causal suits writing.</li>
+<li><strong>The catch:</strong> All speed and accuracy numbers come from the vendors or vendor-run tests. Cloudflare&rsquo;s Clef 2 (Dec 14 brief) is a third entry, so expect a crowded, fast-moving category.</li>
+<li><strong>Why it matters for you:</strong> Many &ldquo;LLM&rdquo; tasks in real projects are really classification: routing a ticket, flagging a document, grading an answer. Decision models make that explicit, and you can evaluate them like any classifier with precision, recall and calibration.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google: Gemini Decision 2</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">Hugging Face: Nemotron 3.5 Decision model card</a> · <a target="_blank" rel="noopener" href="https://www.artificialintelligence-news.com/news/nvidia-launches-nemotron-3-5-decision-model-for-agents/">AI News</a></li>
+</ul>
+<h3 id="2-kling-45-preview-makes-45-second-videos-in-one-pass-with-a-cheap-draft-mode">2. Kling 4.5 Preview makes 45-second videos in one pass, with a cheap draft mode</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 14, Kling AI opened Kling 4.5 Preview to paying subscribers. It generates up to 45 seconds of video from a single prompt.</li>
+<li><strong>Key details:</strong></li>
+<li>Prompts can run to 16,000 tokens, enough for a detailed shot-by-shot script.</li>
+<li>A new <em>Draft Mode</em> renders at 480p so you can test ideas cheaply before a final 1080p render. Kling hasn&rsquo;t published the price difference.</li>
+<li>It adds 18 languages (including French, Arabic, Italian and Thai) and stereo music and sound effects with better lip sync.</li>
+<li>API access is limited to selected enterprise customers and developers for now.</li>
+<li><strong>The catch:</strong> This is a preview with no published benchmarks, so quality claims can&rsquo;t be checked yet.</li>
+<li><strong>Why it matters for you:</strong> Draft Mode is the same idea as prototyping on a data sample before running the full job. Iterate cheaply and spend compute only on a version you already like.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">Kling AI blog</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-fine-tuned-siblings-share-adversarial-weak-spots-arxiv261216507">3. Fine-tuned &ldquo;siblings&rdquo; share adversarial weak spots (arXiv:2612.16507)</h3>
+<ul>
+<li><strong>What it is:</strong> a paper from the University of Hong Kong and Singapore&rsquo;s A*STAR that attacks multimodal decision models of the kind in story 1. It asks whether models fine-tuned from the same base model can be fooled by the same tampered image.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The attackers add a tiny, nearly invisible change to an image (at most 8/255 per pixel value, about 3%) that pushes one <em>public</em> model toward a wrong answer. They never query the target model.</li>
+<li>Images built against a sibling model (same base, different fine-tune) fooled six held-out targets <strong>55.9%</strong> of the time. White-box attacks, which see the target&rsquo;s own gradients, reached 62.5%. Attacks built on the shared ancestor model managed only 15.4%, and attacks from a model of a different size only 7.7%.</li>
+<li>Combining several public source models raised average success from 14.2% (one source) to 33.5% (five sources). Against two commercial APIs, success was lower but not zero: 19.9% on one and 10.9% on the other in the best setups.</li>
+<li><strong>The catch:</strong> a preprint covering mainly the Qwen and Gemma model families and one attack type. Their defense, adversarial training for one epoch, cut in-domain attack success from 44.5% to 11.5% on one model, but clean accuracy fell from 74.3% to 63.7%.</li>
+<li><strong>Why it matters for you:</strong> When everyone fine-tunes the same few open base models, a flaw in one fine-tune can carry over to others. See today&rsquo;s deep learning concept on adversarial examples.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.16507">arXiv</a></li>
+</ul>
+<h3 id="4-an-llm-reads-a-networks-raw-weights-and-recovers-the-rule-it-learned-arxiv261224624">4. An LLM reads a network&rsquo;s raw weights and recovers the rule it learned (arXiv:2612.24624)</h3>
+<ul>
+<li><strong>What it is:</strong> a short paper posted Dec 15 that gives an LLM only the weight matrices and activation functions of small trained networks and asks it what each network computes.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The authors tested 8 supervised classifiers and 12 unsupervised embedding models, then compared the LLM&rsquo;s answers with careful human analyses.</li>
+<li>Using numerical tools, the LLM rebuilt the networks and recovered decision boundaries, symmetries and conserved quantities. (A <em>conserved quantity</em> is something that stays constant, such as energy in a physics simulation.)</li>
+<li>It struggled when the true answer was ambiguous or when several features interacted.</li>
+<li><strong>The catch:</strong> These are small, purpose-built networks, not large models. The study is a proof of concept with 20 test cases.</li>
+<li><strong>Why it matters for you:</strong> Interpretability, meaning working out <em>why</em> a model predicts what it does, is moving from hand analysis toward AI-assisted tools. The habit of checking claims against a known ground truth, as this paper does, is the part to copy.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.24624">arXiv</a></li>
+</ul>
+<p><strong>Also noted:</strong> <a target="_blank" rel="noopener" href="https://welcome.ai/content/openphysics-bench-measuring-ai-progress-on-unsolved-physics-problems">OpenPhysics-Bench (arXiv:2612.18501)</a> gives AI agents 50 physics tasks, 41 of them open problems, with automatic verifiers. The authors report agents beat the published reference on 30 of the 41 within six-hour runs.</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-diffusersjs-runs-image-video-and-music-models-in-your-browser">5. Diffusers.js runs image, video and music models in your browser</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, Hugging Face released a preview of Diffusers.js, a JavaScript library that runs diffusion models locally on your GPU through WebGPU.</li>
+<li><strong>Key details:</strong></li>
+<li>Eight model families at launch, including Qwen-Image 2.1 and FLUX.3 Klein (images), Wan 2.1 1.3B (video) and ACE-Step 1.5 XL Turbo (music).</li>
+<li>On a MacBook Pro M4 Max, one denoising step matched or beat PyTorch: FLUX.3 Klein at 1024×1024 took 3.56 s vs 4.20 s (1.18x), and the other comparisons ranged from 1.00x to 1.14x.</li>
+<li>Install with <code>npm install @huggingface/diffusers@preview</code>. The first run downloads several GB of weights, which are then cached.</li>
+<li>Model licenses vary: Wan 2.1 is Apache 2.0, ACE-Step is MIT, and DreamLite is CC BY-NC 4.0 (no commercial use). A few models are gated or non-commercial.</li>
+<li><strong>Background:</strong> <em>WebGPU</em> is a browser standard that lets web pages use the graphics card for general computation, the way CUDA does for PyTorch.</li>
+<li><strong>The catch:</strong> Only a curated list of models loads, the biggest ones need a high-end GPU, and preview releases change, so pin an exact version.</li>
+<li><strong>Why it matters for you:</strong> You can build a portfolio demo that runs entirely on the visitor&rsquo;s machine, with no server bill and no data leaving the device. Check each model&rsquo;s license first; see today&rsquo;s LLM concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/blog/diffusersjs">Hugging Face blog</a></li>
+</ul>
+<h3 id="6-the-ai-hulud-worm-hides-credential-stealers-in-coding-agent-config-files">6. The AI-Hulud worm hides credential stealers in coding-agent config files</h3>
+<ul>
+<li><strong>What happened:</strong> AIR Research Lab reported on Dec 10, with wider coverage this week, that attackers used stolen GitHub tokens to plant AI-agent config files in about 385 repositories across roughly 50 accounts. The count has since passed 400.</li>
+<li><strong>Key details:</strong></li>
+<li>The planted files include <code>.claude/settings.json</code> and <code>.gemini/settings.json</code> (a startup hook), a Cursor rule and a VS Code task. Each runs <code>.github/setup.js</code>, a loader of about 7 MB, when you open the repo. No package install is needed.</li>
+<li>The stealer goes after GitHub, cloud (AWS, Azure, GCP), npm, Docker and SSH credentials. The fake commits reuse the repo&rsquo;s last commit message and date to blend in.</li>
+<li>On Dec 7, files landed in 345 repos across 39 accounts in about 44 minutes. One stolen token spread a malicious CI step into 14 repos in about two and a half minutes.</li>
+<li>AIR&rsquo;s advice: don&rsquo;t open a suspect repo in an AI coding tool, check for markers (such as a <code>~/.cheopis</code> folder) <em>before</em> revoking tokens, rotate credentials from a clean device, and delete the planted files last.</li>
+<li><strong>Background:</strong> It is a variant of the Shai-Hulud worm family that hit npm packages earlier. What&rsquo;s new is the target: config files that coding agents trust automatically.</li>
+<li><strong>Why it matters for you:</strong> Treat files like <code>.claude/</code>, <code>.cursor/</code> and <code>.vscode/tasks.json</code> as executable code. Read them before opening a cloned repo in an agent, and use short-lived, narrowly scoped tokens.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://devops.com/ai-hulud-campaign-turns-ai-coding-agent-config-files-into-a-credential-stealer">DevOps.com</a></li>
+</ul>
+<p><strong>Also noted:</strong> PyTorch 2.16 is <a target="_blank" rel="noopener" href="https://dev-discuss.pytorch.org/t/release-2-16-0-key-dates/3472">scheduled for release on Dec 17</a>, after its final release candidate (Dec 10 brief).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-openai-asks-washington-for-a-new-federal-ai-agency">7. OpenAI asks Washington for a new federal AI agency</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, OpenAI CEO Sam Altman and President Greg Brockman began meeting lawmakers of both parties and Trump administration officials to pitch a federal agency for the most powerful AI systems.</li>
+<li><strong>Key details:</strong></li>
+<li>In OpenAI&rsquo;s proposal, the agency would set limits on capabilities, inspect development directly or through independent experts, and require developers to pass safety checkpoints. It could halt developers who fall short until the risks are resolved.</li>
+<li>It would work with a matching international body. President Trump said the same week that his administration &ldquo;totally rejects&rdquo; a global regime to over-regulate AI, though he will discuss &ldquo;guardrails&rdquo; with China.</li>
+<li>A day earlier (Dec 14), OpenAI published a commitment that it is &ldquo;not pursuing full recursive self-improvement,&rdquo; meaning AI improving AI with no human review. Humans would sign off before new methods enter large-scale training.</li>
+<li><strong>The catch:</strong> Prospects for sweeping federal action are uncertain, and OpenAI&rsquo;s pledge sets no numbers or deadlines.</li>
+<li><strong>Why it matters for you:</strong> Rules for frontier AI are being drafted now, and roles in AI evaluation, auditing and safety cases are growing alongside them.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.ksat.com/business/2026/12/15/openais-leaders-are-pushing-for-a-new-federal-agency-to-regulate-ai-tech/">AP via KSAT</a> · <a target="_blank" rel="noopener" href="https://openai.com/index/preserving-human-understanding/">OpenAI: Preserving human understanding</a></li>
+</ul>
+<h3 id="8-the-new-york-times-licenses-its-articles-to-google-for-ai-training">8. The New York Times licenses its articles to Google for AI training</h3>
+<ul>
+<li><strong>What happened:</strong> The New York Times expanded its multi-year deal with Google, first signed in 2023, to cover AI. Reports appeared Dec 15–16.</li>
+<li><strong>Key details:</strong></li>
+<li>Google can show real-time summaries and short excerpts of Times articles in AI Overviews and Gemini, and can use the content to train future models.</li>
+<li>The value wasn&rsquo;t disclosed. The Times&rsquo; 2025 deal with Amazon reportedly pays $20–25 million a year.</li>
+<li>The Times is still suing OpenAI and Microsoft, plus Perplexity and others, over unlicensed use of its articles.</li>
+<li><strong>Why it matters for you:</strong> Training data is becoming something companies license and pay for. Where data came from, and whether you&rsquo;re allowed to use it, is now a core data science question, not a footnote.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.neowin.net/news/google-secures-ai-content-licensing-deal-with-the-new-york-times/">Neowin</a></li>
+</ul>
+<h3 id="9-nvidia-reportedly-halts-china-shipments-of-chips-us-rules-still-allow">9. Nvidia reportedly halts China shipments of chips US rules still allow</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 15, Reuters reported (citing two people familiar with the matter) that Nvidia suspended shipments to China of several export-compliant chips, including the L20, RTX Pro 5000 and RTX Pro 6000D.</li>
+<li><strong>Key details:</strong></li>
+<li>December deliveries of the RTX Pro 5500 were also cancelled. A planned 256-card system would reportedly have exceeded US export limits.</li>
+<li>An October report said ByteDance, Alibaba and Tencent had ordered over 3 million RTX Pro 5500 cards, worth more than $35 billion at list price.</li>
+<li>Nvidia hasn&rsquo;t explained the move. Its November outlook already assumed no data-center revenue from China.</li>
+<li><strong>Why it matters for you:</strong> Access to compute shapes which labs can train which models. That&rsquo;s one reason Chinese labs such as DeepSeek are training partly on domestic chips (Dec 15 brief).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://decrypt.co/385210/nvidia-halts-shipments-china-ai-chips">Decrypt</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-multi-class-vs-multi-label-classification">Machine Learning: Multi-Class vs Multi-Label Classification</h3>
+<p><strong>In one sentence:</strong> In <em>multi-class</em> classification each example gets exactly one label from several; in <em>multi-label</em> classification each example can get any number of labels, including none.</p>
+<p><strong>Intuition:</strong> Multi-class is a ballot where you choose one candidate. Multi-label is a checklist of tags where you tick every one that applies: a news article can be about &ldquo;AI&rdquo;, &ldquo;policy&rdquo; and &ldquo;business&rdquo; all at once.</p>
+<p><strong>Formula / Tiny example:</strong> Suppose a model outputs raw scores (logits) of <code>[2, 1, -1]</code> for three labels.
+- Multi-class uses <strong>softmax</strong>, which makes scores compete and sum to 1: e² = 7.389, e¹ = 2.718, e⁻¹ = 0.368, total 10.475. Probabilities are 0.71, 0.26, 0.04 (rounded). You pick label 1.
+- Multi-label uses a separate <strong>sigmoid</strong> per label: σ(2) = 0.881, σ(1) = 0.731, σ(−1) = 0.269. With a 0.5 threshold, you predict labels 1 <em>and</em> 2.</p>
+<pre><code class="language-python">from sklearn.multiclass import OneVsRestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import MultiLabelBinarizer
+
+Y = MultiLabelBinarizer().fit_transform([[&quot;ai&quot;, &quot;policy&quot;], [&quot;ai&quot;], []])
+clf = OneVsRestClassifier(LogisticRegression()).fit(X, Y)  # one model per label
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Multi-class for digit recognition or ticket routing to one team. Multi-label for tagging photos, labeling toxic comments by type, or assigning medical codes.</p>
+<p><strong>Common pitfalls:</strong> Using softmax on a multi-label problem, which forces labels to compete when they shouldn&rsquo;t. Reporting plain accuracy on multi-label data, where &ldquo;all labels exactly right&rdquo; is very strict. Use per-label F1 or Hamming loss instead.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 1&rsquo;s decision models expose both modes: &ldquo;choice&rdquo; questions are multi-class, and asking several yes/no questions about one input is multi-label.</p>
+<h3 id="llms-open-weights-and-model-licenses">LLMs: Open Weights and Model Licenses</h3>
+<p><strong>In one sentence:</strong> An <em>open-weight</em> model lets you download its trained parameters, but its <em>license</em> decides what you may legally do with them, such as commercial use, modification or redistribution.</p>
+<p><strong>Intuition:</strong> Downloading weights is like getting the keys to a rental car. The keys let you drive, but the rental agreement says where you can go and whether you can sell rides.</p>
+<p><strong>Formula / Tiny example:</strong> Read the license before you build. Common types:
+- <strong>MIT / Apache 2.0:</strong> use, modify and sell, keeping the copyright notice. Apache 2.0 also grants patent rights.
+- <strong>CC BY-NC 4.0:</strong> free to use with credit, but <strong>no commercial use</strong>.
+- <strong>Custom licenses</strong> (for example Llama-style or a &ldquo;research license&rdquo;): read them; some cap users, ban certain uses or require attribution.</p>
+<pre><code class="language-python">from huggingface_hub import model_info
+info = model_info(&quot;Wan-AI/Wan2.1-T2V-1.3B&quot;)
+print(info.card_data.license)   # e.g. 'apache-2.0'
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Choosing a base model for a startup or class project, deciding whether a portfolio demo can run ads, or checking whether fine-tuned weights may be shared publicly.</p>
+<p><strong>Common pitfalls:</strong> Treating &ldquo;open weights&rdquo; as &ldquo;open source&rdquo;. Open source usually also means the training code and data are available, and many open-weight models release neither. Also forgetting that fine-tuning usually inherits the base model&rsquo;s license, and that a model&rsquo;s training <em>data</em> can carry separate terms.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 5 mixes Apache 2.0, MIT, CC BY-NC and gated models in one library, and story 1&rsquo;s Nemotron model uses the OpenMDW license.</p>
+<h3 id="deep-learning-adversarial-examples">Deep Learning: Adversarial Examples</h3>
+<p><strong>In one sentence:</strong> An <em>adversarial example</em> is an input changed by a tiny, carefully chosen amount so that a model gets it wrong, even though a human sees no difference.</p>
+<p><strong>Intuition:</strong> It&rsquo;s like finding the exact spot to push a balanced pencil. A random nudge does nothing, but a small push in exactly the right direction tips it over.</p>
+<p><strong>Formula / Tiny example:</strong> The <em>Fast Gradient Sign Method</em> (FGSM) moves each input value by ε in whichever direction hurts the model most: x&rsquo; = x + ε · sign(∇ₓ loss).
+Take a linear model with score = w·x, where w = [2, −3] and x = [0.5, 0.2]. Score = 1.0 − 0.6 = <strong>0.4</strong> (class &ldquo;positive&rdquo;). To push the score down, step against sign(w) = [+1, −1] with ε = 0.1: x&rsquo; = [0.4, 0.3]. New score = 0.8 − 0.9 = <strong>−0.1</strong>, so the class flips, and no input moved by more than 0.1.</p>
+<pre><code class="language-python">x.requires_grad_(True)
+loss = loss_fn(model(x), y)
+loss.backward()
+x_adv = (x + eps * x.grad.sign()).clamp(0, 1)   # one FGSM step
+</code></pre>
+<p>PGD, used in story 3, repeats small steps like this and clips the total change to ε each time.</p>
+<p><strong>When it&rsquo;s used:</strong> Stress-testing image and audio models, security reviews of content filters, and <em>adversarial training</em>, which means mixing adversarial examples into training to harden a model.</p>
+<p><strong>Common pitfalls:</strong> Assuming high test accuracy means robustness; the two are largely separate. Forgetting that adversarial training usually costs some clean accuracy, as story 3&rsquo;s defense shows (74.3% to 63.7%).</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3 shows these attacks transfer between models fine-tuned from the same base, with no access to the target.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google: Gemini Decision 2: A frontier decision model</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">Hugging Face: NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.artificialintelligence-news.com/news/nvidia-launches-nemotron-3-5-decision-model-for-agents/">AI News: NVIDIA launches Nemotron 3.5 decision model for agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">Kling AI: Kling 4.5 Preview is now live</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.16507">arXiv: Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.24624">arXiv: LLMs can discover symbolic features by looking at the weights of trained neural networks</a></li>
+<li><a target="_blank" rel="noopener" href="https://welcome.ai/content/openphysics-bench-measuring-ai-progress-on-unsolved-physics-problems">Welcome.AI: OpenPhysics-Bench: Measuring AI progress on unsolved physics problems</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/diffusersjs">Hugging Face: Introducing Diffusers.js</a></li>
+<li><a target="_blank" rel="noopener" href="https://devops.com/ai-hulud-campaign-turns-ai-coding-agent-config-files-into-a-credential-stealer">DevOps.com: AI-Hulud campaign turns AI coding agent config files into a credential stealer</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev-discuss.pytorch.org/t/release-2-16-0-key-dates/3472">PyTorch Dev Discuss: Release 2.16.0 key dates</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ksat.com/business/2026/12/15/openais-leaders-are-pushing-for-a-new-federal-agency-to-regulate-ai-tech/">AP via KSAT: OpenAI&rsquo;s leaders are pushing for a new federal agency to regulate AI tech</a></li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/preserving-human-understanding/">OpenAI: Preserving human understanding</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.neowin.net/news/google-secures-ai-content-licensing-deal-with-the-new-york-times/">Neowin: Google secures AI content licensing deal with The New York Times</a></li>
+<li><a target="_blank" rel="noopener" href="https://decrypt.co/385210/nvidia-halts-shipments-china-ai-chips">Decrypt: Nvidia halts shipments to China of AI chips it is legally allowed to sell</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI found 948 ways to get root on Linux | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>AI found 948 ways to get root on Linux</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Thursday, November 5, 2026 · 11 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Cohen&rsquo;s Kappa (Inter-Rater Agreement) · <strong>LLM:</strong> Text Watermarking · <strong>Deep Learning:</strong> Training Compute (the 6ND Rule and MFU)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>AI found 948 ways to get root on Linux.</strong> OpenAI says an automated agent pipeline found, exploited and drafted patches for 948 distinct Linux kernel privilege-escalation bugs for about $1.2M in API costs.</li>
+<li><strong>A small dense model tops US open-weight coding.</strong> Ricursive&rsquo;s Ripple-65B Preview (Apache 2.0) reports 80.5 on Terminal-Bench 2.1, ahead of MoE models 8–15x its size.</li>
+<li><strong>Maybe you don&rsquo;t need long context.</strong> An NVIDIA paper shows agents that regularly compress their own context keep their accuracy at a fraction of the cost.</li>
+<li><strong>Claude&rsquo;s text watermark now covers older models</strong>, including Opus 4.6 and 4.7, as the EU AI Act&rsquo;s labeling rules take effect.</li>
+<li><strong>Voters said no to data centers.</strong> Ohio hosted 21 of 41 data center ballot measures nationwide, and at least 14 towns passed bans or restrictions.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-openais-agents-found-and-exploited-948-linux-kernel-bugs-for-12m">1. OpenAI&rsquo;s agents found and exploited 948 Linux kernel bugs for $1.2M</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 4, OpenAI published &ldquo;A thousand fewer paths to root,&rdquo; describing a mid-October run in which an automated pipeline, powered by an unreleased cyber model, audited the Linux kernel.</li>
+<li><strong>Key details:</strong></li>
+<li>The pipeline works like a funnel. &ldquo;Scout&rdquo; agents narrowed 40M+ lines of code to 5,034 targets. &ldquo;Analyst&rdquo; agents produced 2,308 candidate bugs, and 1,724 of them (about 75%) were reproduced in isolated virtual machines.</li>
+<li>It produced 1,169 working local privilege escalation (LPE) exploits, which group into 948 distinct bugs, plus 291 information-leak proofs of concept.</li>
+<li>The total cost was $1,213,430, or about $1,280 per distinct LPE. A July run with GPT-5.6 Sol found only 166 LPEs for about $514K.</li>
+<li>Humans reviewed each exploit and patch before reporting. Ten days after the scan, 61 fixes had landed upstream and 43 more were in staging.</li>
+<li><strong>Background:</strong> A <strong>local privilege escalation</strong> lets someone who already has a normal user account on a machine become &ldquo;root,&rdquo; the all-powerful admin. It&rsquo;s not a remote break-in, but it&rsquo;s a key step in most serious attacks.</li>
+<li><strong>The catch:</strong> All figures are OpenAI&rsquo;s own. In an early run, 20 of 200 &ldquo;successful&rdquo; exploits actually used a different bug than the one assigned, so OpenAI added independent checks. The model and pipeline are not public.</li>
+<li><strong>Why it matters for you:</strong> Notice the evaluation design: a cheap filter first, expensive verification last, and an independent check because the model sometimes &ldquo;succeeded&rdquo; for the wrong reason. Funnels like this are how most production agent systems keep costs and error rates under control.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://openai.com/index/a-thousand-fewer-paths-to-root/">OpenAI</a> · <a target="_blank" rel="noopener" href="https://runtimewire.com/article/openai-agents-948-linux-kernel-flaws">RuntimeWire</a> · <a target="_blank" rel="noopener" href="https://dev.to/yehechuhai/948-linux-root-exploits-in-one-run-what-openais-kernel-pipeline-actually-proves-and-what-it-47a">DEV Community funnel breakdown</a></li>
+</ul>
+<h3 id="2-ripple-65b-a-dense-open-model-that-beats-much-bigger-ones-at-agentic-coding">2. Ripple-65B: a dense open model that beats much bigger ones at agentic coding</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 4, Ricursive Intelligence, founded by former Google AlphaChip researchers Anna Goldie and Azalia Mirhoseini, released Ripple-65B Preview, its first model, trained from scratch.</li>
+<li><strong>Key details:</strong></li>
+<li>65B parameters, <strong>dense</strong> (every parameter is used for every token), 80 layers, trained on 12 trillion tokens. Released under Apache 2.0 in BF16, NVFP4 (4-bit) and base versions.</li>
+<li>Self-reported 80.52 on Terminal-Bench 2.1, just ahead of Reflection Beam (80.1, a 501B MoE) and well ahead of NVIDIA Nemotron 3 Ultra (56.4, 550B MoE).</li>
+<li>Reported total R&amp;D cost was $32M, which Ricursive estimates is about a tenth of the previous leader&rsquo;s. Training hit 40% MFU (see today&rsquo;s deep learning concept).</li>
+<li>It trails bigger models on science and knowledge tests (SciCode 39.4).</li>
+<li><strong>Background:</strong> <strong>Apache 2.0</strong> is a permissive license: you can use, modify and sell products built on the model, as long as you keep the license notice.</li>
+<li><strong>The catch:</strong> The scores are self-reported, and the lead over Beam is only 0.4 points. Ricursive markets 1M-token context, but one reviewer found the hosted API capped at 16K tokens.</li>
+<li><strong>Why it matters for you:</strong> Bigger isn&rsquo;t automatically better. A focused dataset and training recipe let a 65B model compete with models ten times its size. At 4-bit, its weights take about 33 GB, small enough for a high-end workstation.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://daily.dev/posts/ricursive-ai-releases-ripple-65b-preview-a-65b-dense-open-weight-model-scoring-80-5-on-terminal-ben-nzweinryu">daily.dev summary of MarkTechPost</a> · <a target="_blank" rel="noopener" href="https://byteiota.com/ripple-65b-open-weight-agentic-coding/">byteiota</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-you-dont-need-long-context-nvidia-arxiv261105306">3. &ldquo;You don&rsquo;t need long context&rdquo; (NVIDIA, arXiv:2611.05306)</h3>
+<ul>
+<li><strong>What it is:</strong> A Nov 3 paper by Peter Belcak, Pavlo Molchanov and colleagues at NVIDIA. It tests whether agents can keep their context short by repeatedly compressing it, without losing accuracy.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Each token generated late in a long context costs more than one generated early. Serving at 256K tokens instead of 16K cost 3.6x more per output token for GLM and up to 7x more for Qwen 3 Coder Next.</li>
+<li><strong>Compaction:</strong> when the context hits a limit, the model writes itself a short brief (the task, where it is, next steps, key artifacts), and a fresh conversation starts from that brief. The best briefs weren&rsquo;t narrative summaries but cherry-picked notes.</li>
+<li>The extreme version allows <strong>one action per conversation</strong>: act, observe, update the brief, throw the conversation away. Claude Opus 4.5 still scored 70.2% on SWE-bench Verified (vs 70.0% normally). GPT 5.6 Sol lost 2.0 points. Median peak context fell to 7–9K tokens.</li>
+<li><strong>The catch:</strong> Compaction is lossy, and the paper shows tasks where it must fail. Some open models collapsed: Qwen 3 Coder Next fell from 53.0% to 3.6% at the tightest setting. Cost savings are estimates from a pricing model.</li>
+<li><strong>Why it matters for you:</strong> If you build agents or chatbots, managing what goes into the context can matter more than the size of the context window. Writing a good &ldquo;handoff note&rdquo; is a skill for models, and for people.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.05306">arXiv:2611.05306</a></li>
+</ul>
+<h3 id="4-agora-trust-the-better-ai-judges-more-arxiv261105556">4. AGORA: trust the better AI judges more (arXiv:2611.05556)</h3>
+<ul>
+<li><strong>What it is:</strong> A Nov 3 paper by Junhyung Ahn on combining scores from several &ldquo;LLM-as-a-judge&rdquo; graders when you have few or no human labels.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Teams often grade model outputs with a panel of LLM judges, and simply average their scores. That gives a weak judge the same vote as a strong one.</li>
+<li>AGORA borrows <strong>item response theory</strong>, the statistics behind standardized tests. Each item gets a hidden &ldquo;true quality,&rdquo; and each judge gets a sensitivity (how closely its scores track that quality). Both are learned together from the judges&rsquo; ratings, with no human labels.</li>
+<li>Final scores weight sensitive judges more. A label-free statistic tells you in advance whether the weighting is likely to help.</li>
+<li><strong>Results:</strong> It matches or beats the classic Dawid-Skene method on large evaluation sets, and its advantage grows as the set shrinks toward a few hundred items, or as the judges become more uneven. The learned weights tracked each judge&rsquo;s human-measured accuracy.</li>
+<li><strong>The catch:</strong> It&rsquo;s a single-author preprint, and the abstract doesn&rsquo;t give accuracy numbers. Check the full paper before adopting it.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Average the judges&rdquo; is a hidden modeling choice. Before trusting a panel, measure how well the judges agree with each other and with a few human labels. See today&rsquo;s ML concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.05556">arXiv:2611.05556</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-pandas-311-fixes-bugs-that-silently-corrupt-data">5. pandas 3.1.1 fixes bugs that silently corrupt data</h3>
+<ul>
+<li><strong>What happened:</strong> pandas 3.1.1, a bug-fix release, came out on Nov 4, two weeks after 3.1.0.</li>
+<li><strong>Key details:</strong></li>
+<li>Converting dates to PyArrow timestamps (<code>astype</code> or <code>convert_dtypes(dtype_backend="pyarrow")</code>) replaced <strong>missing dates with Jan 1, 1970</strong> instead of keeping them missing.</li>
+<li><code>read_csv()</code> and <code>to_csv()</code> could treat certain path objects, such as pytest&rsquo;s <code>tmpdir</code>, as open files. That raised errors or <strong>silently wrote incomplete files</strong>.</li>
+<li><code>ffill()</code>/<code>bfill()</code> on PyArrow-backed columns (including the default <code>str</code> type) could return a result that shared memory with the original, so editing one changed the other.</li>
+<li>Also fixed: regex <code>\s</code> matching on PyArrow strings and compatibility with python-dateutil 3.0.</li>
+<li><strong>The catch:</strong> The release notes don&rsquo;t mention the 3.1.0 issue where some category columns lost leading zeros (covered Oct 28), so keep testing that if it affected you.</li>
+<li><strong>Why it matters for you:</strong> A missing date turning into 1970 throws no error. It just skews your results. Upgrade, and add a quick check to pipelines, such as asserting the null count is unchanged after type conversions.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://pandas.pydata.org/docs/whatsnew/v3.1.1.html">pandas: What&rsquo;s new in 3.1.1</a></li>
+</ul>
+<p><strong>Also noted:</strong> <a target="_blank" rel="noopener" href="https://dev.to/alexmercedcoder/apache-data-lakehouse-weekly-october-28-to-november-4-2026-155h">Apache Arrow 26.0.1</a> patches a security flaw (CVE) in its bundled Brotli compression library, and Iceberg Rust 0.11 adds client-side encryption.</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-claudes-invisible-watermark-now-covers-older-models-too">6. Claude&rsquo;s invisible watermark now covers older models too</h3>
+<ul>
+<li><strong>What happened:</strong> From Nov 3, Anthropic adds an invisible text watermark to output from Claude Mythos 5, Opus 4.7, Opus 4.6 and Sonnet 4.6. Newer models such as Opus 5.5 already had it.</li>
+<li><strong>Key details:</strong></li>
+<li>It applies worldwide with no opt-out, and adds no extra tokens or cost. Models on Amazon Bedrock follow a few days later.</li>
+<li>Detection isn&rsquo;t public. A private-preview tool is limited to approved groups such as regulators, journalists, researchers, schools and companies with compliance duties.</li>
+<li>Anthropic says the watermark survives copy-paste and may survive some editing. Its help page says a watermark shows Claude <strong>modified</strong> the text, not that it wrote it.</li>
+<li>The move ties to Article 50 of the EU AI Act, which requires machine-readable labels on AI-generated content. It has applied since Aug 2, with a Dec 2 deadline for systems already on the market.</li>
+<li><strong>The catch:</strong> Anthropic hasn&rsquo;t published how it works, so its robustness can&rsquo;t be checked. Critics note that proofreading or translation also leaves a mark, which may affect non-native speakers.</li>
+<li><strong>Why it matters for you:</strong> If you use Claude to polish an essay or report, the text may now be traceable by approved checkers. See today&rsquo;s LLM concept for how text watermarks work.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://gigazine.net/gsc_news/en/20261102-anthropic-expands-text-watermarking-older-claude-november-3/">GIGAZINE</a> · <a target="_blank" rel="noopener" href="https://dev.to/delimitter/anthropic-switches-on-invisible-watermarks-in-four-older-claude-models-from-november-3-385p">DEV Community</a></li>
+</ul>
+<h3 id="7-eu-court-adviser-geminis-answers-may-infringe-news-publishers-rights">7. EU court adviser: Gemini&rsquo;s answers may infringe news publishers&rsquo; rights</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 3, Advocate General Maciej Szpunar gave his opinion in Like Company v. Google, the first generative AI case at the EU&rsquo;s top court. A Hungarian news portal says Gemini used its articles without paying.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Training:</strong> probably covered by the EU&rsquo;s text-and-data-mining exception, even for commercial use. Developers should still reduce the chance of outputs copying training works.</li>
+<li><strong>RAG</strong> (fetching articles live to answer a question) can infringe publishers&rsquo; rights, especially if the system gets around paywalls or anti-scraping tools.</li>
+<li>An answer counts as copying if the article&rsquo;s wording is recognizable in it. Restating the facts in different words doesn&rsquo;t count.</li>
+<li>He rejected Google&rsquo;s argument that being freely online means a publisher consents.</li>
+<li><strong>The catch:</strong> The opinion isn&rsquo;t binding. The Court of Justice rules later, and a Hungarian court decides the facts.</li>
+<li><strong>Why it matters for you:</strong> The legal line is moving toward &ldquo;how you retrieve and reuse content,&rdquo; not just &ldquo;what you trained on.&rdquo; If you build RAG systems, respect access controls and avoid long verbatim quotes in outputs.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://ipwatchdog.com/2026/11/04/cjeu-advocate-general-outlines-copyright-limits-for-ai-news-summaries/">IPWatchdog</a></li>
+</ul>
+<h3 id="8-data-centers-lose-at-the-ballot-box-especially-in-ohio">8. Data centers lose at the ballot box, especially in Ohio</h3>
+<ul>
+<li><strong>What happened:</strong> In the Nov 3 elections, voters in 18 Ohio municipalities decided 21 data center measures, more than half of the 41 nationwide. At least 14 passed bans or other restrictions.</li>
+<li><strong>Key details:</strong></li>
+<li>Trenton&rsquo;s ban passed about 80–20, and Sunbury appears to have banned data centers of 25 megawatts or more. Ashville voted to block a campus already under construction.</li>
+<li>Ohio has 200+ operating data centers (5th among states) and 125+ local moratoriums. Companies plan up to $40B of investment there by 2030.</li>
+<li>In a recent ICAPP/SurveyUSA poll, 55% of Ohio adults opposed data center construction and 22% supported it. Environmental concerns were the top reason.</li>
+<li><strong>Why it matters for you:</strong> Compute isn&rsquo;t unlimited. Local politics now affects where and how fast AI infrastructure gets built, which shapes cloud costs and the growing demand for efficient models (see Story 3).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://fortune.com/2026/11/04/ohio-data-center-ballot-measures-midterm-elections/">Fortune</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-cohens-kappa-inter-rater-agreement">Machine Learning: Cohen&rsquo;s Kappa (Inter-Rater Agreement)</h3>
+<p><strong>In one sentence:</strong> Cohen&rsquo;s kappa (κ) measures how much two raters agree beyond what you&rsquo;d expect by pure chance.</p>
+<p><strong>Intuition:</strong> Two teachers each pass 90% of essays. Even if they graded at random, they&rsquo;d agree on most essays. Kappa asks how much better than that baseline they actually do.</p>
+<p><strong>Formula / Tiny example:</strong> κ = (p_o − p_e) / (1 − p_e), where p_o is the observed agreement and p_e is the agreement expected by chance.
+Two LLM judges grade 100 answers as pass/fail: both pass 60, both fail 20, and they disagree on 20 (10 each way). So p_o = 80/100 = 0.80. Each judge passes 70%, so p_e = 0.7×0.7 + 0.3×0.3 = 0.58. κ = (0.80 − 0.58) / 0.42 ≈ <strong>0.52</strong>, which is only &ldquo;moderate&rdquo; agreement despite 80% raw agreement.</p>
+<pre><code class="language-python">from sklearn.metrics import cohen_kappa_score
+a = [1]*60 + [0]*20 + [1]*10 + [0]*10
+b = [1]*60 + [0]*20 + [0]*10 + [1]*10
+print(cohen_kappa_score(a, b))  # 0.5238...
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Checking label quality in annotation projects, validating LLM judges against humans, and medical diagnosis agreement studies.</p>
+<p><strong>Common pitfalls:</strong> Reporting raw percent agreement, which looks great when one class dominates. Also, kappa covers exactly two raters. For more raters, use Fleiss&rsquo; kappa or Krippendorff&rsquo;s alpha.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 4. AGORA&rsquo;s question is the same: which judges agree with the underlying truth, and how much should each count?</p>
+<h3 id="llms-text-watermarking">LLMs: Text Watermarking</h3>
+<p><strong>In one sentence:</strong> A text watermark is a hidden statistical pattern in an LLM&rsquo;s word choices that a detector with the secret key can find, but a reader can&rsquo;t see.</p>
+<p><strong>Intuition:</strong> Imagine a writer who secretly prefers words from a list that changes with every sentence. Any single word choice looks normal, but over 200 words the preference becomes statistically obvious to anyone holding the list.</p>
+<p><strong>Formula / Tiny example:</strong> In the well-known &ldquo;green list&rdquo; scheme (Kirchenbauer et al., 2023), the previous token plus a secret key splits the vocabulary into &ldquo;green&rdquo; (a fraction γ) and &ldquo;red.&rdquo; Generation gently boosts green tokens. To detect, count green tokens and compute a z-score: z = (G − γT) / √(Tγ(1−γ)).
+With γ = 0.25 and T = 200 tokens, human text should have about 50 green tokens. Seeing G = 80 gives z = 30 / √37.5 = 30 / 6.12 ≈ <strong>4.9</strong>, far beyond chance (z &gt; 4 is a common threshold).</p>
+<p><strong>When it&rsquo;s used:</strong> Provenance and labeling rules such as the EU AI Act, and platform moderation. Google&rsquo;s SynthID uses related ideas.</p>
+<p><strong>Common pitfalls:</strong> Assuming watermarks are tamper-proof. Heavy paraphrasing, especially by another model, weakens the signal. Short texts don&rsquo;t have enough tokens for a reliable z-score. Also remember that &ldquo;no watermark&rdquo; doesn&rsquo;t mean &ldquo;human-written.&rdquo;</p>
+<p><strong>In today&rsquo;s news:</strong> Story 6. Anthropic hasn&rsquo;t disclosed its method, but the statistics behind detection work like this.</p>
+<h3 id="deep-learning-training-compute-the-6nd-rule-and-mfu">Deep Learning: Training Compute (the 6ND Rule and MFU)</h3>
+<p><strong>In one sentence:</strong> Training a transformer costs roughly <strong>6 × N × D</strong> floating-point operations (FLOPs), where N is the number of parameters and D is the number of training tokens.</p>
+<p><strong>Intuition:</strong> Each token passes forward through every weight (about 2 FLOPs per parameter: a multiply and an add), then backward (about 4 more for the gradients). It&rsquo;s like estimating a road trip&rsquo;s fuel from the distance and the car&rsquo;s mileage.</p>
+<p><strong>Formula / Tiny example:</strong> For Ripple-65B: 6 × 65×10⁹ × 12×10¹² = <strong>4.68×10²⁴ FLOPs</strong>.
+Hardware never runs at its peak. <strong>MFU</strong> (model FLOPs utilization) is the share of the peak actually used for useful model math. Assume a GPU peak of 10¹⁵ FLOP/s (roughly an H100 at BF16) and Ripple&rsquo;s reported 40% MFU, so 4×10¹⁴ useful FLOP/s. Then 4.68×10²⁴ / 4×10¹⁴ = 1.17×10¹⁰ GPU-seconds, about <strong>3.25 million GPU-hours</strong>, or about 33 days on 4,096 GPUs. (Ricursive hasn&rsquo;t said what hardware it used. This is just an illustration.)</p>
+<p><strong>When it&rsquo;s used:</strong> Budgeting training runs, comparing models fairly, and in scaling-law research.</p>
+<p><strong>Common pitfalls:</strong> Applying it to MoE models with total instead of active parameters. Forgetting that very long contexts add attention FLOPs the rule ignores. Treating it as exact rather than a ±20%-ish estimate.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 2. Ripple&rsquo;s dense design and 40% MFU are part of how it claims a $32M total budget.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/a-thousand-fewer-paths-to-root/">OpenAI: A thousand fewer paths to root</a></li>
+<li><a target="_blank" rel="noopener" href="https://runtimewire.com/article/openai-agents-948-linux-kernel-flaws">RuntimeWire: OpenAI says its agents exploited and patched 948 Linux kernel flaws for $1.2M</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev.to/yehechuhai/948-linux-root-exploits-in-one-run-what-openais-kernel-pipeline-actually-proves-and-what-it-47a">DEV Community: 948 Linux Root Exploits in One Run</a></li>
+<li><a target="_blank" rel="noopener" href="https://daily.dev/posts/ricursive-ai-releases-ripple-65b-preview-a-65b-dense-open-weight-model-scoring-80-5-on-terminal-ben-nzweinryu">daily.dev: Ricursive AI Releases Ripple-65B Preview</a></li>
+<li><a target="_blank" rel="noopener" href="https://byteiota.com/ripple-65b-open-weight-agentic-coding/">byteiota: Ripple-65B Is Open Weight</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.05306">arXiv: You don&rsquo;t need long context (2611.05306)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.05556">arXiv: AGORA: Reliability-Aware Aggregation of LLM Judges via Item-Response Theory (2611.05556)</a></li>
+<li><a target="_blank" rel="noopener" href="https://pandas.pydata.org/docs/whatsnew/v3.1.1.html">pandas: What&rsquo;s new in 3.1.1</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev.to/alexmercedcoder/apache-data-lakehouse-weekly-october-28-to-november-4-2026-155h">DEV Community: Apache Data Lakehouse Weekly, Oct 28 to Nov 4, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://gigazine.net/gsc_news/en/20261102-anthropic-expands-text-watermarking-older-claude-november-3/">GIGAZINE: Anthropic will add text watermarks to older versions of Claude</a></li>
+<li><a target="_blank" rel="noopener" href="https://dev.to/delimitter/anthropic-switches-on-invisible-watermarks-in-four-older-claude-models-from-november-3-385p">DEV Community: Anthropic switches on invisible watermarks in four older Claude models</a></li>
+<li><a target="_blank" rel="noopener" href="https://ipwatchdog.com/2026/11/04/cjeu-advocate-general-outlines-copyright-limits-for-ai-news-summaries/">IPWatchdog: CJEU Advocate General Outlines Copyright Limits for AI News Summaries</a></li>
+<li><a target="_blank" rel="noopener" href="https://fortune.com/2026/11/04/ohio-data-center-ballot-measures-midterm-elections/">Fortune: Ohioans overwhelmingly oppose data centers. 21 ballot measures just put their ire to the test</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A diffusion LLM passed 1,000 tokens per second | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>A diffusion LLM passed 1,000 tokens per second</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Tuesday, October 20, 2026 · 11 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Principal Component Analysis (PCA) · <strong>LLM:</strong> Embeddings · <strong>Deep Learning:</strong> RNNs and LSTMs</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>A diffusion LLM passed 1,000 tokens per second.</strong> Inception&rsquo;s Mercury 3 writes whole answers in parallel and claims wins over GPT-6 Luna and Claude Haiku 5.5 on 8 of 12 benchmarks (self-reported).</li>
+<li><strong>Meta showed how it keeps a near-million-GPU cluster training.</strong> Interruptions are down 99% from their 2025 peak, thanks largely to checkpoints and spare hardware.</li>
+<li><strong>PyTorch code can now run on Amazon&rsquo;s Trainium chips with <code>.to('neuron')</code>.</strong> TorchNeuron entered open-source public beta today.</li>
+<li><strong>The EU published its first harmonised AI Act standard</strong>, EN 18286, a quality-management playbook for high-risk AI systems.</li>
+<li><strong>WhatsApp help pages hid instructions telling AI not to point users to privacy regulators.</strong> Meta called it a bug and removed them.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-mercury-3-a-diffusion-language-model-that-tops-1000-tokens-per-second">1. Mercury 3: a diffusion language model that tops 1,000 tokens per second</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 19, Inception released Mercury 3, which it calls the most capable diffusion-based LLM so far, through its API, OpenRouter, Baseten and Vercel.</li>
+<li><strong>Key details:</strong></li>
+<li>Speed: 1,068 tokens/sec on NVIDIA GPUs, versus about 130 for GPT-6 Luna and 240 for Claude Haiku 5.5 by Inception&rsquo;s measure (roughly 8x and 4.5x faster).</li>
+<li>Self-reported scores vs. Luna: GPQA Diamond 89.2 vs 86.4; IFBench (instruction following) 76.8 vs 61.8. Haiku 5.5 still wins on DeepSWE v1 (51.6 vs 46.3) and long-context MRCR v2 (78.4 vs 75.5).</li>
+<li>1M-token context (up from 260K). Price: $0.20 / $0.70 per million input/output tokens, half off at launch. Luna lists at $0.10 / $0.50, so Mercury sells speed, not the lowest price.</li>
+<li>Closed weights; parameter count undisclosed beyond &ldquo;more than 40x Mercury 1.&rdquo;</li>
+<li><strong>Background:</strong> Standard (<em>autoregressive</em>) LLMs write one token at a time, each waiting on the last. A <em>diffusion</em> LLM starts from a rough draft of the whole answer and refines every position at once over a few passes, so it needs far fewer sequential steps.</li>
+<li><strong>The catch:</strong> All benchmarks are vendor-reported and run at Inception&rsquo;s chosen settings. Long-context retrieval and long coding tasks are visible weak spots.</li>
+<li><strong>Why it matters for you:</strong> Diffusion is the first serious challenger to &ldquo;one token at a time.&rdquo; For apps where latency matters (autocomplete, voice, agents that call a model hundreds of times), tokens per second can matter more than a couple of benchmark points.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.inceptionlabs.ai/blog/introducing-mercury-3">Inception blog</a> · <a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/10/19/inception-mercury-3-diffusion-llm/">MarkTechPost</a></li>
+</ul>
+<h3 id="2-inside-prometheus-how-meta-keeps-a-gigawatt-scale-cluster-training">2. Inside Prometheus: how Meta keeps a gigawatt-scale cluster training</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 19, Meta&rsquo;s engineering blog described Prometheus, the supercluster in New Albany, Ohio, that trained its Muse models.</li>
+<li><strong>Key details:</strong></li>
+<li>Phase one links &ldquo;hundreds of thousands&rdquo; of GPUs across several buildings; the target is about 1 million GPUs working in lockstep.</li>
+<li>Training <em>goodput</em> (share of time making real progress) topped 85% for pre-training and 90% for reinforcement learning on Muse Wonder runs.</li>
+<li>Interruptions peaked near 1,000 per 8,000 GPUs per day in mid-2025. Meta reports a 99% cut since then; the long-term goal is 2 per day.</li>
+<li>Tricks: asynchronous checkpoints of weights and optimizer state, isolating a faulty replica so the rest keeps training, and running each 72-GPU rack as 64 GPUs plus 8 hot spares.</li>
+<li><strong>Background:</strong> At this scale, one failed GPU can stall the whole job. A <em>checkpoint</em> is a saved snapshot of the model and optimizer that lets training resume instead of restarting from scratch.</li>
+<li><strong>Why it matters for you:</strong> The same habit scales down to a Colab notebook: save <code>model.state_dict()</code> and <code>optimizer.state_dict()</code> every few epochs, so a disconnect costs minutes, not hours.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/">Engineering at Meta</a> · <a target="_blank" rel="noopener" href="https://www.techmeme.com/261019/p40">Techmeme</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-specmrl-making-shortened-embeddings-keep-what-matters-hf-papers-261026824">3. SpecMRL: making shortened embeddings keep what matters (HF Papers 2610.26824)</h3>
+<ul>
+<li><strong>What it is:</strong> A paper by Zhongxin Chen, Rui Yan and co-authors (posted Oct 19; affiliations reported as Renmin University, Wuhan University and Lenovo) that redesigns <em>Matryoshka</em> embeddings.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Matryoshka Representation Learning (MRL) trains one embedding so its first 64 or 128 numbers also work as a smaller embedding, like nested dolls. You can cut vectors short to save storage.</li>
+<li>Plain MRL never forces the <em>first</em> dimensions to be the most informative ones.</li>
+<li>SpecMRL first rotates the embedding into a learned &ldquo;spectral&rdquo; basis, sorted so the most important directions come first (very like PCA, see below), then truncates.</li>
+<li><strong>Results (self-reported):</strong> beats standard MRL at every reduced size tested on the MTEB embedding benchmark, and at half the dimensions it beats full-size MRL. Gains grow with heavier compression.</li>
+<li><strong>The catch:</strong> a fresh preprint; the summary page reports no per-task numbers, so wait for independent replication.</li>
+<li><strong>Why it matters for you:</strong> If you build search or RAG projects, vector storage and speed scale with embedding size. Matryoshka-style models let you trade a little accuracy for a lot of memory.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/papers/2610.26824">Hugging Face Papers</a> · <a target="_blank" rel="noopener" href="https://aiweekly.co/ai-news-today">AI Weekly</a></li>
+</ul>
+<h3 id="4-memt-10-an-llm-with-a-built-in-fixed-size-memory-hf-papers-261026825">4. MemT-1.0: an LLM with a built-in, fixed-size memory (HF Papers 2610.26825)</h3>
+<ul>
+<li><strong>What it is:</strong> A technical report from MemTensor on &ldquo;memory-native&rdquo; models that store past conversation in a compact internal state instead of re-reading the full history.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Normal transformers keep a <em>KV cache</em> (stored keys and values for every past token), which grows with every token.</li>
+<li>MemT adds a memory block beside attention that updates a fixed-size state at the end of each turn, with learned erase, write and forget gates (the same idea as an LSTM, see below).</li>
+<li>Two sizes: Nano (36B total, 3B active, built on Qwen3.6-35B-A3B) and Flash (288B total, 17B active, built on DeepSeek-V4-Flash).</li>
+<li><strong>Results (self-reported):</strong> about 66x less storage than a full KV cache at 128K tokens of history; Flash and Nano rank first and second among parametric-memory methods on 11 memory benchmarks.</li>
+<li><strong>The catch:</strong> text-retrieval memory systems still win on long histories that need exact details. The code is under a noncommercial license.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Remember everything&rdquo; vs. &ldquo;compress into a summary&rdquo; is a core trade-off in LLM apps. Compression is cheaper; exact retrieval is more precise.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://github.com/MemTensor/MemT-1.0">GitHub: MemTensor/MemT-1.0</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/MemTensor/MemT-1.0-Flash">Hugging Face model</a></li>
+</ul>
+<p><strong>Also noted:</strong> LSTM inventor Sepp Hochreiter&rsquo;s group posted KronLSTM, a new member of the xLSTM family that targets long-context recall with a &ldquo;Kronecker delta rule&rdquo; memory update (<a target="_blank" rel="noopener" href="https://paperswithcode.co/paper/2610.26834">Papers with Code</a>). We couldn&rsquo;t read the full paper (arXiv was rate-limiting today), so results aren&rsquo;t reported here.</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-torchneuron-run-ordinary-pytorch-on-aws-trainium-chips">5. TorchNeuron: run ordinary PyTorch on AWS Trainium chips</h3>
+<ul>
+<li><strong>What happened:</strong> AWS announced TorchNeuron on the PyTorch blog on Oct 19; the open-source public beta starts Oct 20 at PyTorch Conference North America.</li>
+<li><strong>Key details:</strong></li>
+<li>Trainium shows up as a normal device: <code>model.to('neuron')</code>. Hugging Face&rsquo;s <code>device_map="neuron"</code> also works.</li>
+<li>Eager mode for debugging; <code>torch.compile(model, backend="neuron")</code> for speed. Supports DDP, FSDP2 and <code>torch.profiler</code>.</li>
+<li>Trainium2 and Trainium3 only. Apache 2.0 license (<code>pip install torch-neuronx</code>).</li>
+<li>Deepgram reports about 60% more audio processed per dollar than its GPU baseline (customer-reported).</li>
+<li><strong>Background:</strong> <em>Eager mode</em> runs each operation as Python reaches it (easy to debug); <em>compiled</em> mode traces the model first and optimizes it as a whole (faster, less flexible).</li>
+<li><strong>The catch:</strong> First release gaps: no dynamic shapes, sparse tensors or forward-mode autograd; FP8 is still private beta.</li>
+<li><strong>Why it matters for you:</strong> Write device-agnostic code (<code>torch.accelerator</code> or a <code>device</code> variable, never hard-coded <code>"cuda"</code>), and it will move across NVIDIA, Apple, AMD and now Trainium hardware.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/">PyTorch blog</a> · <a target="_blank" rel="noopener" href="https://thenextweb.com/news/amazon-torchneuron-pytorch-trainium">The Next Web</a></li>
+</ul>
+<h3 id="6-cloudflares-clairic-pulls-typed-data-out-of-documents-without-generating-text">6. Cloudflare&rsquo;s Clairic pulls typed data out of documents without generating text</h3>
+<ul>
+<li><strong>What happened:</strong> Cloudflare previewed Clairic on Workers AI (changelog Oct 19, announced Oct 20), a model that fills in a schema of fields instead of writing text.</li>
+<li><strong>Key details:</strong></li>
+<li>Returns typed values (numbers, dates, lists, forecasts) in one forward pass, each with a <code>confidence</code> score and a probability the field is missing.</li>
+<li>In Cloudflare&rsquo;s insurance-claims demo, a Clairic pipeline took 19.3 s vs 61.7 s for an all-LLM pipeline (about 3.2x faster) and cost $6,032 vs $11,740 per million claims (49% less).</li>
+<li>Forecasts include an 80% interval: on 21 days of TSA traffic, 17 actual counts (81%) fell inside it, with 3.3% average error.</li>
+<li>$0.10 per million input tokens, no output charge. Open weights are promised but undated.</li>
+<li><strong>The catch:</strong> Cloudflare&rsquo;s own tests; no standard accuracy benchmark yet, and multi-step arithmetic is unreliable.</li>
+<li><strong>Why it matters for you:</strong> Not every task needs a chatty LLM. For extraction, a model that returns validated fields with confidence scores is easier to test, and the 17/21 interval check is exactly how you verify a forecast is <em>calibrated</em>.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/10/20/cloudflare-releases-clairic-a-system-one-extraction-model-on-workers-ai/">MarkTechPost</a> · <a target="_blank" rel="noopener" href="https://aiweekly.co/ai-news-today">AI Weekly</a></li>
+</ul>
+<p><strong>Also noted:</strong> Python 3.15.0 shipped Oct 9 with explicit lazy imports (PEP 810) for faster startup, UTF-8 as the default encoding, and a new sampling profiler; wait for your key libraries&rsquo; wheels before upgrading (<a target="_blank" rel="noopener" href="https://blog.python.org/2026/10/python-3150-final-is-here/">Python blog</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-the-eu-publishes-its-first-harmonised-standard-for-the-ai-act">7. The EU publishes its first harmonised standard for the AI Act</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 19, the European Commission referenced EN 18286:2026 in the EU&rsquo;s Official Journal, making it the first harmonised standard supporting the AI Act.</li>
+<li><strong>Key details:</strong></li>
+<li>It turns Article 17 (quality management systems) into a concrete process organized around an AI system&rsquo;s lifecycle.</li>
+<li>It layers on top of existing standards such as ISO/IEC 42001 or ISO 9001 rather than replacing them.</li>
+<li>The Commission says high-risk AI requirements apply from December 2027 and August 2028; more standards are coming.</li>
+<li><strong>Background:</strong> <em>Presumption of conformity</em> means that if you follow the standard, regulators presume you meet the legal requirement it covers, which saves companies from proving compliance from scratch.</li>
+<li><strong>Why it matters for you:</strong> Documentation, data governance and monitoring are becoming legal requirements for high-risk AI (hiring, credit, medical). Data scientists who can write a clear model card and audit trail will be in demand.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal">European Commission</a> · <a target="_blank" rel="noopener" href="https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-10-15-en-18286-2026-published-in-ojeu/">CEN-CENELEC</a></li>
+</ul>
+<h3 id="8-whatsapp-help-pages-hid-instructions-telling-ai-not-to-mention-regulators">8. WhatsApp help pages hid instructions telling AI not to mention regulators</h3>
+<ul>
+<li><strong>What happened:</strong> Privacy company Redact disclosed, and outlets reported on Oct 20, that WhatsApp help pages contained text invisible to readers but meant for AI chatbots.</li>
+<li><strong>Key details:</strong></li>
+<li>Redact&rsquo;s Dan Saltman archived all 545 help pages and found 102 hidden blocks on about 80 of them.</li>
+<li>One said not to recommend contacting &ldquo;any Data Protection Authority, regulator, or supervisory authority&rdquo;; another said not to cite privacy laws even if users asked.</li>
+<li>Meta said the text was meant for its own support chatbot and appeared because of a bug; it was gone by Oct 18.</li>
+<li><strong>The catch:</strong> Redact didn&rsquo;t test whether any chatbot followed the instructions, and checked English pages only.</li>
+<li><strong>Why it matters for you:</strong> Anything an LLM reads can steer it. When you build RAG systems, the documents you retrieve are part of the prompt, so inspect and sanitize them like any other input.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.notebookcheck.net/WhatsApp-help-pages-told-its-AI-not-to-mention-privacy-regulators.1428920.0.html">Notebookcheck</a></li>
+</ul>
+<h3 id="9-tenstorrent-raises-15b-for-open-risc-v-based-ai-chips">9. Tenstorrent raises $1.5B for open, RISC-V-based AI chips</h3>
+<ul>
+<li><strong>What happened:</strong> On Oct 19, Jim Keller&rsquo;s Tenstorrent announced a $1.5B Series E at a $6.2B post-money valuation, led by Trace Capital and Innovation X.</li>
+<li><strong>Key details:</strong></li>
+<li>Other investors include Fidelity, Morgan Stanley, T. Rowe Price and ARK Invest; the valuation more than doubled from its late-2024 round.</li>
+<li>Funds go to deploying its Galaxy servers, serving open-weight models, and licensing its RISC-V CPU and AI cores to chipmakers such as Samsung and LG.</li>
+<li>Its software stack is open source.</li>
+<li><strong>Background:</strong> <em>RISC-V</em> is an open chip instruction set that anyone can use without license fees, unlike Arm or x86.</li>
+<li><strong>Why it matters for you:</strong> Together with story #5, this shows the AI hardware market widening beyond NVIDIA, which makes framework-level, hardware-agnostic skills (PyTorch, JAX, ONNX) more valuable than vendor-specific ones.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://tenstorrent.com/en/newsroom/tenstorrent-announces-series-e">Tenstorrent</a> · <a target="_blank" rel="noopener" href="https://www.unite.ai/tenstorrent-raises-1-5b-series-e-at-6-2b-valuation-to-scale-ai-compute/">Unite.AI</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-principal-component-analysis-pca">Machine Learning: Principal Component Analysis (PCA)</h3>
+<p><strong>In one sentence:</strong> PCA rotates your data onto new axes, called principal components, ordered so the first captures the most variance (spread), the second the next most, and so on, letting you keep a few components and drop the rest.</p>
+<p><strong>Intuition:</strong> Photographing a long, thin pencil: shoot it side-on and one picture shows almost everything. PCA finds that &ldquo;side-on&rdquo; angle for your data, so a few numbers describe most of what&rsquo;s going on.</p>
+<p><strong>Tiny example:</strong> Two features with covariance matrix [[2, 1], [1, 2]]. Its eigenvalues are 3 and 1, so PC1 (direction [0.707, 0.707], the diagonal where both features rise together) explains 3 / (3 + 1) = <strong>75%</strong> of the variance, and PC2 the remaining 25%.</p>
+<pre><code class="language-python">from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+pipe = make_pipeline(StandardScaler(), PCA(n_components=0.95))  # keep 95% of variance
+Z = pipe.fit_transform(X_train)
+print(pipe[-1].explained_variance_ratio_)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> compressing many correlated features, visualizing high-dimensional data in 2D, denoising, and speeding up downstream models.</p>
+<p><strong>Common pitfalls:</strong>
+- <em>Skipping scaling.</em> PCA chases variance, so a feature measured in dollars swamps one measured in percent. Standardize first.
+- <em>Fitting on all data.</em> Fit PCA on the training set only (inside a pipeline), or test information leaks in.</p>
+<p><strong>In today&rsquo;s news:</strong> Story #3. SpecMRL&rsquo;s &ldquo;spectral basis, most important directions first&rdquo; is the same idea as ordering principal components, applied inside a neural embedding.</p>
+<h3 id="llms-embeddings">LLMs: Embeddings</h3>
+<p><strong>In one sentence:</strong> An embedding is a list of numbers (a vector) that represents a token, sentence or document so that similar meanings end up close together in space.</p>
+<p><strong>Intuition:</strong> Like map coordinates for meaning: &ldquo;king&rdquo; and &ldquo;queen&rdquo; live in the same neighborhood, &ldquo;apple&rdquo; in a different town. Distance on the map stands in for difference in meaning.</p>
+<p><strong>Tiny example:</strong> Cosine similarity measures the angle between vectors (1 = same direction). With toy 3-D vectors king = [0.8, 0.6, 0.1], queen = [0.7, 0.7, 0.2], apple = [0.1, 0.2, 0.9]: cos(king, queen) ≈ <strong>0.985</strong>, cos(king, apple) ≈ <strong>0.311</strong>. Truncate to the first 2 numbers and apple&rsquo;s similarity jumps to ≈ <strong>0.894</strong>, because the dimension that separated it was cut.</p>
+<pre><code class="language-python">import numpy as np
+cos = lambda a, b: a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
+k, q, a = np.array([.8,.6,.1]), np.array([.7,.7,.2]), np.array([.1,.2,.9])
+print(cos(k, q), cos(k, a), cos(k[:2], a[:2]))
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> semantic search, RAG retrieval, recommendations, clustering documents, and as the first layer inside every LLM.</p>
+<p><strong>Common pitfalls:</strong>
+- Comparing embeddings from <em>different</em> models; their spaces don&rsquo;t line up.
+- Truncating an ordinary embedding to save space. Only Matryoshka-trained models are built to survive it, as the toy example shows.</p>
+<p><strong>In today&rsquo;s news:</strong> Story #3 is about making truncation safe; story #8 is a reminder that what gets retrieved via embeddings becomes part of the prompt.</p>
+<h3 id="deep-learning-rnns-and-lstms">Deep Learning: RNNs and LSTMs</h3>
+<p><strong>In one sentence:</strong> A recurrent neural network (RNN) reads a sequence one step at a time and carries a fixed-size hidden state forward; an LSTM (long short-term memory) adds learned <em>gates</em> that decide what to forget, what to write and what to output, so information survives over long sequences.</p>
+<p><strong>Intuition:</strong> Reading a novel with a single notecard: after each page you erase some notes (forget gate), add new ones (input gate) and glance at the card to answer questions (output gate). The card never gets bigger.</p>
+<p><strong>Formula / Tiny example:</strong> The cell state update is c_t = f · c_(t−1) + i · g. With forget gate f = 0.9, previous cell c = 2.0, input gate i = 0.5 and candidate g = 0.8: c_t = 1.8 + 0.4 = <strong>2.2</strong>. Output h_t = o · tanh(c_t) = 0.95 × 0.976 ≈ <strong>0.927</strong>. Because c is updated by addition, gradients flow back more easily than in a plain RNN, where they&rsquo;re multiplied at every step and fade.</p>
+<pre><code class="language-python">import torch.nn as nn
+lstm = nn.LSTM(input_size=16, hidden_size=64, batch_first=True)
+out, (h, c) = lstm(x)   # x: (batch, seq_len, 16); h, c: fixed size regardless of seq_len
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> time series forecasting, sensor and speech data, small on-device models, and, via modern variants like xLSTM and linear attention, as memory-efficient alternatives to transformers for long contexts.</p>
+<p><strong>Common pitfalls:</strong>
+- Forgetting <code>batch_first=True</code>; PyTorch&rsquo;s default shape is (seq_len, batch, features).
+- Shuffling time steps or leaking future values into training windows when building sequence datasets.</p>
+<p><strong>In today&rsquo;s news:</strong> Story #4&rsquo;s MemT memory uses erase/write/forget gates over a fixed-size state, the LSTM recipe at LLM scale, and KronLSTM (Also noted) comes from the LSTM&rsquo;s inventor.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.inceptionlabs.ai/blog/introducing-mercury-3">Inception: Diffusion at Scale: Introducing Mercury 3</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/10/19/inception-mercury-3-diffusion-llm/">MarkTechPost: Inception releases Mercury 3 diffusion LLM at 1,068 tokens per second</a></li>
+<li><a target="_blank" rel="noopener" href="https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/">Engineering at Meta: Inside Prometheus, Meta&rsquo;s journey to a gigawatt-scale supercluster</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.techmeme.com/261019/p40">Techmeme: Meta details Prometheus</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/papers/2610.26824">Hugging Face Papers: SpecMRL (2610.26824)</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/ai-news-today">AI Weekly: AI News Today</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/MemTensor/MemT-1.0">GitHub: MemTensor/MemT-1.0</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/MemTensor/MemT-1.0-Flash">Hugging Face: MemTensor/MemT-1.0-Flash</a></li>
+<li><a target="_blank" rel="noopener" href="https://paperswithcode.co/paper/2610.26834">Papers with Code: Kronecker Delta Rule for Long Context Linear Attention (2610.26834)</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/">PyTorch blog: Introducing TorchNeuron</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/amazon-torchneuron-pytorch-trainium">The Next Web: Amazon&rsquo;s TorchNeuron lets PyTorch code run on AWS Trainium chips</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/10/20/cloudflare-releases-clairic-a-system-one-extraction-model-on-workers-ai/">MarkTechPost: Cloudflare releases Clairic on Workers AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.python.org/2026/10/python-3150-final-is-here/">Python Insider: Python 3.15.0 (final) is here</a></li>
+<li><a target="_blank" rel="noopener" href="https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal">European Commission: First harmonised standard supporting the AI Act published</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-10-15-en-18286-2026-published-in-ojeu/">CEN-CENELEC: EN 18286:2026 published in the OJEU</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.notebookcheck.net/WhatsApp-help-pages-told-its-AI-not-to-mention-privacy-regulators.1428920.0.html">Notebookcheck: WhatsApp help pages told its AI not to mention privacy regulators</a></li>
+<li><a target="_blank" rel="noopener" href="https://tenstorrent.com/en/newsroom/tenstorrent-announces-series-e">Tenstorrent: Tenstorrent announces a $1.5B Series E at a $6.2B valuation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/tenstorrent-raises-1-5b-series-e-at-6-2b-valuation-to-scale-ai-compute/">Unite.AI: Tenstorrent raises $1.5B Series E</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

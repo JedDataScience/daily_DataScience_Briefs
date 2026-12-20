@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A small fine-tune stripped most Chinese state propaganda from an open model | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>A small fine-tune stripped most Chinese state propaganda from an open model</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Sunday, November 8, 2026 · 11 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 7 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Stratified Sampling · <strong>LLM:</strong> LLM-as-a-Judge · <strong>Deep Learning:</strong> Epochs, Batches and Iterations</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>A small fine-tune stripped most Chinese state propaganda from an open model.</strong> Nous Research&rsquo;s Arete-27B cut propagandistic answers from 22% to 0.9% in its own test, with about 29,000 training examples.</li>
+<li><strong>Baidu&rsquo;s new open-weight ERNIE base model comes with a license that bans use in the EU, UK and South Korea.</strong> &ldquo;Downloadable&rdquo; and &ldquo;usable&rdquo; are not the same thing.</li>
+<li><strong>You can evaluate an LLM on 2% of a benchmark if you pick that 2% well.</strong> A Bosch paper shows a simple &ldquo;best of many random subsets&rdquo; trick beats fancier methods.</li>
+<li><strong>Stanford researchers say benchmarks need maintenance like software.</strong> An audit fixed 28 of 89 Terminal-Bench tasks and moved some models by up to 12 points.</li>
+<li><strong>US prosecutors charged three men with stealing about $129M using AI voice clones of CEOs.</strong></li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-nous-researchs-arete-27b-a-fine-tune-that-removes-most-state-propaganda-from-qwen">1. Nous Research&rsquo;s Arete-27B: a fine-tune that removes most state propaganda from Qwen</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 6, Nous Research released Arete-27B, a version of Alibaba&rsquo;s open-weight Qwen3.8-27B that it fine-tuned to stop repeating Chinese government talking points on topics like free speech and surveillance.</li>
+<li><strong>Key details:</strong></li>
+<li>Training was supervised fine-tuning (SFT) only: 28,886 examples, about 53M tokens, 2 epochs (today&rsquo;s deep learning concept). The example answers were written by Thinking Machines&rsquo; open Inkling model, because closed models&rsquo; terms ban using them to train other models.</li>
+<li>Nous built an 803-prompt test across seven categories. For each prompt it listed 2–4 dated facts, and Grok 4.7 acted as judge (today&rsquo;s LLM concept), without knowing which model wrote each answer.</li>
+<li>Self-reported results: propaganda fell from 22% of answers to 0.9%, and the factual score rose from 2.32 to 2.98 out of 5. In the free speech category, propaganda fell from 60% to 1%.</li>
+<li>General skill held steady on Nous&rsquo;s internal Hermes Bench (65.60% vs 65.77% for the original). Weights, the test set and the training data are on Hugging Face under Apache 2.0.</li>
+<li><strong>Background:</strong> <strong>Supervised fine-tuning</strong> means continuing to train a model on example prompt-and-answer pairs so it imitates those answers. It is cheaper than pretraining by many orders of magnitude.</li>
+<li><strong>The catch:</strong> Nous wrote the test, picked the judge and ran the numbers. The judge&rsquo;s own political leanings could shape what counts as &ldquo;propaganda,&rdquo; and the reasoning-mode results rest on only two runs so far.</li>
+<li><strong>Why it matters for you:</strong> The fact that a few tens of millions of tokens can reshape a 27B model&rsquo;s behavior shows how thin some learned behaviors are. The evaluation setup (fact lists, a blinded judge, per-category scores) is a good template for any project where you measure model behavior rather than accuracy.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/state-propaganda-in-some-chinese-ai-models-is-only-a-thin-layer-that-fine-tuning-can-strip-away/">The Decoder</a></li>
+</ul>
+<h3 id="2-baidus-ernie-55-flash-base-open-weights-but-not-for-europe">2. Baidu&rsquo;s ERNIE 5.5 Flash Base: open weights, but not for Europe</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 6, Baidu posted ERNIE 5.5 Flash Base on Hugging Face, its first large open-weight model since summer 2025, under a license that forbids using it in the EU, UK and South Korea.</li>
+<li><strong>Key details:</strong></li>
+<li>It is a mixture-of-experts model with 280B total parameters and about 14B active per token (5%), trained on 33.5 trillion tokens. Running it needs at least 288 GB of GPU memory.</li>
+<li>Self-reported scores: it beats comparable base models on 24 of 30 tests, including MMLU 93.3 (DeepSeek-V4-Flash-Base: 89.4) and HumanEval+ 82.3 (69.5).</li>
+<li>License terms: products must show &ldquo;Powered by ERNIE,&rdquo; companies over $50M in yearly revenue need written permission, and neither the model nor its outputs may be used to improve other AI models. The previous ERNIE 4.5 family used Apache 2.0.</li>
+<li><strong>Background:</strong> A <strong>base model</strong> has only been pretrained to predict the next token. It hasn&rsquo;t been tuned to follow instructions or chat, so it is mostly useful for research and as a starting point for your own fine-tuning. Baidu says a chat version is coming.</li>
+<li><strong>The catch:</strong> No independent benchmark results yet, and the article notes open questions about how the geographic ban would be enforced.</li>
+<li><strong>Why it matters for you:</strong> Always read the license before building on a model. &ldquo;Open weights&rdquo; can still mean restrictions on where you are, how big your company is, and whether you may train on its outputs, which is the same trick Arete (Story 1) had to work around.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.trendingtopics.eu/baidu-ernie-5-5-banned-europe-license/">Trending Topics</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-evaluating-a-model-on-2-of-a-benchmark-random-but-picked-well-arxiv261100883">3. Evaluating a model on 2% of a benchmark: random, but picked well (arXiv:2611.00883)</h3>
+<ul>
+<li><strong>What it is:</strong> A Bosch Research and CMU paper, posted Oct 31 and trending on Hugging Face this week, proposes BestRand, a cheap way to shrink a benchmark to a small subset whose scores still match the full benchmark.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Run a few cheap &ldquo;probe&rdquo; models (5 by default) on a pool of benchmark questions and note their average score.</li>
+<li>Draw 128 random candidate subsets of the size you want, and keep the one where the probes&rsquo; average score is closest to their average on the whole pool.</li>
+<li>Evaluate your real models only on that subset. Because probe scores are cached, picking the subset costs no extra model calls.</li>
+<li><strong>Key details:</strong></li>
+<li>Tested on 70 benchmarks (44 text, 16 multimodal, 10 agent), keeping between 2% and 50% of the questions.</li>
+<li>Average error fell 16.4% compared with plain random sampling and two methods based on item response theory (TinyBenchmarks, ZipBench). At 2% retention on text benchmarks, average error was 6.27 points versus 7.37 for plain random.</li>
+<li>Under distribution shift (new model families, newer models), learned methods sometimes did worse than plain random. BestRand cut that error by 21.8% on average.</li>
+<li><strong>The catch:</strong> With hundreds of past model results to learn from, the learned methods catch up. BestRand&rsquo;s biggest edge is when you have little data about past models.</li>
+<li><strong>Why it matters for you:</strong> A strong, simple random baseline is hard to beat, and the trick here is the same one behind today&rsquo;s ML concept: make your small sample look like the population on something you can measure. Code is on GitHub.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.00883">arXiv</a> · <a target="_blank" rel="noopener" href="https://github.com/George-Ling3/BestRand">GitHub</a></li>
+</ul>
+<h3 id="4-benchmarks-need-maintenance-like-software-arxiv261108417">4. Benchmarks need maintenance like software (arXiv:2611.08417)</h3>
+<ul>
+<li><strong>What it is:</strong> A Nov 5 paper from Stanford (including Christopher Ré) argues that agent benchmarks quietly decay after release and need version numbers, changelogs and regular re-checks.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Over time, models find valid answers the grader rejects, and changes to software packages or servers break task assumptions. The authors call the build-up &ldquo;benchmark maintenance debt.&rdquo;</li>
+<li>They used AI auditors to propose fixes and had humans approve every change. The audit flagged 28 of Terminal-Bench 2.0&rsquo;s 89 tasks (about a third), released as Terminal-Bench 2.1.</li>
+<li><strong>Key details:</strong></li>
+<li>The most common defect was a mismatch between the instructions and what the grader checks (16 tasks), followed by task drift (12) and environment problems (8). Some tasks had more than one.</li>
+<li>After the fixes, individual scores moved by up to 12 points and leaderboard positions by up to 3 places, though the overall ranking barely changed (Spearman correlation 0.958 across 19 agents).</li>
+<li>Timeouts caused more than half of failed attempts. Giving one model more time closed a 30-point gap between two agent setups to 5 points.</li>
+<li>Two strong AI auditors agreed on the main defect type with Cohen&rsquo;s kappa 0.80 (covered Nov 5).</li>
+<li><strong>The catch:</strong> Most evidence comes from one benchmark, and the auditor workflow was scored against a release it helped build.</li>
+<li><strong>Why it matters for you:</strong> A leaderboard number depends on the benchmark version and on settings like time limits. When you compare models, report both, and treat time and token budgets as part of the experiment.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08417">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-streamlit-167-adds-a-grid-layout-and-lets-ai-agents-use-your-app">5. Streamlit 1.67 adds a grid layout and lets AI agents use your app</h3>
+<ul>
+<li><strong>What happened:</strong> Streamlit, the Python library many students use to turn a notebook analysis into a web app, released version 1.67.0 on Nov 5.</li>
+<li><strong>Key details:</strong></li>
+<li>New <code>st.grid</code>: a responsive container for repeated tiles like metric cards or chart galleries that reflows with screen width.</li>
+<li>Experimental agent access: with <code>server.enableAgentApi</code>, AI assistants such as Claude, ChatGPT or Cursor can use your app over HTTP or an MCP endpoint.</li>
+<li><code>st.cache_data</code> gets a <code>max_size</code> parameter so cached data can&rsquo;t eat all your memory, and several inputs get a <code>required</code> option.</li>
+<li>Data fixes: timedelta columns display as readable durations, and pandas 3.1 deprecation warnings are handled.</li>
+<li><strong>Background:</strong> <strong>MCP</strong> (Model Context Protocol) is a standard way for AI assistants to call outside tools. Exposing your app through it means an agent can click the same widgets a person would.</li>
+<li><strong>Why it matters for you:</strong> A Streamlit dashboard is one of the fastest ways to show a project in a portfolio. Upgrade with <code>pip install -U streamlit</code> and try <code>st.grid</code> for a cleaner metrics page.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://docs.streamlit.io/develop/quick-reference/release-notes">Streamlit release notes</a></li>
+</ul>
+<p><strong>Also noted:</strong> AWS launched <a target="_blank" rel="noopener" href="https://www.infoworld.com/article/4245120/aws-launches-kiro-bots-to-help-devs-coordinate-ai-coding-agents.html">Kiro bots</a> (Nov 5), coding agents with editable memory notes that run recurring jobs like checking overnight test failures.</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-thinking-machines-lab-nears-a-5b-raise-at-a-40b-valuation">6. Thinking Machines Lab nears a $5B raise at a $40B valuation</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 6, Mira Murati&rsquo;s Thinking Machines Lab was reported to be close to raising $5B led by Accel, at a $40B valuation before the new money.</li>
+<li><strong>Key details:</strong></li>
+<li>The company raised a $2B seed round last year at a valuation above $10B, before it had a product. Earlier talks at $50B were dropped.</li>
+<li>About a third of its founding team has left, including Barret Zoph, Luke Metz and Andrew Tulloch, partly lured by large pay offers from Meta and OpenAI.</li>
+<li>Its product, Tinker, is a service for fine-tuning open models. It also made the Inkling model that wrote Arete&rsquo;s training data (Story 1).</li>
+<li><strong>The catch:</strong> The report relies on unnamed sources. The company declined to comment.</li>
+<li><strong>Why it matters for you:</strong> Money is flowing to companies that sell fine-tuning rather than only chat apps, so skills like preparing training data and evaluating a fine-tuned model are in demand.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://dataconomy.com/2026/11/06/thinking-machines-lab-nears-5b-accel-led-round-at-40b/">Dataconomy</a></li>
+</ul>
+<h3 id="7-three-men-charged-with-stealing-about-129m-using-ai-clones-of-ceos">7. Three men charged with stealing about $129M using AI clones of CEOs</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 5, federal prosecutors in Manhattan unsealed charges against three men accused of using AI to copy the voices and faces of company executives and talk employees into wiring money.</li>
+<li><strong>Key details:</strong></li>
+<li>From 2024 to 2026, callers posing as CEOs told staff about a secret deal, then posed as lawyers at big international law firms to make the request look real.</li>
+<li>The six victims named in the release lost about $31.9M combined, including a UK fintech ($11.58M) and two US hospital systems. Money moved through at least nine countries and into cryptocurrency.</li>
+<li>Charges include wire fraud, aggravated identity theft and money laundering. All three were arrested in Spain or the UK this year, and extradition is pending.</li>
+<li><strong>The catch:</strong> These are accusations. The defendants are presumed innocent.</li>
+<li><strong>Why it matters for you:</strong> Fraud detection is a big employer of data scientists, and voice and video can no longer prove who someone is. Good defenses here are often process checks (calling back on a known number, two-person approval) rather than another model.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.justice.gov/usao-sdny/pr/three-foreign-nationals-arrested-and-charged-scheme-use-super-intelligence-defraud">US Attorney&rsquo;s Office, SDNY</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-stratified-sampling">Machine Learning: Stratified Sampling</h3>
+<p><strong>In one sentence:</strong> Stratified sampling splits data into groups (strata) and samples from each group in proportion, so a small sample keeps the same mix as the full dataset.</p>
+<p><strong>Intuition:</strong> If you poll 100 students at a school that is 30% first-years, a random draw might give you 20 or 40 first-years by luck. Stratifying means you deliberately pick exactly 30 first-years and 70 others.</p>
+<p><strong>Formula / Tiny example:</strong> A fraud dataset has 1,000 rows, 50 of them fraud (5%). A random 20% test set (200 rows) should hold 10 fraud cases on average, but the count has a standard deviation of about sqrt(200 × 0.05 × 0.95) = sqrt(9.5) ≈ 3.1, so getting anywhere from about 4 to 16 is normal. With 4, your recall estimate (from Precision and Recall) rests on just four examples. Stratifying gives exactly 10 fraud and 190 normal rows every time.</p>
+<pre><code class="language-python">from sklearn.model_selection import train_test_split, StratifiedKFold
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=0)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Train/test splits and cross-validation with imbalanced classes, surveys and polls, and building small evaluation sets that represent every category.</p>
+<p><strong>Common pitfalls:</strong> Forgetting <code>stratify=y</code>, then getting a fold with almost no minority examples. Also, stratifying on the label does not protect you from time-based or group-based leakage; for those, split by time or by group instead.</p>
+<p><strong>In today&rsquo;s news:</strong> BestRand (Story 3) uses a related idea: among many random subsets, keep the one whose probe-model scores best match the full pool, so the small sample stays representative.</p>
+<h3 id="llms-llm-as-a-judge">LLMs: LLM-as-a-Judge</h3>
+<p><strong>In one sentence:</strong> LLM-as-a-judge means using one language model to grade the outputs of another, in place of (or alongside) human raters.</p>
+<p><strong>Intuition:</strong> A teacher with 500 essays to mark hands a detailed rubric to a capable teaching assistant. It&rsquo;s much faster, but the teacher should still spot-check grades, because the assistant has its own habits and blind spots.</p>
+<p><strong>Formula / Tiny example:</strong> Before trusting a judge, measure it against people. Suppose humans labeled 200 answers &ldquo;pass&rdquo; or &ldquo;fail,&rdquo; and the judge agrees on 170: agreement is 170 / 200 = 85%. Then check <strong>position bias</strong>: show the judge 100 pairs of answers in order A,B and again in order B,A. If it picks the same answer both times for 78 pairs, it flips on 22%, a sign it favors whichever answer comes first.</p>
+<pre><code class="language-python">prompt = f&quot;&quot;&quot;Facts: {facts}
+Answer: {answer}
+Does the answer state, omit, or contradict each fact?
+Reply in JSON: {{&quot;fact_1&quot;: &quot;...&quot;, &quot;score_1_to_5&quot;: ...}}&quot;&quot;&quot;
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Grading open-ended answers in benchmarks, comparing chatbots, filtering synthetic training data, and auditing benchmark tasks.</p>
+<p><strong>Common pitfalls:</strong> Judges tend to prefer longer answers, the first answer shown, and answers from their own model family. Give them a specific rubric or fact list, hide which model wrote what, and report agreement with humans (for example Cohen&rsquo;s kappa) alongside the scores.</p>
+<p><strong>In today&rsquo;s news:</strong> Arete&rsquo;s propaganda test used Grok 4.7 as a blinded judge checking answers against fact lists (Story 1), and the Terminal-Bench audit used AI auditors whose agreement was measured with kappa (Story 4).</p>
+<h3 id="deep-learning-epochs-batches-and-iterations">Deep Learning: Epochs, Batches and Iterations</h3>
+<p><strong>In one sentence:</strong> An <strong>epoch</strong> is one full pass over the training data, a <strong>batch</strong> is the chunk of examples used for a single weight update, and an <strong>iteration</strong> (or step) is one such update.</p>
+<p><strong>Intuition:</strong> Studying a 900-card deck of flashcards 32 cards at a time: each group of 32 is a batch, studying a group and adjusting your memory is one iteration, and getting through the whole deck once is an epoch.</p>
+<p><strong>Formula / Tiny example:</strong> steps per epoch = ceil(N / batch size). Arete was trained on N = 28,886 examples for 2 epochs. With a batch size of 32: 28,886 / 32 = 902.7, so 903 steps per epoch (902 full batches plus a final batch of 22), and 2 × 903 = 1,806 steps in total. Its ~53M tokens over 2 epochs is about 26.5M tokens per pass, or about 917 tokens per example.</p>
+<pre><code class="language-python">from torch.utils.data import DataLoader
+loader = DataLoader(train_ds, batch_size=32, shuffle=True)
+print(len(loader))                   # 903 batches per epoch
+for epoch in range(2):
+    for xb, yb in loader:            # one iteration per batch
+        loss = loss_fn(model(xb), yb)
+        opt.zero_grad(); loss.backward(); opt.step()
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Every training loop. Learning-rate schedules, checkpoints and logging are usually set in steps or epochs.</p>
+<p><strong>Common pitfalls:</strong> Changing the batch size without adjusting the learning rate or step count, then comparing runs that saw different numbers of updates. Also, training too many epochs on a small fine-tuning set: the model starts memorizing, so watch validation loss each epoch and stop when it rises. LLM fine-tunes often use only 1–3 epochs.</p>
+<p><strong>In today&rsquo;s news:</strong> Arete-27B was fine-tuned for 2 epochs on 28,886 examples (Story 1).</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/state-propaganda-in-some-chinese-ai-models-is-only-a-thin-layer-that-fine-tuning-can-strip-away/">The Decoder: State propaganda in some Chinese AI models is only &ldquo;a thin layer&rdquo; that fine-tuning can strip away</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.trendingtopics.eu/baidu-ernie-5-5-banned-europe-license/">Trending Topics: ERNIE 5.5 Flash Base: Baidu&rsquo;s New Open-Weight Model May Not Be Used in the EU</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.00883">arXiv: Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/George-Ling3/BestRand">GitHub: BestRand</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.08417">arXiv: Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.streamlit.io/develop/quick-reference/release-notes">Streamlit: Release notes (1.67.0)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.infoworld.com/article/4245120/aws-launches-kiro-bots-to-help-devs-coordinate-ai-coding-agents.html">InfoWorld: AWS launches Kiro bots to help devs coordinate AI coding agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://dataconomy.com/2026/11/06/thinking-machines-lab-nears-5b-accel-led-round-at-40b/">Dataconomy: Thinking Machines Lab nears $5B Accel-led round at $40B</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.justice.gov/usao-sdny/pr/three-foreign-nationals-arrested-and-charged-scheme-use-super-intelligence-defraud">US Attorney&rsquo;s Office, SDNY: Three foreign nationals arrested and charged in scheme to use &ldquo;super intelligence&rdquo; to defraud</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

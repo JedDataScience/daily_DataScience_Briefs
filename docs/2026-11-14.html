@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI folded its stand-alone robotics team | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>OpenAI folded its stand-alone robotics team</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Saturday, November 14, 2026 · 10 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 7 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Confounding Variables · <strong>LLM:</strong> The Agent Loop (ReAct) · <strong>Deep Learning:</strong> Pooling (Mean and Max)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>OpenAI folded its stand-alone robotics team</strong> into its main research and applied groups, saying general models like GPT-6 Astra can now run robots directly.</li>
+<li><strong>Claude helped decode Kurt Gödel&rsquo;s shorthand notebooks.</strong> A Helsinki logician says it surfaced 663 theorem candidates; about 400 checked out as stated in the Coq proof assistant.</li>
+<li><strong>A good forecast is not a good &ldquo;what if.&rdquo;</strong> A new paper finds that foundation models&rsquo; forecast accuracy says nothing about how well they estimate the effect of a price change.</li>
+<li><strong>llama.cpp hit v1.0.0</strong>, with a formal promise about when updates can break your code.</li>
+<li><strong>The Fed&rsquo;s new stability report</strong> says 87% of surveyed market contacts now cite AI as a risk, up from 50% in spring.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-openai-disbands-its-stand-alone-robotics-team">1. OpenAI disbands its stand-alone robotics team</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 13, Fortune reported that OpenAI broke up its separate robotics team and moved its people into other groups. OpenAI says robotics &ldquo;remains a core part&rdquo; of its plans.</li>
+<li><strong>Key details:</strong></li>
+<li>Robotics research now sits in the main research team under Chief Research Officer Mark Chen; applied robotics and hardware moved to the Applied organization under President Greg Brockman.</li>
+<li>OpenAI&rsquo;s reasoning: earlier this year it expected robot progress to come from video models like Sora, but general models such as GPT-6 Astra turned out to work when connected to robots directly.</li>
+<li>In an Nvidia study cited by Fortune, an Astra-powered agent reached 74.8% success on a simulated manipulation benchmark, vs 51.0% for the best specialized robot models on that leaderboard.</li>
+<li>OpenAI says it is still building its own humanoid robot, with Sam Altman targeting a first public demo in 2027. This is the second time OpenAI has wound down a robotics team (the first was in 2020).</li>
+<li><strong>The catch:</strong> Outside researchers quoted by Fortune point out that big cloud-hosted models are slow for real-time control, and that robotics companies hold real-world deployment data that general models lack.</li>
+<li><strong>Why it matters for you:</strong> It&rsquo;s another sign that &ldquo;one general model plus good tools and inputs&rdquo; is replacing many narrow, single-task models. Learning to connect models to sensors, APIs and control loops (see today&rsquo;s LLM concept) is a transferable skill.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/">Fortune</a></li>
+</ul>
+<h3 id="2-claude-helps-decode-kurt-godels-shorthand-notebooks">2. Claude helps decode Kurt Gödel&rsquo;s shorthand notebooks</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 13, The Guardian reported that Helsinki logician Jan von Plato used Anthropic&rsquo;s Claude to work through Gödel&rsquo;s mathematical notebooks, which are written in an obsolete German shorthand (Gabelsberger).</li>
+<li><strong>Key details:</strong></li>
+<li>The material: 16 notebooks, about 1,009 pages, from the early 1940s. Human transcription had moved at roughly one page per week.</li>
+<li>Given von Plato&rsquo;s transcriptions and background books, Claude produced a 650-page explanation in a couple of days and pulled out 663 theorem candidates.</li>
+<li>Checked in the Coq proof assistant (software that verifies formal proofs step by step): about 400 held as stated, about 200 needed a fix such as an extra assumption, and about 50 were false. All figures are von Plato&rsquo;s.</li>
+<li>Von Plato says Gödel was &ldquo;one step away&rdquo; from proving the independence of the axiom of choice, which Paul Cohen proved in 1966.</li>
+<li><strong>The catch:</strong> No paper or data has been released, outside logicians haven&rsquo;t reviewed the reconstruction, and Coq can confirm a statement is valid but not whether the idea was Gödel&rsquo;s or Claude&rsquo;s repair. Reports don&rsquo;t say which Claude model was used.</li>
+<li><strong>Why it matters for you:</strong> This is the right way to use an LLM on a big extraction job: let it propose, then check every output with a strict verifier. The same pattern applies when you use LLMs to label or extract data.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://explainx.ai/blog/claude-godel-notebooks-von-plato-663-theorems-coq-what-is-verified-2026">explainx.ai (summarizing The Guardian)</a> · <a target="_blank" rel="noopener" href="https://positron.today/posts/2026-11-14-ai-helps-reveal-gdels-hidden-mathematical-discoveries/">Positron Today (The Guardian)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-accurate-forecasts-wrong-price-effects-arxiv261115009">3. Accurate forecasts, wrong price effects (arXiv:2611.15009)</h3>
+<ul>
+<li><strong>What happened:</strong> In a paper listed Nov 13 and accepted to a NeurIPS 2026 workshop, Juwon Hong, Minha Hwang and Venkatesh Shankar test whether tabular and time-series foundation models can tell a retailer what happens to sales if it changes a price.</li>
+<li><strong>Key details:</strong></li>
+<li>On simulated data (where the true price effect is known) and on real retail sales, forecast accuracy did <strong>not</strong> indicate how accurately a model estimated the price effect.</li>
+<li>Giving tabular foundation models more context improved forecasts but not the estimated price effect.</li>
+<li>Instrumental variables (a standard economics fix, below) helped only when supplied in a specific form. When confounding was present, adding raw instruments made the error worse for every model tested.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Forecasting asks &ldquo;what will sales be?&rdquo; Causal estimation asks &ldquo;what would sales be <em>if I changed the price</em>?&rdquo; Different questions.</li>
+<li>In historical data, prices are often set in response to demand (say, raised during holidays), so price and sales move together for reasons that aren&rsquo;t cause and effect.</li>
+<li>An instrumental variable is something that shifts price but affects sales only through price, such as a supplier&rsquo;s cost change. It helps separate the true effect from that tangle.</li>
+<li><strong>Why it matters for you:</strong> A low forecast error doesn&rsquo;t license &ldquo;what if&rdquo; conclusions. If a stakeholder asks what a decision will <em>cause</em>, you need a causal design, not just a better predictor. Today&rsquo;s ML concept walks through why.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.arxiv.org/list/cs.LG/new">arXiv: cs.LG new submissions, Nov 13</a></li>
+</ul>
+<h3 id="4-simple-fingerprints-beat-tabular-foundation-models-at-table-search-arxiv261114697">4. Simple &ldquo;fingerprints&rdquo; beat tabular foundation models at table search (arXiv:2611.14697)</h3>
+<ul>
+<li><strong>What happened:</strong> A paper listed Nov 13 by Ali Younes and co-authors builds a benchmark for whole-table embeddings: one vector per table, used to find, deduplicate or match tables in a big data lake.</li>
+<li><strong>Key details:</strong></li>
+<li>They score embeddings on four things: consistency when you only see part of a table, telling different tables apart, robustness to harmless changes, and efficiency.</li>
+<li>Across 12 methods, lightweight fingerprints built from column names and text were among the strongest.</li>
+<li>TabPFN and ConTextTab, two strong tabular foundation models, trailed the best fingerprints when their per-cell outputs were simply averaged or max-pooled into one vector.</li>
+<li>Learning the pooling step instead (with ConTextTab frozen) raised the Spearman correlation between embedding similarity and actual overlap from 0.04 to 0.43–0.50 on synthetic data, with smaller but consistent gains on real data.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>A model can be great at predicting individual rows and still give poor summaries of a whole table.</li>
+<li>The weak link was how cell-level vectors were combined, not the model itself. Today&rsquo;s deep learning concept covers exactly that step.</li>
+<li><strong>Why it matters for you:</strong> Always try a cheap baseline before reaching for a foundation model; here the simple one was hard to beat. And when you squash many vectors into one, the pooling choice matters.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.arxiv.org/list/cs.LG/new">arXiv: cs.LG new submissions, Nov 13</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="5-llamacpp-reaches-v100-with-a-stability-promise">5. llama.cpp reaches v1.0.0 with a stability promise</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 13, ggml-org released llama.cpp v1.0.0, along with v1.0.0 of ggml, the tensor library underneath it. llama.cpp is the engine behind many tools that run LLMs on your own laptop.</li>
+<li><strong>Key details:</strong></li>
+<li>Now follows semantic versioning: a major version bump (2.0) signals breaking changes to the public C API, minor versions add features and model support, and patch versions only fix bugs.</li>
+<li>Cleanup: 35 deprecated functions removed from the public API.</li>
+<li>New features include FP8 key-value caches (smaller memory use for long chats), a host-memory cache for mixture-of-experts models, and loading GGUF model files split into external shards.</li>
+<li>llama-server got security fixes (SSRF, CORS, DNS rebinding) and an <code>/v1/audio/speech</code> endpoint. NVIDIA, AMD, Qualcomm, Arm, IBM and Intel are adding hardware test machines.</li>
+<li><strong>Background:</strong> An API is the set of functions your code calls; an ABI is the compiled-binary version of that contract. &ldquo;ABI stable&rdquo; means a program built against v1.0 should keep working with v1.x without being recompiled.</li>
+<li><strong>Why it matters for you:</strong> Version numbers that mean something make it safer to build projects on local models. Get in the habit of pinning versions (e.g. <code>llama-cpp-python==x.y.z</code>) and reading the changelog before a major upgrade.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.unite.ai/llama-cpp-v1-0-0-sets-api-stability-rules-for-local-ai-tools/">Unite.AI</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">Hugging Face blog</a></li>
+</ul>
+<p><strong>Also noted:</strong> Hugging Face <a target="_blank" rel="noopener" href="https://releases.sh/hugging-face/transformers-releases.md">Transformers v5.23.0</a> (Nov 13) adds support for Thinking Machines&rsquo; Inkling2 (whose weights we covered yesterday), Liquid AI&rsquo;s LFM3 and LFM3-VL, and InternLM3. It also has breaking changes to exporters (they now return an <code>ExportedModel</code>) and slims the <code>[audio]</code> install extra, so check your pins before upgrading.</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-langchain-raises-300m-at-a-3b-valuation">6. LangChain raises $300M at a $3B valuation</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 13, LangChain announced a $300M Series C led by CapitalG (Alphabet&rsquo;s growth fund), with GIC, DFJ Growth, IVP and Sapphire Ventures.</li>
+<li><strong>Key details:</strong></li>
+<li>The $3B valuation is more than double the $1.25B from its $125M round in October 2025.</li>
+<li>The company says 7,000 organizations use LangSmith, its platform for building, testing and monitoring AI agents, including Nvidia, Toyota and Salesforce.</li>
+<li>It started in 2022 as an open-source Python library for chaining LLM calls with tools like web search and databases. Revenue wasn&rsquo;t disclosed.</li>
+<li><strong>Why it matters for you:</strong> Tooling for agents (tracing, evaluation, monitoring) is turning into a real job category. Logging every step an agent takes and evaluating it on a fixed test set is the same habit as tracking experiments for any ML model.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation/">TechCrunch</a></li>
+</ul>
+<h3 id="7-the-fed-now-ranks-ai-as-the-top-financial-stability-worry">7. The Fed now ranks AI as the top financial-stability worry</h3>
+<ul>
+<li><strong>What happened:</strong> The Federal Reserve&rsquo;s twice-yearly Financial Stability Report, released Nov 13, found AI-related risks cited by 87% of the market contacts it surveyed in September and October, up from 50% in the spring survey.</li>
+<li><strong>Key details:</strong></li>
+<li>Next on the list: a broad correction in risk assets (52%), higher long-term rates (48%), and cyberattacks and government debt (43% each).</li>
+<li>Specific AI worries: cyberattacks, complex financing of AI projects, and a slowdown in AI earnings that could set off a wider market drop.</li>
+<li>Debt issued for advanced computing reached $680B by October 2026, five times the full-year 2023 total and nearly a third of investment-grade debt from non-financial companies (vs under 6% three years ago).</li>
+<li>The Fed compared the AI build-out to the late-1990s telecom boom. The survey was taken before Jensen Huang&rsquo;s resignation.</li>
+<li><strong>The catch:</strong> The survey covers a small group of market professionals (around 20 in past rounds). It measures worry, not a forecast of a crash.</li>
+<li><strong>Why it matters for you:</strong> Much of today&rsquo;s demand for data and ML jobs rides on this spending. It&rsquo;s worth following, especially if you&rsquo;re planning internships or a job search in 2027.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.investing.com/news/stock-market-news/ai-risks-top-financial-stability-concerns-fed-reports-93CH-5026543">Investing.com</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-confounding-variables">Machine Learning: Confounding Variables</h3>
+<p><strong>In one sentence:</strong> A confounder is a third variable that affects both your input and your outcome, creating a correlation between them that isn&rsquo;t cause and effect.</p>
+<p><strong>Intuition:</strong> Ice cream sales and sunburns rise together, but ice cream doesn&rsquo;t cause sunburn. Hot, sunny weather drives both. If you ignore the weather, you get a misleading story.</p>
+<p><strong>Formula / Tiny example:</strong> A store&rsquo;s weekly price and sales. Normal weeks: $8 → 120 units, $9 → 110. Holiday weeks: $10 → 200, $11 → 190. The store charges more in holidays because demand is high.</p>
+<pre><code class="language-python">import numpy as np
+price   = np.array([8, 9, 10, 11])
+sales   = np.array([120, 110, 200, 190])
+holiday = np.array([0, 0, 1, 1])
+
+np.polyfit(price, sales, 1)[0]            # +30: &quot;raise price, sell more&quot;?!
+X = np.c_[np.ones(4), price, holiday]
+np.linalg.lstsq(X, sales, rcond=None)[0]  # [200, -10, 100]
+</code></pre>
+<p>Ignoring holidays, each extra dollar seems to add 30 units. Adjusting for the holiday flag reveals the real effect: each dollar <em>loses</em> 10 units, while holidays add 100.</p>
+<p><strong>When it&rsquo;s used:</strong> Pricing, A/B test analysis, medicine (does a drug help, or do healthier people take it?), policy evaluation, and any time someone asks &ldquo;what will happen if we change X?&rdquo;</p>
+<p><strong>Common pitfall(s):</strong> Assuming a model with great predictive accuracy has learned causal effects; it may lean on confounded patterns that predict well but break when you intervene. Also, &ldquo;controlling for everything&rdquo; can backfire: adjusting for a variable that is itself caused by the treatment can add bias. Randomized experiments avoid confounding by design.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3 shows foundation models forecasting sales well but getting the price effect wrong, which is the confounding problem at scale.</p>
+<h3 id="llms-the-agent-loop-react">LLMs: The Agent Loop (ReAct)</h3>
+<p><strong>In one sentence:</strong> An LLM agent is a model run in a loop: it reasons about what to do, calls a tool, reads the result, and repeats until the task is done.</p>
+<p><strong>Intuition:</strong> Like a cook following a recipe they&rsquo;ve never made: read the next step, do it, taste, adjust, and stop when the dish is ready, rather than writing out every move in advance without looking.</p>
+<p><strong>Formula / Tiny example:</strong> ReAct (short for &ldquo;Reason + Act&rdquo;) alternates <em>thought → action → observation</em>:</p>
+<pre><code class="language-python">history = [system_prompt, user_task]
+for step in range(max_steps):
+    reply = llm(history)                  # thought + chosen action
+    if reply.is_final_answer:
+        break
+    result = run_tool(reply.tool, reply.args)   # e.g. SQL query, web search
+    history += [reply, result]            # observation goes back in
+</code></pre>
+<p>Cost grows quickly because each step re-sends the whole history. With a 2,000-token start and 500 tokens added per step, five steps send 2,000 + 2,500 + 3,000 + 3,500 + 4,000 = 15,000 input tokens, not 2,000.</p>
+<p><strong>When it&rsquo;s used:</strong> Coding assistants, data-analysis agents that write and run SQL, customer-support bots, and (per story 1) robots, where the &ldquo;tools&rdquo; are cameras and motor commands.</p>
+<p><strong>Common pitfall(s):</strong> No step limit or stopping rule, so the agent loops or keeps &ldquo;fixing&rdquo; work that was already correct. Trusting tool outputs blindly: web pages and files the agent reads can contain injected instructions (see our Nov 11 concept on prompt injection).</p>
+<p><strong>In today&rsquo;s news:</strong> LangChain (story 6) sells tooling to trace and test these loops, and OpenAI (story 1) is plugging general models into robot control loops.</p>
+<h3 id="deep-learning-pooling-mean-and-max">Deep Learning: Pooling (Mean and Max)</h3>
+<p><strong>In one sentence:</strong> Pooling combines many vectors (or many values in a region) into one by taking their average or their maximum.</p>
+<p><strong>Intuition:</strong> To summarize a class&rsquo;s test results you might report the average score (mean pooling) or the top score (max pooling). Each throws away different information.</p>
+<p><strong>Formula / Tiny example:</strong> Three cell embeddings from a table: [1, 4], [3, 0], [2, 2]. Mean pooling gives [2, 2]; max pooling takes each dimension&rsquo;s largest value, giving [3, 4]. Padding trap: if a fourth slot is just padding, [0, 0], a naive mean gives [1.5, 1.5]. You need a mask:</p>
+<pre><code class="language-python">import torch
+x = torch.tensor([[1., 4], [3, 0], [2, 2], [0, 0]])   # last row = padding
+mask = torch.tensor([1., 1, 1, 0])
+masked_mean = (x * mask[:, None]).sum(0) / mask.sum()  # tensor([2., 2.])
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> CNNs use max pooling over small image patches to shrink feature maps; sentence-embedding models often mean-pool token vectors; graph and table models pool node or cell vectors into one summary.</p>
+<p><strong>Common pitfall(s):</strong> Forgetting to mask padding tokens, which drags the mean toward zero for short inputs. Assuming pooling is harmless: averaging can wash out the one signal that mattered, and sometimes a learned pooling layer (or attention-based pooling) works much better.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 4 found that simple mean or max pooling of tabular foundation-model outputs gave weak table embeddings, while a learned pooling rule raised similarity correlation from 0.04 to as much as 0.50.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/">Fortune: OpenAI disbands its stand-alone robotics team as its general-purpose AI models start running robots</a></li>
+<li><a target="_blank" rel="noopener" href="https://explainx.ai/blog/claude-godel-notebooks-von-plato-663-theorems-coq-what-is-verified-2026">explainx.ai: Claude and Gödel&rsquo;s Notebooks: 663 Theorems Checked</a></li>
+<li><a target="_blank" rel="noopener" href="https://positron.today/posts/2026-11-14-ai-helps-reveal-gdels-hidden-mathematical-discoveries/">Positron Today: AI helps reveal Gödel&rsquo;s hidden mathematical discoveries</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.arxiv.org/list/cs.LG/new">arXiv: cs.LG new submissions (Nov 13, 2026), incl. 2611.15009 and 2611.14697</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/llama-cpp-v1-0-0-sets-api-stability-rules-for-local-ai-tools/">Unite.AI: Llama.cpp v1.0.0 Sets API Stability Rules for Local AI Tools</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">Hugging Face blog: llama.cpp v1.0.0</a></li>
+<li><a target="_blank" rel="noopener" href="https://releases.sh/hugging-face/transformers-releases.md">releases.sh: Hugging Face Transformers releases (v5.23.0)</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation/">TechCrunch: AI agent startup LangChain hits $3B valuation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.investing.com/news/stock-market-news/ai-risks-top-financial-stability-concerns-fed-reports-93CH-5026543">Investing.com: AI risks top financial stability concerns, Fed reports</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Machines released Inkling 2 Mini | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Thinking Machines released Inkling 2 Mini</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Sunday, November 22, 2026 · 10 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 7 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Feature Selection (Filter, Wrapper, Embedded) · <strong>LLM:</strong> In-Context Learning (Few-Shot Prompting) · <strong>Deep Learning:</strong> Weight Sharing and Looped Layers</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Thinking Machines released Inkling 2 Mini,</strong> an open-weights model that runs its middle layers three times per token. Artificial Analysis says it matches Qwen3.8 27B at about one-sixth the cost per task.</li>
+<li><strong>ChatGPT failed up to 75% of requests for about 3.5 hours on Saturday,</strong> after database maintenance took down both read replicas behind OpenAI&rsquo;s login and auth service.</li>
+<li><strong>Signal now blocks AI assistants from reading its screen</strong> on iOS 27 and Android, and says screenshot blocking &ldquo;is not a complete solution.&rdquo;</li>
+<li><strong>Amazon is reported to be close to buying Decart,</strong> an AI video and chip-optimization startup, for up to about $7.5B.</li>
+<li><strong>An 8B-scale study found that architecture gaps hidden at small scale appear at 1–2T training tokens,</strong> and that high benchmark scores can hide weak in-context skills.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-inkling-2-mini-a-small-open-model-that-reuses-its-own-layers">1. Inkling 2 Mini: a small open model that reuses its own layers</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 20, Thinking Machines Lab (Mira Murati&rsquo;s startup) released Inkling 2 Mini, an open-weights mixture-of-experts model built as a &ldquo;looped&rdquo; transformer.</li>
+<li><strong>Key details:</strong></li>
+<li>26.4B total parameters with 3.4B active per token. Because some layers run three times, the company says each token uses about 5.4B weight activations. The whole model takes about 20 GB.</li>
+<li>It stores 24 layers in four blocks of 6. The first and last blocks run once; the two middle blocks (12 layers) run three times: 6 + 12×3 + 6 = 48 layer applications per token.</li>
+<li>Self-reported scores: 79.2% on SWE-bench Verified and 48.2% on DeepSWE v1.1 (Qwen3.8-27B: 42.2%). It trails Qwen3.8-27B on two instruction-following tests (50.0% on MultiChallenge, 33.4% on ComplexConstraints).</li>
+<li>Independent check: Artificial Analysis gives it 20 on its Intelligence Index, the same as Qwen3.8 27B. It used about 38% more output tokens (≈152K vs ≈110K per task) but cost $0.59 and 9.0 minutes per task vs $3.53 and 38.2 minutes. Artificial Analysis lists an Apache 2.0 license and a 1M-token context.</li>
+<li>Weights are on Hugging Face, with vLLM, Ollama, Unsloth and llama.cpp builds.</li>
+<li><strong>Background:</strong> &ldquo;Active parameters&rdquo; are the weights actually used for one token. In a mixture-of-experts model, a router picks a few experts per token, so most weights sit idle at any moment.</li>
+<li><strong>The catch:</strong> The benchmark table is the company&rsquo;s own. Artificial Analysis&rsquo;s cost figures use Thinking Machines&rsquo; first-party pricing, so other hosts will differ.</li>
+<li><strong>Why it matters for you:</strong> A model with frontier-ish coding scores in about 20 GB is something you can actually run and fine-tune. It also shows that &ldquo;parameter count&rdquo; and &ldquo;compute per token&rdquo; are different numbers (see today&rsquo;s deep learning concept).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://thinkingmachines.ai/news/inkling-2-mini/">Thinking Machines Lab</a>, <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/inkling-2-mini">Artificial Analysis</a></li>
+</ul>
+<h3 id="2-gemini-api-agents-can-now-load-tools-only-when-they-need-them">2. Gemini API agents can now load tools only when they need them</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 19, Google put &ldquo;Tool Retrieval&rdquo; into preview in the Gemini API&rsquo;s Interactions API, for Gemini 3.6 and later, including all Gemini 4 models.</li>
+<li><strong>Key details:</strong></li>
+<li>You mark tools with <code>defer_loading: true</code> and add a <code>tool_search</code> tool. The model sees only each deferred tool&rsquo;s name and description; the full parameter schema is loaded when the model decides to use it.</li>
+<li>It also works with remote MCP servers (a standard way to plug outside tools into an AI model). No separate fee; loaded schemas are billed as normal input tokens for the rest of the conversation.</li>
+<li>PPC Land, reading Google&rsquo;s docs, reports about 26 tokens per deferred tool in early testing. For 100 tools that&rsquo;s about 2,600 tokens per request, or roughly $0.004 at $1.50 per million input tokens.</li>
+<li><strong>The catch:</strong> Google gives no savings or accuracy numbers and tells developers to measure on their own traffic. Per PPC Land, loaded schemas can&rsquo;t be unloaded later in a conversation.</li>
+<li><strong>Why it matters for you:</strong> In agent apps, the tool list itself can eat a big chunk of the context window. Showing the model a short menu and fetching details on demand is the same idea as retrieval in RAG, applied to tools.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/">Google blog</a>, <a target="_blank" rel="noopener" href="https://ppc.land/google-shrinks-idle-tools-in-gemini-agents-to-about-26-tokens-each/">PPC Land</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-architecture-differences-show-up-only-at-real-scale-arxiv261124963">3. Architecture differences show up only at real scale (arXiv:2611.24963)</h3>
+<ul>
+<li><strong>What happened:</strong> Zeyuan Allen-Zhu posted &ldquo;Physics of Language Models: Part 4.2&rdquo; (submitted Nov 12, in arXiv&rsquo;s Nov 20 cs.CL listing), a study of 64 pretraining runs from 1.3B to 8B parameters on 1–2 trillion tokens.</li>
+<li><strong>Key details:</strong></li>
+<li>At &ldquo;academic&rdquo; scale (1.3B parameters, 100B tokens), carefully tuned architectures looked almost the same. At 1–2T tokens, real gaps appeared.</li>
+<li>Adding &ldquo;Canon layers,&rdquo; which mix each token with its close neighbors, saved about 30% of pretraining tokens for the same MMLU score at 8B. If a model needed 1T tokens before, that&rsquo;s roughly 700B with Canon.</li>
+<li>Linear-attention models that matched Transformers on benchmarks still couldn&rsquo;t reliably pull a fact out of a short 500-token context. No model, of any type, reliably beat random guessing on a simple two-step (&ldquo;two-hop&rdquo;) question.</li>
+<li>One 8B run cost roughly $100K.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Benchmarks like MMLU mostly test stored knowledge, so they can miss whether a model can <em>use</em> information in its prompt.</li>
+<li>Tiny synthetic tasks (under 100M parameters) predicted which architectures would win at 8B, at a fraction of the cost.</li>
+<li>The author&rsquo;s practical advice: put examples of in-context reasoning into pretraining data early, not only during later fine-tuning.</li>
+<li><strong>The catch:</strong> Single author; results, recipes and code have been public on GitHub since Dec 2025, so parts of this aren&rsquo;t brand new.</li>
+<li><strong>Why it matters for you:</strong> A great lesson in evaluation: a single headline score can hide a skill the model doesn&rsquo;t have. Test the specific ability you care about.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.24963">arXiv</a></li>
+</ul>
+<h3 id="4-llms-know-a-question-is-unstudied-but-rarely-say-so-arxiv261123546">4. LLMs know a question is unstudied but rarely say so (arXiv:2611.23546)</h3>
+<ul>
+<li><strong>What happened:</strong> In a cs.CL paper submitted Nov 17, Guy Zyskind tested whether AI models tell you when a research question is still open.</li>
+<li><strong>Key details:</strong></li>
+<li>On 40 questions taken from newly accepted papers, GPT-6 Astra correctly judged 98% as unstudied when asked directly, but said so plainly in only 8% of its ordinary answers.</li>
+<li>Across six frontier systems (22 models in all), the paper reports gaps of 30 to 90 percentage points between what a model &ldquo;knows&rdquo; and what it reports.</li>
+<li>Given the papers that answer a question, models spotted already-studied questions 88–100% of the time. A corrected prompting procedure raised Astra&rsquo;s clear reporting from 8% to 95%.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Ask the same question two ways: &ldquo;Has this been studied?&rdquo; versus a normal &ldquo;Tell me about X.&rdquo;</li>
+<li>The difference shows the model often makes new ideas sound like settled literature, which can mislead you about novelty.</li>
+<li><strong>The catch:</strong> 40 questions is a small set, and a single-author preprint.</li>
+<li><strong>Why it matters for you:</strong> If you use an LLM for a literature review, ask explicitly &ldquo;is this an open question?&rdquo; and check the citations yourself.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.23546">arXiv</a></li>
+</ul>
+<p><strong>Also noted:</strong> A study of 2.5 million full-text papers in five fields (2015–2025) finds that, apart from word-frequency shifts, most pre-2023 trends in science simply continued after ChatGPT (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.22975">arXiv:2611.22975</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="5-chatgpts-saturday-outage-traced-to-two-database-replicas">5. ChatGPT&rsquo;s Saturday outage traced to two database replicas</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 21, from 1:48 to 5:21 PT (about 3.5 hours), ChatGPT and the API had elevated errors, peaking at a 75% failure rate for both free and paid ChatGPT users. OpenAI has published a write-up.</li>
+<li><strong>Key details:</strong></li>
+<li>Scheduled maintenance on a Postgres database service made <em>both</em> of its read replicas fail at once. That service backs OpenAI&rsquo;s &ldquo;Primary API,&rdquo; which handles user and service-to-service authentication, so many requests failed.</li>
+<li>Attempts to revive the replicas or bring replacements up in other regions failed. The fix was bringing two new replicas online in the same region with the database provider.</li>
+<li>Follow-ups: a pause on similar maintenance, a pre-maintenance review, spare standby capacity, work on replica lag (which grew &ldquo;unboundedly&rdquo;), and a redundancy review of the whole stack. OpenAI wrote, &ldquo;we came up short here.&rdquo;</li>
+<li><strong>Background:</strong> A <em>read replica</em> is a copy of a database that serves read queries so the main (primary) copy isn&rsquo;t overloaded. If the system can&rsquo;t run without the replicas, they&rsquo;re no longer optional backups.</li>
+<li><strong>Why it matters for you:</strong> ML systems fail at the plumbing more often than at the model. Knowing basic database ideas (replicas, failover, lag) is part of shipping anything real.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://status.openai.com/incidents/01JMYB602A6H2E04Y1497J434X/write-up">OpenAI status</a></li>
+</ul>
+<h3 id="6-signal-blocks-ai-assistants-from-reading-your-chats">6. Signal blocks AI assistants from reading your chats</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 20, Signal President Meredith Whittaker announced changes that stop on-device AI assistants such as Apple&rsquo;s Siri and Google&rsquo;s Gemini from reading Signal&rsquo;s screen.</li>
+<li><strong>Key details:</strong></li>
+<li>iOS 27: a new &ldquo;Block Siri AI&rdquo; setting blocks Siri AI from Signal content, blocks screenshots and hides chats in the app switcher. You can pause it for 10 minutes to take a screenshot.</li>
+<li>Android: Signal turns on its existing Screen security when it detects an AI assistant reading the screen, on Android versions where that detection is reliable. On macOS, Signal suggests adding it to Siri&rsquo;s Excluded Apps list.</li>
+<li>Signal admits gaps: an agent with file access could still read data already stored on the device. It&rsquo;s asking Apple, Google and Microsoft for an official opt-out for AI access.</li>
+<li><strong>Why it matters for you:</strong> AI agents that &ldquo;see&rdquo; your screen collect data that end-to-end encryption was meant to protect. Expect more apps to set rules on what agents may read, which affects anyone building agent tools.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://cyberinsider.com/signal-blocks-screenshots-ios-27-android-ai-assistants/">CyberInsider</a></li>
+</ul>
+<h3 id="7-amazon-reported-close-to-a-75b-deal-for-decart">7. Amazon reported close to a $7.5B deal for Decart</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 21, the Financial Times reported Amazon is nearing a purchase of Decart, an Israeli AI startup about three years old, for up to about $7.5B, following Israeli outlet Calcalist&rsquo;s report on Nov 18.</li>
+<li><strong>Key details:</strong></li>
+<li>Reported terms: more than $7B in cash, stock and deferred payments, rising to nearly $7.5B if Decart hits targets.</li>
+<li>Decart was valued at $4B in May after a $300M round, so $7B is about 1.75x that. It makes the real-time video model Lucy and the world model Oasis, and tech that helps AI run efficiently across different chips.</li>
+<li>Globes expects an announcement around AWS re:Invent (starts Nov 30).</li>
+<li><strong>The catch:</strong> Nothing is signed or confirmed; neither company has commented. Terms come from anonymous sources.</li>
+<li><strong>Why it matters for you:</strong> Big tech is paying billions for teams that make models cheaper to run on their own chips. Inference efficiency is a valuable skill, not just a research topic.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://fourweekmba.com/ai-amazon-nears-7b-decart-deal-1-75x-its-may-valuation/">FourWeekMBA</a>, <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/amazon-in-talks-to-acquire-decart-for-around-7-billion-e3e3c9e2">Let&rsquo;s Data Science</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-feature-selection-filter-wrapper-embedded">Machine Learning: Feature Selection (Filter, Wrapper, Embedded)</h3>
+<p><strong>In one sentence:</strong> Feature selection means choosing a subset of your input columns to train on, dropping ones that add noise, cost or risk without helping predictions.</p>
+<p><strong>Intuition:</strong> Packing for a trip: you don&rsquo;t bring everything you own. You keep what you&rsquo;ll actually use, because extra luggage slows you down.</p>
+<p><strong>Formula / Tiny example:</strong> Three families:
+- <em>Filter</em>: score each feature alone (correlation, mutual information) and keep the top k. If |correlation| with the target is 0.62, 0.05 and 0.41 for features A, B, C, keeping k = 2 gives <strong>A and C</strong>.
+- <em>Wrapper</em>: try subsets with a model. Checking every subset of 20 features means 2²⁰ = <strong>1,048,576</strong> models; forward selection of 5 features needs only 20 + 19 + 18 + 17 + 16 = <strong>90</strong>.
+- <em>Embedded</em>: the model selects while training, e.g. L1 (Lasso) pushes useless weights to exactly zero.</p>
+<pre><code class="language-python">from sklearn.pipeline import make_pipeline
+from sklearn.feature_selection import SelectKBest, mutual_info_classif
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+pipe = make_pipeline(SelectKBest(mutual_info_classif, k=10), LogisticRegression(max_iter=1000))
+print(cross_val_score(pipe, X, y, cv=5).mean())   # selection happens inside each fold
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Wide datasets (genomics, text counts, sensor logs), cutting the cost of collecting features, and making models easier to explain.</p>
+<p><strong>Common pitfall(s):</strong> Selecting features on the full dataset <em>before</em> cross-validation leaks test information and inflates scores; put selection inside the pipeline as above. And a feature that&rsquo;s weak alone can be strong in combination, which filter methods miss.</p>
+<p><strong>In today&rsquo;s news:</strong> Gemini&rsquo;s Tool Retrieval (story 2) applies a similar idea to prompts: give the model only the tool details it needs instead of everything.</p>
+<h3 id="llms-in-context-learning-few-shot-prompting">LLMs: In-Context Learning (Few-Shot Prompting)</h3>
+<p><strong>In one sentence:</strong> In-context learning is when an LLM picks up a task from examples placed in the prompt, with no change to its weights.</p>
+<p><strong>Intuition:</strong> Showing a new coworker three filled-in forms before handing them a blank one. They learn the pattern from the examples, not from a training course.</p>
+<p><strong>Formula / Tiny example:</strong> A sentiment prompt with examples:</p>
+<pre><code class="language-python">prompt = &quot;&quot;&quot;Review: &quot;Battery died in a day.&quot; -&gt; negative
+Review: &quot;Fast shipping, works great.&quot; -&gt; positive
+Review: &quot;Screen is fine, speakers are awful.&quot; -&gt; negative
+Review: &quot;Exactly what I needed.&quot; -&gt;&quot;&quot;&quot;
+# The model should continue with &quot; positive&quot;
+</code></pre>
+<p>Examples cost tokens on every call. Four examples of 60 tokens = 240 extra tokens; at 1,000 requests a day that&rsquo;s 240,000 tokens, or $0.36/day at $1.50 per million input tokens. &ldquo;Zero-shot&rdquo; means no examples; &ldquo;few-shot&rdquo; means a handful.</p>
+<p><strong>When it&rsquo;s used:</strong> Quick classifiers and extractors without fine-tuning, setting an output format, and teaching an agent a tool&rsquo;s style of use.</p>
+<p><strong>Common pitfall(s):</strong> Results can swing with example order and label balance (if most examples say &ldquo;negative,&rdquo; the model leans negative). And using your test items as examples makes your evaluation meaningless.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 3 found some models with strong benchmark scores still couldn&rsquo;t reliably use facts from a 500-token prompt, and advises putting in-context examples into pretraining early.</p>
+<h3 id="deep-learning-weight-sharing-and-looped-layers">Deep Learning: Weight Sharing and Looped Layers</h3>
+<p><strong>In one sentence:</strong> Weight sharing means using the same set of weights in more than one place in a network, so the model gets more computation without more parameters.</p>
+<p><strong>Intuition:</strong> Re-reading a hard paragraph three times. It&rsquo;s the same &ldquo;reader&rdquo; each time, but each pass builds on what you understood the last time.</p>
+<p><strong>Formula / Tiny example:</strong> A fully connected layer with width 1,000 has 1,000 × 1,000 = <strong>1,000,000</strong> weights (ignoring biases). Four separate layers = 4,000,000 weights. One layer looped 4 times = <strong>1,000,000</strong> weights, but the same compute as four layers.</p>
+<pre><code class="language-python">import torch, torch.nn as nn
+class Looped(nn.Module):
+    def __init__(self, d, loops=3):
+        super().__init__()
+        self.block, self.loops = nn.Linear(d, d), loops
+    def forward(self, x):
+        for _ in range(self.loops):
+            x = x + torch.relu(self.block(x))   # same weights every pass
+        return x
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> CNNs share one small filter across every image position; RNNs reuse the same weights at every time step; ALBERT and Universal Transformers share layers; and now looped LLMs like Inkling 2 Mini.</p>
+<p><strong>Common pitfall(s):</strong> Fewer parameters doesn&rsquo;t mean faster: compute and activation memory still grow with the number of loops. Gradients from every pass add up on the shared weights, which can make training less stable, so careful initialization or gating helps.</p>
+<p><strong>In today&rsquo;s news:</strong> Inkling 2 Mini (story 1) stores 24 layers but applies 48 per token by looping its middle 12 three times, behind a learned gate that starts closed.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://thinkingmachines.ai/news/inkling-2-mini/">Thinking Machines Lab: Introducing Inkling 2 Mini</a></li>
+<li><a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/inkling-2-mini">Artificial Analysis: Thinking Machines has released Inkling 2 Mini, an open weights looped transformer</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/">Google: Introducing Tool Retrieval in the Gemini API</a></li>
+<li><a target="_blank" rel="noopener" href="https://ppc.land/google-shrinks-idle-tools-in-gemini-agents-to-about-26-tokens-each/">PPC Land: Google shrinks idle tools in Gemini agents to about 26 tokens each</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.24963">arXiv: Physics of Language Models: Part 4.2, Canon Layers at Scale</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.23546">arXiv: Language Models Make New Research Sound Old</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.22975">arXiv: Large Language Models Have Not Yet Transformed Science</a></li>
+<li><a target="_blank" rel="noopener" href="https://status.openai.com/incidents/01JMYB602A6H2E04Y1497J434X/write-up">OpenAI status: Elevated errors on API and ChatGPT (write-up)</a></li>
+<li><a target="_blank" rel="noopener" href="https://cyberinsider.com/signal-blocks-screenshots-ios-27-android-ai-assistants/">CyberInsider: Signal blocks screenshots to keep Siri and Gemini out of private chats</a></li>
+<li><a target="_blank" rel="noopener" href="https://fourweekmba.com/ai-amazon-nears-7b-decart-deal-1-75x-its-may-valuation/">FourWeekMBA: Amazon nears $7B Decart deal, 1.75x its May valuation</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/amazon-in-talks-to-acquire-decart-for-around-7-billion-e3e3c9e2">Let&rsquo;s Data Science: Amazon in talks to acquire Decart for around $7 billion</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

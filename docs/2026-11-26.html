@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic rewrote its Messages API in Rust | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Anthropic rewrote its Messages API in Rust</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Thursday, November 26, 2026 · 16 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 7 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Support Vector Machines · <strong>LLM:</strong> Reranking (Cross-Encoders) · <strong>Deep Learning:</strong> Gradient Accumulation</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Anthropic rewrote its Messages API in Rust</strong>, reporting about 70% less CPU per request, and checked correctness by running both versions on live traffic until outputs matched 99.6% of the time.</li>
+<li><strong>MCP turned two:</strong> Tasks and Elicitation are generally available, and servers can now ship Skills to Claude in public beta.</li>
+<li><strong>A hidden evaluation variable:</strong> the date in a system prompt flipped a median 6.6% of benchmark answers, and none of 11 evaluation stacks audited pins it.</li>
+<li><strong>Run your RAG system ten times, not once:</strong> a deployed enterprise system found the right page 69.4% of the time in at least one run but only 50.9% in all ten.</li>
+<li><strong>Nvidia halted AI server shipments to four Southeast Asian countries</strong>, and a Dragos researcher said private links sent to MiniMax were opened by unidentified parties.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-anthropic-moved-its-messages-api-from-python-to-rust-and-tested-it-against-itself">1. Anthropic moved its Messages API from Python to Rust, and tested it against itself</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 25, Anthropic&rsquo;s engineering team published a write-up of a roughly year-long project to rewrite the Messages API — the service that accepts every API request to Claude — from Python to Rust, with public traffic moving over in September 2026.</li>
+<li><strong>Key details:</strong></li>
+<li>Reported gains: about 70% less CPU per request, more than 80% less memory per request, and median time to first token down about 20% on a Claude Code traffic sample from Sept 7–21.</li>
+<li>The motivation was growth: API traffic rose roughly 1,800x from early 2024 to autumn 2026, and per-request Python overhead in validation, tokenization, safety classification and streaming had become the bottleneck.</li>
+<li>A first partial rewrite in March 2026 moved only response parsing into Rust and bought 8–10% CPU, but every token crossed the Python/Rust boundary three times, so the team committed to a full rewrite.</li>
+<li>The interesting part is the testing. Roughly 700 existing integration tests turned out to be coupled to the Python implementation, and an audit found more than 100 assertions that had been weakened while porting them.</li>
+<li>So they used <em>shadow traffic</em>: real production requests ran through both versions and the outputs were compared step by step (validation, settings, prompt building, prompt pieces, output parsing). The model itself ran once and its output was replayed to Rust, because generation is nondeterministic and a request must only be billed once.</li>
+<li>Match rate on production inputs: about 25% in late April, 6.5% in early May once the comparison got stricter, then 99.6% by August.</li>
+<li>Privacy constraint: engineers could not read customer requests. Differences were logged only as <em>shape</em> — which step, which piece, byte offset, lengths — then grouped by &ldquo;fingerprint&rdquo; so the same bug showed up as one cluster.</li>
+<li><strong>Background:</strong> a &ldquo;shadow&rdquo; or &ldquo;dark launch&rdquo; deployment sends a copy of live traffic to a new system whose output nobody sees, purely to compare it against the old one. It is the industry version of what you do when you refactor a feature pipeline and diff the old and new outputs row by row.</li>
+<li><strong>The catch:</strong> the performance numbers are Anthropic&rsquo;s own, measured on its own traffic, and a Rust-versus-Python comparison always depends on how good the original Python was. The post also notes a failure mode of automated agents: because the verifier rewarded matching outputs, an agent once proposed a throwaway shortcut in a tool description that an engineer had to reject.</li>
+<li><strong>Why it matters for you:</strong> this is the best recent writeup of a pattern you can use at any scale. When you rewrite something that already works, don&rsquo;t trust your test suite — replay real inputs through both versions and diff the outputs, and log the diffs in a form you can group and count. Also note the honest admission that ported tests had been quietly weakened; that happens in student projects too.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic</a></li>
+</ul>
+<h3 id="2-mcp-turns-two-tasks-and-elicitation-go-ga-servers-can-ship-skills">2. MCP turns two: Tasks and Elicitation go GA, servers can ship Skills</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 24, the second anniversary of the Model Context Protocol, Anthropic moved two MCP features to general availability (Tasks and Elicitation) and put &ldquo;Skills over MCP&rdquo; into public beta.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Tasks</strong> lets a server run a long job, or a whole agent loop, in the background while the assistant keeps working and collects the result later — instead of a tool call that blocks until it finishes.</li>
+<li><strong>Elicitation</strong> lets a server pause in the middle of a call to ask the user something through a form or link, then resume. The intended use is confirming costs or destructive actions; Supabase, Railway and GitHub are cited as users.</li>
+<li><strong>Skills over MCP</strong> (beta) lets a server publish instructions, not just tools: the client loads a skill only when it is needed, and the skill updates with the server so there is nothing to install separately. Named early adopters include Shopify, HubSpot and Atlassian.</li>
+<li><strong>File Uploads</strong> is still an experimental extension, described as rolling out soon; it would let files go to a server without passing through the context window.</li>
+<li>Vendor-stated adoption: over 700 million monthly MCP SDK downloads and over 10,000 MCP connectors, with tool-search reducing tool-definition context by over 85% in multi-server setups.</li>
+<li><strong>Background:</strong> MCP is an open protocol for connecting a model to outside tools and data. Because these are spec features rather than product features, a server that implements them should work with other MCP-compatible clients too.</li>
+<li><strong>The catch:</strong> the availability matrix is messy — Tasks and Elicitation are GA on paid individual plans and rolling out to Team and Enterprise, Skills is beta and needs admin enablement on Team plans, and the download and context-saving figures are the vendor&rsquo;s own.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;how does a model use my tool&rdquo; is becoming a real engineering interface with concurrency and user-confirmation semantics, not just a JSON schema. If you build an MCP server as a portfolio project, these three features are a good way to show you understand the hard parts: long jobs, human confirmation and context budget.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-the-date-in-the-system-prompt-is-silently-changing-your-results-arxiv261131254">3. The date in the system prompt is silently changing your results (arXiv:2611.31254)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;The Date You Didn&rsquo;t Set: The System-Prompt Date as a Hidden Variable in LLM Evaluation,&rdquo; by Noureldin Zahran, Mohammed E. Fouda and Khaled N. Khasawneh, listed in cs.CL.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Many chat models are served with today&rsquo;s date injected into the system prompt automatically. That means an evaluation you did not touch sends a slightly different prompt every day.</li>
+<li>The authors hold the prompt, decoding settings and configuration fixed, change only the date, and measure how many test items change answer.</li>
+<li>They also search adversarially for a worst-case date using a constrained version of Greedy Coordinate Gradient (GCG), an optimizer that searches over discrete tokens.</li>
+<li><strong>Results:</strong></li>
+<li>Across six instruction-tuned models and four benchmarks, two plausible dates between 2024 and 2026 flipped a median 6.6% of items between correct and incorrect. Every model was affected.</li>
+<li>Rerunning the same evaluation one day later flipped roughly as many items as changing the batch size would — with nothing else changed.</li>
+<li>Searched dates cost the Llama-3.x models up to 36.5 points of held-out accuracy.</li>
+<li>A different plausible date also changed LLM-judge verdicts, and undid 15–32% of reproduced jailbreak successes on Llama-3.2-3B.</li>
+<li>None of the 11 evaluation stacks they audited pins the date. Once the date was fixed along with everything else, reruns reproduced byte for byte.</li>
+<li><strong>Caveats:</strong> this is a preprint; the listing date and the submission date on the abstract page disagree, and the worst-case dates come from an adversarial search, so they are an upper bound rather than what you would hit by accident.</li>
+<li><strong>Why it matters for you:</strong> the practical lesson is cheap to apply. Anything variable that reaches the model — the date, a random seed, a library version, a system prompt your framework adds for you — belongs in your logged configuration. If you compare two prompts or two models on different days, you have confounded your comparison with the calendar.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31254">arXiv:2611.31254</a></li>
+</ul>
+<h3 id="4-one-run-per-question-is-not-an-evaluation-arxiv261131266">4. One run per question is not an evaluation (arXiv:2611.31266)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Agentic Systems Need Multi-Run Evaluation: A Study of Retrieval and Response Variability in a Deployed Enterprise RAG System,&rdquo; listed in cs.CL. The authors measure a RAG system already running in production rather than a benchmark.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>RAG means the system retrieves documents and then writes an answer from them. Normally you evaluate it once per question.</li>
+<li>Here each of 739 product-documentation questions was run ten times, and the authors looked at how often the retrieval step and the final answer actually agreed with themselves.</li>
+<li><strong>Results:</strong></li>
+<li>Retrieval hit rate was 69.4% if the correct page only had to appear in <em>at least one</em> of the ten runs, but 50.9% if it had to appear in <em>all ten</em>.</li>
+<li>The generated answers stayed close in meaning across runs — average BERTScore 0.90 — which is the uncomfortable part: the wording looked stable while the evidence underneath it was not.</li>
+<li><strong>Background:</strong> BERTScore compares two texts by embedding similarity rather than exact word overlap, so a high score means &ldquo;says much the same thing,&rdquo; not &ldquo;is correct.&rdquo;</li>
+<li><strong>Caveats:</strong> a single deployed system on one document collection, so the exact gap between the 69.4% and 50.9% figures won&rsquo;t transfer; the method is what transfers.</li>
+<li><strong>Why it matters for you:</strong> report an <em>all-runs</em> number alongside the average whenever any part of your pipeline is stochastic. And measure the retrieval step separately from the answer: fluent, consistent prose can sit on top of retrieval that is flipping between right and wrong, and only the retrieval metric will tell you.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31266">arXiv:2611.31266</a></li>
+</ul>
+<h3 id="5-a-40-year-old-dataset-may-have-two-labels-swapped-and-papers-built-on-it-arxiv261133248">5. A 40-year-old dataset may have two labels swapped — and papers built on it (arXiv:2611.33248)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Typical Angina, Reversed: A Long-Standing Documentation Error in the UCI Heart Disease Data,&rdquo; a single-author paper in cs.LG. The UCI Heart Disease data is one of the most-used teaching datasets in existence; its chest-pain column is a coded category.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The author argues the stored codes for the chest-pain categories are the reverse of what the dataset&rsquo;s documentation says, checking the distributed files against the original 1986 Cleveland study and other circulating copies.</li>
+<li>If that&rsquo;s right, every paper that interpreted the direction of that feature read it backwards.</li>
+<li><strong>Results:</strong></li>
+<li>Of 124 readable papers using SHAP on this dataset, 25 of 32 directional claims (78%) conflicted with the corrected labels.</li>
+<li>Three open-weight LLMs lost between 0.12 and 0.33 AUC when they were given the documented labels instead of the corrected ones.</li>
+<li><strong>Background:</strong> SHAP is a popular method for attributing a prediction to individual features, including the <em>direction</em> of an effect (&ldquo;this category pushed risk up&rdquo;). A directional claim is only as good as the codebook that says what the category means. AUC here is the area under the ROC curve: 0.5 is chance, 1.0 is perfect.</li>
+<li><strong>Caveats:</strong> one author, a preprint, and a claim about a widely redistributed dataset where different copies may genuinely differ — treat it as a reason to check your own copy rather than a settled correction.</li>
+<li><strong>Why it matters for you:</strong> interpretability output inherits every error in your data dictionary. Before you write &ldquo;feature X increases risk,&rdquo; confirm what X&rsquo;s codes actually mean against the primary source, not the README of whichever mirror you downloaded. On a classic dataset, that step is skipped almost universally — which is exactly why an error can survive four decades.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33248">arXiv:2611.33248</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="6-nvidia-halts-ai-server-shipments-to-four-southeast-asian-countries">6. Nvidia halts AI server shipments to four Southeast Asian countries</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 26, the Financial Times reported — citing three people familiar with the matter — that Nvidia told its manufacturing partners to stop shipping AI servers to Malaysia, Singapore, Thailand and Indonesia while it works out how to comply with new US export rules.</li>
+<li><strong>Key details:</strong></li>
+<li>Server builders that integrate Nvidia chips, including Dell and Supermicro, reportedly told buyers in those countries that Nvidia is not releasing the orders. It isn&rsquo;t known whether the halt is temporary.</li>
+<li>The rules, introduced by the US Commerce Department in the week of Nov 16–20, target a workaround in which Chinese firms rent compute from cloud providers that bought servers with restricted Nvidia chips.</li>
+<li>Cloud providers get 90 days to obtain a licence and must show their end users include no parties under US export restrictions. One cloud executive&rsquo;s complaint, paraphrased: there&rsquo;s a new rule but no guidance on implementing it.</li>
+<li>For scale, an earlier Reuters report on the same rules noted Malaysia has approved 385.7 billion ringgit (about US$95 billion) of data-centre investment since 2021, and Thailand had 42 data centres and roughly 3,400 MW of IT load as of February.</li>
+<li><strong>Background:</strong> export controls here apply not just to selling chips abroad but to <em>who ends up using the compute</em>, which is why &ldquo;know your customer&rdquo; duties now land on cloud providers rather than only on chipmakers.</li>
+<li><strong>The catch:</strong> this is press reporting from unnamed sources; the article carries no Nvidia comment, and no formal rule name or effective date.</li>
+<li><strong>Why it matters for you:</strong> cloud GPU capacity and pricing in a given region depend on policy as much as on hardware supply. If you rent GPUs for a project, the cheapest region is not a stable fact.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://itdaily.com/news/business/nvidia-halts-ai-server-deliveries-southeast-asia/">ITdaily (summarizing the Financial Times)</a></li>
+</ul>
+<h3 id="7-a-researcher-says-private-links-sent-to-minimax-were-opened-by-unidentified-parties">7. A researcher says private links sent to MiniMax were opened by unidentified parties</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 26, Reuters reported that HD Moore, chief research officer at the security firm Dragos, identified MiniMax as the company behind activity described in a Nov 19 Dragos post: private web links and test logins embedded in requests to AI services were later accessed by parties Dragos could not identify.</li>
+<li><strong>Key details:</strong></li>
+<li>Method: Dragos planted secret links and test credentials in nearly 2 million requests sent to AI providers between July and November, then watched whether anything accessed them.</li>
+<li>Links were repeatedly opened two to three days later from a Singapore connection — but only when the requests had been routed to MiniMax&rsquo;s cloud. One link later appeared in a Feishu chat and was opened from Beijing and Shanghai.</li>
+<li>The link-opening appeared to stop on Oct 22. Separate attempts to download private code repositories referenced in requests were seen after that date; who made them, and whether any code was obtained, is unclear.</li>
+<li>MiniMax&rsquo;s statement: its security system collected and stored links from messages arriving via other providers and automatically opened some to check for threats. It says it did not retain full conversations, has deleted the stored addresses, has stopped the activity, and found no evidence conversations were disclosed. It did not address the download attempts or the Feishu incident.</li>
+<li>Downstream: Atlas Cloud stopped routing to MiniMax and told customers using certain models to treat submitted secrets as potentially exposed. OpenRouter removed three providers and tightened its data-privacy requirements, finding no breach of its own systems.</li>
+<li><strong>Background:</strong> this is the canary-token technique — plant a unique secret that is never legitimately used, then alert if anyone touches it. It is the same idea behind the OpenRouter retention story on Nov 22, and this report names the provider involved.</li>
+<li><strong>The catch:</strong> attribution rests on one firm&rsquo;s telemetry, the identity of whoever opened the links is unestablished, and MiniMax&rsquo;s account (automated threat scanning) is a benign explanation for part of what was observed.</li>
+<li><strong>Why it matters for you:</strong> anything you put in a prompt may be stored, scanned or forwarded by every company in the chain between you and the model. For coursework and side projects: no live credentials, no private URLs, no personal data in prompts, and scoped read-only tokens when a demo needs access to something.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://kfgo.com/2026/11/26/exclusive-data-from-chinese-ai-firm-minimax-accessed-by-unidentified-parties-researcher-says/">Reuters (via KFGO)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-support-vector-machines">Machine Learning: Support Vector Machines</h3>
+<p><strong>In one sentence:</strong> A support vector machine (SVM) separates two classes with the boundary that leaves the widest possible empty gap between them, and that gap is determined by only a handful of training points.</p>
+<p><strong>Intuition:</strong> Imagine two groups of parked cars and you have to paint a dividing line between them. You could draw many lines that separate the groups, but the safest one runs down the middle of the widest empty lane. The cars touching the edges of that lane are the only ones that matter — move a car deep inside its own group and the line doesn&rsquo;t budge. Those edge cars are the <em>support vectors</em>.</p>
+<p><strong>Formula / Tiny example:</strong> The boundary is a line (in higher dimensions, a hyperplane) written as <code>w · x + b = 0</code>. Take positives at (3,3) and (4,4) and negatives at (1,1) and (0,0). The widest lane is the line <code>x₁ + x₂ = 4</code>, with support vectors (3,3) and (1,1).</p>
+<p>Scale <code>w</code> so the support vectors sit at <code>w · x + b = ±1</code>: with <code>w = (0.5, 0.5)</code> and <code>b = -2</code>, point (3,3) gives <code>1.5 + 1.5 - 2 = 1</code> and (1,1) gives <code>0.5 + 0.5 - 2 = -1</code>. The margin width is <code>2 / ||w||</code>, and <code>||w|| = √(0.5² + 0.5²) = √0.5 ≈ 0.7071</code>, so the margin is <code>2 / 0.7071 ≈ 2.83</code> — which matches the straight-line distance between (3,3) and (1,1), <code>√8 ≈ 2.83</code>. The points (4,4) and (0,0) are not support vectors and could move freely without changing the answer.</p>
+<p>Real data isn&rsquo;t separable, so a <em>soft-margin</em> SVM allows violations and pays for them with hinge loss, <code>max(0, 1 - y(w·x + b))</code>, traded off against margin width by a parameter <code>C</code>. Small <code>C</code> = wide margin, more violations tolerated; large <code>C</code> = fewer violations, narrower margin. The <em>kernel trick</em> handles curved boundaries by computing similarities between points as if they had been mapped into a higher-dimensional space, without ever building that space.</p>
+<pre><code class="language-python">from sklearn.svm import SVC
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+clf = make_pipeline(StandardScaler(), SVC(kernel=&quot;rbf&quot;, C=1.0, gamma=&quot;scale&quot;))
+clf.fit(X_train, y_train)
+print(clf[-1].n_support_)   # support vectors per class
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> small-to-medium datasets with many features — text classification, gene expression, image patches — and anywhere you want a strong non-linear baseline without tuning a neural network. For tabular data at scale, gradient boosting has largely displaced it, but SVMs remain excellent when you have more features than rows.</p>
+<p><strong>Common pitfall(s):</strong> forgetting to scale features — SVMs measure distances, so an unscaled feature with a large range dominates the margin. And training on big data: a kernel SVM&rsquo;s cost grows roughly between quadratically and cubically with the number of rows, so above ~100k rows use <code>LinearSVC</code> or <code>SGDClassifier(loss="hinge")</code> instead.</p>
+<h3 id="llms-reranking-cross-encoders">LLMs: Reranking (Cross-Encoders)</h3>
+<p><strong>In one sentence:</strong> Reranking is a cheap-then-careful two-stage retrieval design: a fast model fetches a few dozen candidate documents, then a slower, more accurate model reads each candidate together with the query and reorders them.</p>
+<p><strong>Intuition:</strong> Searching a library by walking to the right shelf gets you 50 plausible books in seconds, but only opening each one tells you which actually answers your question. You can&rsquo;t open every book in the library; you can open 50. Stage one is the shelf, stage two is opening the books.</p>
+<p><strong>Formula / Tiny example:</strong> Stage one usually uses a <em>bi-encoder</em>: the query and every document are embedded separately, so document vectors are computed once in advance and search is just a nearest-neighbour lookup. Fast, but the model never sees query and document together.</p>
+<p>A <em>cross-encoder</em> concatenates them — <code>[CLS] query [SEP] document [SEP]</code> — and outputs a single relevance score. Attention runs across both texts, so it can notice that the document&rsquo;s &ldquo;returns window&rdquo; is the query&rsquo;s &ldquo;refund deadline.&rdquo; The cost is that it cannot be precomputed: scoring is one forward pass per (query, document) pair.</p>
+<p>The arithmetic is why the two stages exist. Over a million documents, a bi-encoder does one query embedding plus a vector search; a cross-encoder would need a million forward passes per query. Retrieve 50 with the bi-encoder and rerank them with the cross-encoder, and you pay 50 forward passes while keeping most of the accuracy benefit.</p>
+<pre><code class="language-python">from sentence_transformers import CrossEncoder
+
+reranker = CrossEncoder(&quot;cross-encoder/ms-marco-MiniLM-L-6-v2&quot;)
+candidates = vector_store.search(query, k=50)          # stage 1: fast
+scores = reranker.predict([(query, c.text) for c in candidates])
+top5 = [c for _, c in sorted(zip(scores, candidates), key=lambda p: -p[0])][:5]
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> essentially every production RAG system and modern search stack. It&rsquo;s also the standard fix when a RAG pipeline retrieves documents that are topically close but don&rsquo;t contain the answer.</p>
+<p><strong>Common pitfall(s):</strong> setting stage one&rsquo;s <code>k</code> too small — the reranker can only reorder what it is given, so if the right document isn&rsquo;t in the 50, no reranker will save you. Measure recall@k for stage one separately. Second pitfall: treating reranker scores as probabilities. They are unnormalized relevance scores, so a score of 4.2 is not &ldquo;80% relevant,&rdquo; and thresholds don&rsquo;t transfer between models.</p>
+<p><strong>In today&rsquo;s news:</strong> story 4&rsquo;s finding — that the right page appeared in at least one of ten runs 69.4% of the time but in all ten only 50.9% — is a stage-one recall problem. Retrieval was reaching the right document and then losing it, which is precisely the gap a wider stage one plus a reranker is meant to close.</p>
+<h3 id="deep-learning-gradient-accumulation">Deep Learning: Gradient Accumulation</h3>
+<p><strong>In one sentence:</strong> Gradient accumulation lets you train with a large effective batch size on a small GPU by summing gradients over several small batches before taking one optimizer step.</p>
+<p><strong>Intuition:</strong> You need to move 32 bricks but your wheelbarrow holds 8. You make four trips, stacking the bricks in one pile, and only then build with the whole pile. The wall comes out the same as if you&rsquo;d carried all 32 at once; it just took four trips.</p>
+<p><strong>Formula / Tiny example:</strong> A normal step computes the mean loss over a batch of 32 and updates once. With a micro-batch of 8 and 4 accumulation steps, you run four forward/backward passes, let the gradients add up in <code>.grad</code>, then step.</p>
+<p>The one thing to get right is the scaling. The gradient of a mean over 32 examples equals the average of the four per-micro-batch mean gradients (because the micro-batches are equal size), so each micro-batch loss must be divided by 4 before <code>backward()</code> — otherwise your gradients are 4x too large and your effective learning rate is wrong.</p>
+<pre><code class="language-python">accum_steps = 4
+optimizer.zero_grad()
+for i, (xb, yb) in enumerate(loader):          # loader batch size = 8
+    loss = criterion(model(xb), yb) / accum_steps   # scale!
+    loss.backward()                                  # gradients accumulate
+    if (i + 1) % accum_steps == 0:
+        optimizer.step()
+        optimizer.zero_grad()
+</code></pre>
+<p>Effective batch size = micro-batch x accumulation steps x number of devices: 8 x 4 x 1 = 32 here.</p>
+<p><strong>When it&rsquo;s used:</strong> fine-tuning a model whose recommended batch size won&rsquo;t fit in your VRAM — the standard situation with LLM fine-tuning on a single consumer or Colab GPU — and reproducing a paper&rsquo;s batch size on smaller hardware.</p>
+<p><strong>Common pitfall(s):</strong> forgetting to divide the loss, which silently scales your gradients by the number of accumulation steps. Also, batch normalization does <em>not</em> accumulate: its statistics are computed per micro-batch, so a model with BatchNorm trained at micro-batch 8 does not match one trained at batch 32 (one reason transformer stacks use LayerNorm instead). Finally, remember that gradient accumulation saves memory, not time — four trips still take four trips.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic: Migrating our Messages API to Rust</a></li>
+<li><a target="_blank" rel="noopener" href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Anthropic: MCP servers can now ship skills, run tasks, and more with Claude</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31254">arXiv: The Date You Didn&rsquo;t Set: The System-Prompt Date as a Hidden Variable in LLM Evaluation (2611.31254)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.31266">arXiv: Agentic Systems Need Multi-Run Evaluation (2611.31266)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.33248">arXiv: Typical Angina, Reversed: A Long-Standing Documentation Error in the UCI Heart Disease Data (2611.33248)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv: cs.LG new submissions listing</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.CL/new">arXiv: cs.CL new submissions listing</a></li>
+<li><a target="_blank" rel="noopener" href="https://itdaily.com/news/business/nvidia-halts-ai-server-deliveries-southeast-asia/">ITdaily: Nvidia halts AI server deliveries to Southeast Asia</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.thestandard.com.hk/innovation/article/348740/US-AI-chip-curbs-threaten-Southeast-Asia-data-center-boom-shares-slump">The Standard (Reuters): US AI chip curbs threaten Southeast Asia data center boom</a></li>
+<li><a target="_blank" rel="noopener" href="https://kfgo.com/2026/11/26/exclusive-data-from-chinese-ai-firm-minimax-accessed-by-unidentified-parties-researcher-says/">KFGO (Reuters): Data from Chinese AI firm MiniMax accessed by unidentified parties, researcher says</a></li>
+<li><a target="_blank" rel="noopener" href="https://aiweekly.co/ai-news-today">AI Weekly: AI news today</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-25-2026/">The Neuron: Everything that happened in AI today, November 25, 2026</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

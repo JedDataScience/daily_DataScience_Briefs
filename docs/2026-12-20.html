@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google launched Gemini Helium | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Google launched Gemini Helium</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Sunday, December 20, 2026 · 13 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Multiple Comparisons (and the Bonferroni Correction) · <strong>LLM:</strong> Chat Templates and Special Tokens · <strong>Deep Learning:</strong> Gradient Checkpointing (Trading Compute for Memory)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Google launched Gemini Helium,</strong> a fast, cheaper workhorse model ($1.50/$7.50 per million tokens) that scored 55 on Artificial Analysis&rsquo;s index, ahead of the model it replaces (50).</li>
+<li><strong>Meta released Muse Glimmer 1.5,</strong> an Apache 2.0, 30B model built to run agents and coding locally on a single 24 GB graphics card.</li>
+<li><strong>Epoch AI compared the writing of 131 models</strong> and found Kimi K3 and GLM-5.3 write most like Claude Fable 5. That&rsquo;s a possible sign of distillation, but not proof.</li>
+<li><strong>Anthropic said its next Opus model will refuse LLM pretraining research</strong> (data, tokenizers, architectures, optimizers, scaling), while its internal models keep full access.</li>
+<li><strong>Attackers posted fake &ldquo;fixes&rdquo; on GitHub issues</strong> for Codex, Claude Code and 43 other repos, telling users to paste a PowerShell command that installs malware.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-googles-gemini-helium-faster-and-smarter-at-the-same-price-as-the-model-it-replaces">1. Google&rsquo;s Gemini Helium: faster and smarter at the same price as the model it replaces</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 18, Google DeepMind released Gemini Helium, a small, fast multimodal model that replaces Gemini 4 Hydrogen as its high-volume &ldquo;workhorse&rdquo; tier.</li>
+<li><strong>Key details:</strong></li>
+<li>Price stays at $1.50 per million input tokens and $7.50 per million output tokens. Cached prompts (4,096+ tokens) cost $0.075 per million, a 95% discount. There&rsquo;s also a free API tier.</li>
+<li>Speed: 251 output tokens per second versus about 188 for Hydrogen, roughly 34% faster. The context window is about 1M tokens, and it accepts text, images, audio, video and PDFs.</li>
+<li>Independent result: on Artificial Analysis&rsquo;s Intelligence Index, Helium (at its highest thinking setting) scores 55, versus 50 for Hydrogen, 54 for GPT-6.2 Sol and 52 for Claude Sonnet 5.5.</li>
+<li>Google&rsquo;s self-reported results: 64.7% on HLE-Diamond (Hydrogen: 58.8%), and prompt-injection success falling from 3.7% to 1.3%. It still trails Sonnet 5.5 on Terminal-Bench (60.0% vs 63.9%).</li>
+<li><strong>Background:</strong> <em>Thinking tiers</em> (minimal to xhigh) set how many hidden reasoning tokens the model may use before answering. Those tokens are billed as output.</li>
+<li><strong>The catch:</strong> At xhigh it&rsquo;s wordy. Artificial Analysis measured about $3.80 per task, versus $1.14 for GPT-6.2 Sol, which scored nearly the same. Some API defaults changed too (for example, <code>temperature</code> and <code>top_p</code> are now ignored), so old code may behave differently.</li>
+<li><strong>Why it matters for you:</strong> Price per token isn&rsquo;t the whole bill. When you compare models for a project, measure cost per finished task at the settings you&rsquo;ll actually use.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://venturebeat.com/ai/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second">VentureBeat</a> · <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/models/gemini-helium">Artificial Analysis</a></li>
+</ul>
+<h3 id="2-metas-muse-glimmer-15-runs-a-capable-coding-agent-on-one-gaming-gpu">2. Meta&rsquo;s Muse Glimmer 1.5 runs a capable coding agent on one gaming GPU</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 18, Meta released Muse Glimmer 1.5, an open-weight 30B dense multimodal model under the Apache 2.0 license, aimed at agents and coding on a single consumer GPU.</li>
+<li><strong>Key details:</strong></li>
+<li>Quantized to 4 bits, the weights plus a 1M-token KV cache fit in about 22 GiB. A 24 GiB card handles 512K tokens of context, or 1M if the vision encoder is moved to the CPU.</li>
+<li>Meta&rsquo;s reported jumps over version 1.0 are large: DeepSWE v1.1 74.1 versus 4.4, and Terminal-Bench 4.1 (Artificial Analysis&rsquo;s version) 34.9 versus 0.5. It scores 34 on Artificial Analysis&rsquo;s Intelligence Index.</li>
+<li>New in 1.5: image and video input, and adjustable reasoning effort from low to xhigh.</li>
+<li><strong>Background:</strong> <em>Dense</em> means every parameter is used for every token, unlike Mixture-of-Experts models. <em>Apache 2.0</em> is a permissive license that allows commercial use and modification.</li>
+<li><strong>The catch:</strong> The benchmark gains are Meta&rsquo;s own numbers. In 16-bit precision the model needs about 56 GiB, so the 24 GB claim depends on 4-bit quantization.</li>
+<li><strong>Why it matters for you:</strong> A strong agent model you can run offline on one GPU is useful for private data or a class project with no API budget.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta AI blog</a> · <a target="_blank" rel="noopener" href="https://www.notebookcheck.net/Meta-Muse-Glimmer-runs-offline-on-one-GPU-but-needs-24-GB-VRAM.1365512.0.html">Notebookcheck</a></li>
+</ul>
+<p><strong>Also noted:</strong> NVIDIA released <a target="_blank" rel="noopener" href="https://mlq.ai/news/nvidia-releases-open-nemotron-cascade-3-a-3b-active-coding-agent-model/">Nemotron-Labs Cascade-3</a>, an open 30B coding-agent model with 3B active parameters that runs on one GPU (75.7 on SWE Verified, self-reported). Prime Intellect published <a target="_blank" rel="noopener" href="https://huggingface.co/PrimeIntellect/INTELLECT-4">INTELLECT-4</a>, an MIT-licensed 284B model (13B active) post-trained from DeepSeek-V4-Flash-Base to work by writing Python in a persistent kernel.</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-which-ai-models-learned-from-which-epoch-ai-compares-the-writing-of-131-models">3. Which AI models learned from which? Epoch AI compares the writing of 131 models</h3>
+<ul>
+<li><strong>What it is:</strong> a Dec 18 Epoch AI study by Samuel Prieto and Vanessa Bates Ramirez that looks for signs of <em>distillation</em>, meaning one lab training its model on another lab&rsquo;s outputs.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>They collected each model&rsquo;s outputs in four areas (legal, science, fiction and Python) and trained a small language model on each set.</li>
+<li>Each small model was then tested on how well it predicts <em>other</em> models&rsquo; text. If a model trained on A&rsquo;s writing predicts B&rsquo;s writing well, A and B write alike. Scores were adjusted for how predictable each model&rsquo;s text is in general.</li>
+<li>Release dates were used to guess the direction of influence.</li>
+<li><strong>Key results:</strong> Kimi K3 (Moonshot AI) and GLM-5.3 (Z.ai) were closest to Claude Fable 5 in all four areas. MiniMax M3.1 Flash resembled OpenAI&rsquo;s GPT-5.6, and ByteDance models mostly resembled each other. Most US frontier models were closest to their own predecessors.</li>
+<li><strong>The catch:</strong> The authors say plainly that similar writing doesn&rsquo;t prove one model was trained on another, or that capabilities were copied.</li>
+<li><strong>Why it matters for you:</strong> It&rsquo;s a clever measurement trick: when you can&rsquo;t see training data, you can still compare models by how well one predicts the other&rsquo;s outputs. Today&rsquo;s ML concept covers a related trap: run enough comparisons and some will look striking by chance.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://epoch.ai/publications/evidence-of-distillation">Epoch AI</a></li>
+</ul>
+<h3 id="4-tinkerbench-can-an-ai-agent-fine-tune-a-small-model-for-you">4. TinkerBench: can an AI agent fine-tune a small model for you?</h3>
+<ul>
+<li><strong>What it is:</strong> a benchmark released by Thinking Machines Lab on Dec 18 that gives an agent a task, raw data and a $250 training budget, then scores the small model it produces.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The agent has to do the whole job with no internet: pick a base model, turn raw data into training examples, build its own evaluation, train, and submit a checkpoint.</li>
+<li>The 20 tasks include classification, information extraction, forecasting and support agents. The result is scored on a hidden test set for both quality and running cost, on a 0–100 scale.</li>
+<li><strong>Key results:</strong> GPT-6.3 Astra leads with 31.4, then Claude Fable 5.2 (28.7) and Claude Opus 5.5 (26.9). The fine-tuned small models cost 10–218x less to run than a frontier model, and the higher-scoring agents spent more time building data and evaluations.</li>
+<li><strong>The catch:</strong> Scores average only 3 runs per task, each agent used a different coding harness, and only 10 of the 20 tasks are public. Artificial Analysis holds the rest for its leaderboard.</li>
+<li><strong>Why it matters for you:</strong> The winning agents behave like good data scientists: they spend effort on data quality and evaluation before training. That&rsquo;s the part of the workflow worth getting good at yourself.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://thinkingmachines.ai/news/tinkerbench/">Thinking Machines</a> · <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/tinkerbench-aa">Artificial Analysis</a></li>
+</ul>
+<h3 id="5-is-model-a-really-better-than-model-b-at-passk-a-way-to-put-error-bars-on-it-arxiv261228138">5. Is model A really better than model B at pass@k? A way to put error bars on it (arXiv:2612.28138)</h3>
+<ul>
+<li><strong>What it is:</strong> a statistics paper (Dec 17) by Yen-hsuan Tseng on comparing two LLMs that each get many attempts at the same fixed set of questions.</li>
+<li><strong>The idea, simply:</strong></li>
+<li><em>pass@k</em> is the chance a model solves a question within k tries. Leaderboards usually report it as one number with no uncertainty.</li>
+<li>The paper builds confidence intervals for the <em>difference</em> in pass@k between two models, for every k at once, using only counts of how many attempts succeeded.</li>
+<li>It also handles cases where the two models&rsquo; runs might be correlated, which gives wider but safer intervals.</li>
+<li><strong>Key results:</strong> On 1,060 math questions with 128 attempts per model, one model was clearly better for k = 1 to 10 (lower bounds above zero). Allowing arbitrary correlation between runs, that held only for k = 1 to 8. For larger k, the data couldn&rsquo;t say which model was better.</li>
+<li><strong>The catch:</strong> It&rsquo;s a single-author methods paper tested on one math benchmark.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;Better at pass@1&rdquo; doesn&rsquo;t mean &ldquo;better at pass@32.&rdquo; The intervals are <em>simultaneous</em>, meaning they stay valid across all k together, which is the problem today&rsquo;s ML concept explains.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.28138">arXiv</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-langchains-raven-1-grades-long-agent-runs-for-about-a-dollar-per-thousand">6. LangChain&rsquo;s raven-1 grades long agent runs for about a dollar per thousand</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 16, LangChain released raven-1, a model built to evaluate agent <em>trajectories</em> (the full log of an agent&rsquo;s messages and tool calls), with free use in LangSmith through Dec 31.</li>
+<li><strong>Key details:</strong></li>
+<li>It answers several evaluation questions in one pass and points to the specific messages and tool calls that support each answer. It handles logs of millions of tokens.</li>
+<li>On LangChain&rsquo;s internal benchmark it scored 77.3 at $1.14 per 1,000 trajectories, versus 85.3 at $497 for Claude Opus 5.5. That&rsquo;s about 91% of the accuracy at about 1/440 of the cost.</li>
+<li>Pricing after the free period: $0.00075 per request plus $0.0025 per million input tokens. It&rsquo;s also available as <code>langchain/raven-1</code> on OpenRouter and Vercel AI Gateway.</li>
+<li><strong>Background:</strong> Using a model to grade another model&rsquo;s output is called <em>LLM-as-a-judge</em>. A trajectory judge does this for a whole multi-step run instead of one answer.</li>
+<li><strong>The catch:</strong> The benchmark is LangChain&rsquo;s own, built from its online evals, and the model size and whether weights will be released aren&rsquo;t stated.</li>
+<li><strong>Why it matters for you:</strong> If you build agents, you&rsquo;ll need to check thousands of runs automatically. A cheap judge makes that possible, but spot-check it against your own labels before trusting it.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain blog</a> · <a target="_blank" rel="noopener" href="https://docs.langchain.com/langsmith/online-evaluations-trajectory-model">LangSmith docs</a></li>
+</ul>
+<h3 id="7-fake-fixes-in-github-issues-for-codex-and-claude-code-install-malware">7. Fake &ldquo;fixes&rdquo; in GitHub issues for Codex and Claude Code install malware</h3>
+<ul>
+<li><strong>What happened:</strong> In a campaign reported Dec 19, an anonymous researcher found 50 malicious comments from 36 accounts across 45 GitHub repositories, including OpenAI Codex, Anthropic Claude Code, Audacity and Bambu Studio.</li>
+<li><strong>Key details:</strong></li>
+<li>Each comment was written for that specific bug report. It claimed to have had the same bug, gave a believable cause and told readers to paste a one-line PowerShell command. Some replies appeared within minutes.</li>
+<li>The command assembled a domain name from fragments and ran a hidden loader in memory, which downloaded a program disguised as a Microsoft Sysinternals tool. The final payload is still unknown.</li>
+<li>At discovery, only 7 security vendors on VirusTotal flagged the domain; more than 50, including Google Safe Browsing, rated it clean. At least one person who reported a bug appears to have run it.</li>
+<li><strong>Background:</strong> This is a form of <em>social engineering</em>: the attack relies on a person trusting a helpful-looking reply, not on a software bug.</li>
+<li><strong>The catch:</strong> The researcher suspects the comments were AI-written, but that isn&rsquo;t confirmed. Some comments were still visible at the time of reporting.</li>
+<li><strong>Why it matters for you:</strong> Never paste a command from an issue thread or forum unless you understand every part of it, especially obfuscated one-liners. If you did, treat the machine as compromised and rotate your tokens from a clean device.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/">BleepingComputer</a> · <a target="_blank" rel="noopener" href="https://atlabyte.com/en/news/attackers-left-50-malicious-comments-in-github-issues-of-openai-codex-and-anthropic-claude-code-repositories">Atlabyte</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="8-anthropics-next-opus-will-refuse-to-help-with-llm-pretraining-research">8. Anthropic&rsquo;s next Opus will refuse to help with LLM pretraining research</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 18, Anthropic co-founder Sam McCandlish wrote that, starting with the next Claude Opus model, Claude will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at every model size.</li>
+<li><strong>Key details:</strong></li>
+<li>Blocked requests are visible to the user. In Anthropic&rsquo;s apps they fall back automatically to an earlier Claude model, and API developers can opt in to the same fallback.</li>
+<li>Most reinforcement learning and GPU kernel work isn&rsquo;t blocked for now. Non-LLM machine learning (fraud, finance, recommendation models) isn&rsquo;t targeted.</li>
+<li>Anthropic says its training since Claude Fable 5.2 already slows how fast public models improve at LLM research. Its internal research models have no such limits, which McCandlish acknowledged &ldquo;people might reasonably object&rdquo; to.</li>
+<li>The stated concern is &ldquo;compute multipliers,&rdquo; algorithmic advances that cut the chips needed for a given capability, which could speed up AI-builds-AI loops or help rivals catch up. Anthropic says it supports laws with 60–90-day waiting periods for all frontier developers.</li>
+<li><strong>The catch:</strong> Anthropic admits the filters &ldquo;won&rsquo;t be perfect&rdquo; and may catch unrelated work. Anthropic says the change has frustrated some customers, and the post also admits that a June safeguard weakened Claude&rsquo;s answers without telling users.</li>
+<li><strong>Why it matters for you:</strong> If you study how LLMs are built (tokenizers, architectures, scaling), the most capable AI assistants may start declining to help. Open models and the papers themselves will matter more for learning this material.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic</a> · <a target="_blank" rel="noopener" href="https://mlq.ai/news/anthropic-will-block-llm-pretraining-research-on-its-next-claude-opus/">MLQ.ai</a> · <a target="_blank" rel="noopener" href="https://cellcog.ai/blog/anthropic-blocks-claude-ai-research/">CellCog</a></li>
+</ul>
+<h3 id="9-metas-muse-assistant-will-share-a-summary-of-your-interests-with-facebook-and-instagram">9. Meta&rsquo;s Muse assistant will share a summary of your interests with Facebook and Instagram</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 18, Meta introduced the Interests connector for its Muse AI assistant, which builds a summary of your tastes from your chats and shares it with your other Meta profiles.</li>
+<li><strong>Key details:</strong></li>
+<li>It&rsquo;s on by default for new Muse users who have other profiles in their Meta account. Only the summary is shared, not full conversations.</li>
+<li>Recommendations for content and shopping come first. Ads won&rsquo;t be personalized from it before March 31 at the earliest.</li>
+<li>Users can view the summary, ask Muse to edit or remove interests, set rules about what may be shared, or disconnect it. Meta says highly personal information is excluded but hasn&rsquo;t listed the categories.</li>
+<li><strong>Background:</strong> An <em>opt-out default</em> means sharing happens unless you turn it off. Privacy research consistently finds that most people keep whatever the default is.</li>
+<li><strong>Why it matters for you:</strong> Chat logs are becoming input data for ad and recommendation systems. If you work on such systems, defaults and consent design are part of the data pipeline, and regulators watch them closely.</li>
+<li><strong>Sources:</strong> <a target="_blank" rel="noopener" href="https://muse.ai/blog/muse-interests-connector">Meta Muse blog</a> · <a target="_blank" rel="noopener" href="https://www.unite.ai/metas-muse-interests-connector-will-share-preference-summaries/">Unite.AI</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-multiple-comparisons-and-the-bonferroni-correction">Machine Learning: Multiple Comparisons (and the Bonferroni Correction)</h3>
+<p><strong>In one sentence:</strong> when you run many statistical tests at once, the chance that at least one shows a &ldquo;significant&rdquo; result by pure luck grows quickly, so you need to tighten the threshold for each test.</p>
+<p><strong>Intuition:</strong> buy one lottery ticket and you almost certainly lose. Buy a thousand and winning something is likely, but that doesn&rsquo;t make you lucky. Testing 20 features, 10 values of k, or 131 model pairs works the same way.</p>
+<p><strong>Formula / Tiny example:</strong> at a 5% significance level, one test has a 5% false-positive risk. With 10 independent tests where nothing real is going on, P(at least one false positive) = 1 − 0.95¹⁰ ≈ <strong>0.40</strong>. The <em>Bonferroni correction</em> divides the level by the number of tests: 0.05 / 10 = <strong>0.005</strong> per test, which keeps the overall risk at or below 5%.</p>
+<pre><code class="language-python">from statsmodels.stats.multitest import multipletests
+pvals = [0.003, 0.012, 0.04, 0.20, 0.008]
+reject, p_adj, _, _ = multipletests(pvals, alpha=0.05, method=&quot;bonferroni&quot;)
+print(reject)   # [ True False False False  True]  (0.003*5=0.015, 0.008*5=0.04)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> A/B tests with many metrics, comparing many models or hyperparameter settings, gene-expression studies, and confidence bands that must hold for every point at once.</p>
+<p><strong>Common pitfalls:</strong> testing many things and reporting only the one that &ldquo;worked&rdquo; (sometimes called p-hacking). Also, Bonferroni is strict: with hundreds of tests, gentler methods like Benjamini-Hochberg (which controls the share of false discoveries) are usually a better fit.</p>
+<p><strong>In today&rsquo;s news:</strong> story 5&rsquo;s pass@k intervals are <em>simultaneous</em> across k = 1 to 128, and story 3 compares 131 models, where some pairs will look similar by chance.</p>
+<h3 id="llms-chat-templates-and-special-tokens">LLMs: Chat Templates and Special Tokens</h3>
+<p><strong>In one sentence:</strong> a chat template is the exact text format, including special marker tokens, that turns a list of chat messages into the single token sequence a model was trained to read.</p>
+<p><strong>Intuition:</strong> like a screenplay format. The words matter, but so do the labels showing who&rsquo;s speaking. Hand an actor a script with the labels in the wrong place and the performance falls apart.</p>
+<p><strong>Formula / Tiny example:</strong> the messages <code>[{"role": "system", "content": "Be brief."}, {"role": "user", "content": "Hi"}]</code> might be rendered for one model family as:</p>
+<pre><code>&lt;|im_start|&gt;system
+Be brief.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+Hi&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+</code></pre>
+<p>The trailing <code>assistant</code> line tells the model it&rsquo;s its turn. <code>&lt;|im_start|&gt;</code> and <code>&lt;|im_end|&gt;</code> are <em>special tokens</em>: single token IDs, not ordinary characters. In Hugging Face:</p>
+<pre><code class="language-python">text = tokenizer.apply_chat_template(messages, tokenize=False,
+                                     add_generation_prompt=True)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> every chat model, every fine-tuning dataset (training and inference must use the same template), and tool calling, where tool results get their own role markers.</p>
+<p><strong>Common pitfalls:</strong> fine-tuning with one template and serving with another, which quietly degrades quality. And forgetting <code>add_generation_prompt=True</code>, so the model continues the user&rsquo;s message instead of answering.</p>
+<p><strong>In today&rsquo;s news:</strong> INTELLECT-4 (Also noted under story 2) ships with no standard Jinja chat template, so its card says prompts must be rendered with a separate library. Story 4&rsquo;s agents also have to format raw data correctly before fine-tuning.</p>
+<h3 id="deep-learning-gradient-checkpointing-trading-compute-for-memory">Deep Learning: Gradient Checkpointing (Trading Compute for Memory)</h3>
+<p><strong>In one sentence:</strong> gradient checkpointing saves GPU memory during training by keeping only some layers&rsquo; activations from the forward pass and recomputing the rest when the backward pass needs them.</p>
+<p><strong>Intuition:</strong> hiking a long trail and leaving a marker every few miles instead of photographing every step. To retrace a stretch, you go back to the nearest marker and walk it again.</p>
+<p><strong>Formula / Tiny example:</strong> backpropagation needs each layer&rsquo;s activations (its outputs). Say a 24-layer network produces 1 GB of activations per layer: storing all of them takes <strong>24 GB</strong>. Keep a checkpoint every 4 layers instead: 6 checkpoints (6 GB), plus room to recompute one 4-layer segment at a time (4 GB) = about <strong>10 GB</strong>. The cost is roughly one extra forward pass. Since a backward pass costs about 2x a forward pass, each step goes from about 3 units of compute to 4, about <strong>33% slower</strong>.</p>
+<pre><code class="language-python">from torch.utils.checkpoint import checkpoint
+def forward(self, x):
+    for block in self.blocks:
+        x = checkpoint(block, x, use_reentrant=False)  # recompute in backward
+    return x
+# Hugging Face models: model.gradient_checkpointing_enable()
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> fine-tuning large models on a single GPU, training with long sequences, and fitting bigger batches into limited memory.</p>
+<p><strong>Common pitfalls:</strong> expecting it to help at inference time. It only matters when gradients are computed. And layers with randomness (like dropout) must produce the same result when recomputed; PyTorch handles this by saving the random state, so don&rsquo;t turn that off.</p>
+<p><strong>In today&rsquo;s news:</strong> story 4&rsquo;s agents fine-tune small models on a fixed $250 budget, where fitting training into a cheaper GPU is exactly this kind of compute-for-memory trade. Story 2&rsquo;s 24 GB fit comes from quantization instead, which is the inference-side counterpart.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://venturebeat.com/ai/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second">VentureBeat: Google launches new faster, more capable low-end AI model Gemini Helium at $1.50/$7.50 and 251 tokens per second</a></li>
+<li><a target="_blank" rel="noopener" href="https://artificialanalysis.ai/models/gemini-helium">Artificial Analysis: Gemini Helium intelligence, performance and price analysis</a></li>
+<li><a target="_blank" rel="noopener" href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta AI: Muse Glimmer 1.5</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.notebookcheck.net/Meta-Muse-Glimmer-runs-offline-on-one-GPU-but-needs-24-GB-VRAM.1365512.0.html">Notebookcheck: Meta Muse Glimmer runs offline on one GPU but needs 24 GB VRAM</a></li>
+<li><a target="_blank" rel="noopener" href="https://mlq.ai/news/nvidia-releases-open-nemotron-cascade-3-a-3b-active-coding-agent-model/">MLQ.ai: Nvidia releases open Nemotron Cascade-3, a 3B-active coding agent model</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/PrimeIntellect/INTELLECT-4">Hugging Face: PrimeIntellect/INTELLECT-4 model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://epoch.ai/publications/evidence-of-distillation">Epoch AI: Evidence of distillation in AI models&rsquo; outputs</a></li>
+<li><a target="_blank" rel="noopener" href="https://thinkingmachines.ai/news/tinkerbench/">Thinking Machines: TinkerBench</a></li>
+<li><a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/tinkerbench-aa">Artificial Analysis: TinkerBench</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.28138">arXiv: Finite-Sample Inference for Pass@k Differences on Fixed Language Model Benchmarks</a></li>
+<li><a target="_blank" rel="noopener" href="https://langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain: raven-1, evaluating agent trajectories</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/langsmith/online-evaluations-trajectory-model">LangSmith docs: Online evaluations with the trajectory model</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/">BleepingComputer: Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware</a></li>
+<li><a target="_blank" rel="noopener" href="https://atlabyte.com/en/news/attackers-left-50-malicious-comments-in-github-issues-of-openai-codex-and-anthropic-claude-code-repositories">Atlabyte: Attackers left 50 malicious comments in GitHub Issues of OpenAI Codex and Anthropic Claude Code repositories</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic: Safeguards on AI research (post by Sam McCandlish)</a></li>
+<li><a target="_blank" rel="noopener" href="https://mlq.ai/news/anthropic-will-block-llm-pretraining-research-on-its-next-claude-opus/">MLQ.ai: Anthropic will block LLM pretraining research on its next Claude Opus</a></li>
+<li><a target="_blank" rel="noopener" href="https://cellcog.ai/blog/anthropic-blocks-claude-ai-research/">CellCog: Anthropic will block Claude from some AI research</a></li>
+<li><a target="_blank" rel="noopener" href="https://muse.ai/blog/muse-interests-connector">Meta Muse: The Muse Interests connector</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/metas-muse-interests-connector-will-share-preference-summaries/">Unite.AI: Meta&rsquo;s Muse Interests connector will share preference summaries</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

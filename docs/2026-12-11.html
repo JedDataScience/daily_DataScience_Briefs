@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scikit-learn 1.10 is out | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Scikit-learn 1.10 is out</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, December 11, 2026 · 12 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 12-minute read</strong> · 9 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Poisson Regression (Generalized Linear Models for Counts) · <strong>LLM:</strong> Diffusion Language Models · <strong>Deep Learning:</strong> Spectrograms (How Neural Networks Hear Audio)</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>scikit-learn 1.10 is out:</strong> trees and random forests now split natively on categorical columns, Poisson and other GLMs get Lasso/Elastic-Net penalties, and <code>LogisticRegression</code> starts moving from <code>C</code> to <code>alpha</code>.</li>
+<li><strong>A small open diffusion LLM scores 61.1% on SWE-bench Verified</strong> (self-reported). Zyphra&rsquo;s ZAYA1.5-8B-Diffusion drafts several tokens at once and runs up to 2.1x faster than normal decoding.</li>
+<li><strong>Change one design choice in an AI hiring-bias audit and the conclusion can flip,</strong> in up to 81% of cases, according to a re-run of 40 published studies.</li>
+<li><strong>Anthropic released 187,098 interview transcripts (CC BY 4.0)</strong> from a 490,074-person study of what Claude users want from AI.</li>
+<li><strong>A US House bill would require ID checks to download some open-weight models,</strong> while a UK appeals court ruled that Stable Diffusion&rsquo;s weights are not an infringing copy of Getty&rsquo;s photos.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-zyphras-zaya15-8b-diffusion-a-small-open-coder-that-writes-several-tokens-per-step">1. Zyphra&rsquo;s ZAYA1.5-8B-Diffusion: a small open coder that writes several tokens per step</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 10, Zyphra released ZAYA1.5-8B-Diffusion, an open-weight model for coding and agent work that drafts blocks of tokens with diffusion instead of producing strictly one token at a time.</li>
+<li><strong>Key details:</strong></li>
+<li>8.8B total parameters but only 1.3B active per token (a mixture-of-experts design with 16 experts per layer). Apache 2.0 license, 131,072-token context, weights on Hugging Face, with day-0 support in vLLM.</li>
+<li>Self-reported scores: 61.1% on SWE-bench Verified (vs 60.2 for Laguna XS 2.1 and 51.1 for Qwen3.5-4B) and a 16-benchmark average of 49.5, level with NVIDIA&rsquo;s much larger Nemotron 3.5 Lightning.</li>
+<li>Each forward pass verifies 7 drafted tokens; on average 2.2 are accepted, plus 1 token the model always commits, so about 3.2 tokens per pass instead of 1.</li>
+<li>On one NVIDIA B200 GPU: about 1,215 tokens/s for a single request (2.1x the same weights decoding normally). The gain shrinks with load: 1.7–1.8x at 4–64 concurrent requests and 1.4x at 128.</li>
+<li><strong>Background:</strong> &ldquo;active parameters&rdquo; are the weights actually used for each token. A mixture-of-experts model stores many expert sub-networks but routes each token through only a few, so it is cheaper to run than its total size suggests.</li>
+<li><strong>The catch / Caveats:</strong> all benchmarks come from Zyphra&rsquo;s own harness and haven&rsquo;t been reproduced; its table mixes numbers from different harnesses. It trails rivals on long-context reasoning (AA-LCR 57.7 vs 64.0 for Qwen3.5-4B) and SWE-bench Pro.</li>
+<li><strong>Why it matters for you:</strong> this is the second open diffusion LLM in a week, after Black Forest Labs&rsquo; FLUNG 8B. Today&rsquo;s LLM concept explains how they work and why &ldquo;tokens per step&rdquo; is the number to watch.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/">MarkTechPost</a> · <a target="_blank" rel="noopener" href="https://x.com/vllm_project/status/2131079983548506307">vLLM on X</a></li>
+</ul>
+<h3 id="2-googles-gemini-transcribe-1-fewer-errors-lower-prices">2. Google&rsquo;s Gemini Transcribe 1: fewer errors, lower prices</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 10, Google released two speech-to-text models, Gemini Transcribe 1 (for recorded audio) and Gemini Transcribe Live 1 (for streaming), replacing its Gemini 3.5 Transcribe models.</li>
+<li><strong>Key details:</strong></li>
+<li>Transcribe 1: word error rate down 16% to 2.18%, runs at 145x real time (an hour of audio in about 25 seconds), separates up to eight speakers, and costs $3.20 per 1,000 minutes (36% cheaper, about 19 cents per hour of audio).</li>
+<li>Transcribe Live 1: word error rate down from 4.00% to 2.58%, final text arrives 0.33 s after the speaker stops (from 0.40 s), $6.40 per 1,000 minutes (29% cheaper).</li>
+<li>Independent ranking by Artificial Analysis: third on its streaming leaderboard, ninth on its overall speech recognition leaderboard. Some rivals are faster.</li>
+<li>Available in the Gemini API and AI Studio, and powering automatic YouTube captions.</li>
+<li><strong>Background:</strong> word error rate (WER) counts the words a transcript gets wrong (substituted, deleted or inserted) divided by the number of words actually spoken. 2.18% means roughly 2 mistakes per 100 words.</li>
+<li><strong>Why it matters for you:</strong> cheap, accurate transcription turns interviews, lectures and call recordings into text data you can analyze. Always check WER on <em>your</em> audio (accents, jargon, noise), since leaderboard numbers come from benchmark recordings.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/">The Decoder</a></li>
+</ul>
+<p><strong>Also noted:</strong> Black Forest Labs, maker of the FLUX image models, posted FLUNG 8B (Dec 3), a flow-based language model that denoises 128-token blocks, under a non-commercial license (<a target="_blank" rel="noopener" href="https://techjacksolutions.com/ai-brief/black-forest-labs-flung-8b-flow-matching-language-model/">Tech Jacks Solutions</a>).</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-change-one-design-choice-in-an-ai-bias-audit-and-the-conclusion-can-flip-arxiv261215599">3. Change one design choice in an AI bias audit and the conclusion can flip (arXiv:2612.15599)</h3>
+<ul>
+<li><strong>What happened:</strong> Submitted Dec 8, a paper by Nicole Meister, Solon Barocas, Hanna Wallach, Tatsunori Hashimoto and colleagues re-examined 40 published studies of gender and racial bias in AI resume screening, which ask similar questions with similar methods but reach very different conclusions.</li>
+<li><strong>Key details:</strong></li>
+<li>The authors broke the studies&rsquo; setups into 46 design dimensions that differ between papers (things like how the test resumes and names are built, how the model is prompted, and how outputs are scored).</li>
+<li>They ran 762 evaluations, swapping one study&rsquo;s choice for another study&rsquo;s alternative.</li>
+<li>Swapping a single design choice changed the reproduced study&rsquo;s conclusion in up to 81% of cases.</li>
+<li>The fragility isn&rsquo;t random: in some settings, a model could predict results for unseen designs with a held-out R² of 0.779.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Think of each audit as one path through a &ldquo;garden of forking paths.&rdquo; Every reasonable choice along the way can push the answer one way or the other.</li>
+<li>Instead of trusting one path, the authors walk many of them and measure how much the answer depends on the path.</li>
+<li><strong>The catch / Caveats:</strong> the abstract doesn&rsquo;t name the models tested, and &ldquo;up to 81%&rdquo; is the worst case across dimensions, not the typical one.</li>
+<li><strong>Why it matters for you:</strong> before you trust any &ldquo;Model X is biased / unbiased&rdquo; headline (or write one), ask how sensitive it is to prompt wording, data construction and scoring. Running a small sensitivity analysis is a habit worth building.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.15599">arXiv</a></li>
+</ul>
+<h3 id="4-anthropic-interviewed-490074-claude-users-and-released-187098-transcripts">4. Anthropic interviewed 490,074 Claude users and released 187,098 transcripts</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 10, Anthropic published results from AI-run interviews with Claude users in 180 countries, along with a public dataset.</li>
+<li><strong>Key details:</strong></li>
+<li>Interviews were about 15 minutes, nine questions, run by &ldquo;Anthropic Interviewer,&rdquo; a Claude-based tool, between Sep 29 and early October.</li>
+<li>215,038 people (about 44%) raised overreliance on AI without being asked. &ldquo;Safer AI&rdquo; was the most common request and ranked in the top three in all 12 world regions.</li>
+<li>Across countries, higher GDP per working-age person correlated with asking for safer AI (r = 0.886) and with fewer complaints that AI is too expensive (r = −0.894).</li>
+<li>The released subset (187,098 transcripts, Parquet or JSON Lines, CC BY 4.0) includes country, language, full dialogue and analysis tags. Anthropic says it stays within 2 percentage points of the full set for 97% of its 315 tags.</li>
+<li><strong>Background:</strong> CC BY 4.0 is a license that lets you reuse, remix and even sell work built on the data, as long as you credit the source.</li>
+<li><strong>The catch / Caveats:</strong> respondents are self-selected Claude users, not a representative sample. Country-level correlations computed on 180 points say nothing about individuals (the &ldquo;ecological fallacy&rdquo;).</li>
+<li><strong>Why it matters for you:</strong> this is a large, free, real-world text dataset for practicing topic modeling, classification or embedding analysis, with a built-in lesson in selection bias.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/anthropic-interviews-490074-claude-users-and-nearly-half-rai-e3c09e9e">Let&rsquo;s Data Science</a> · <a target="_blank" rel="noopener" href="https://aicoder.com/news/news-20261210-anthropic-institute-your-thoughts-on-ai-490074-interviews-180-countries-187098-public-transcripts-cc-by">AICoder</a></li>
+</ul>
+<h3 id="5-alphafold-kinome-maps-which-enzyme-switches-on-which-protein">5. AlphaFold Kinome maps which enzyme switches on which protein</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 10, Google DeepMind and EMBL-EBI released AlphaFold Kinome, built on AlphaFold 3, with more than 150 million predictions of which kinase (an enzyme) attaches a phosphate tag to which protein site, across six species.</li>
+<li><strong>Key details:</strong></li>
+<li>For over 95% of known tagged sites, the responsible kinase was unknown.</li>
+<li>On unseen human sites, the true kinase typically ranked in the top 12 of 372 candidates, vs top 33 for lab peptide screens (a shortlist about 64% shorter).</li>
+<li>Trained only on human and mouse data, it still ranked the true kinase at a median of 4th out of 109 in fission yeast, with zero yeast training examples.</li>
+<li>A &ldquo;site trust score&rdquo; in five tiers tells users when not to trust a prediction. Predictions are free for non-commercial research.</li>
+<li><strong>The catch / Caveats:</strong> only precomputed predictions are released, not the model, and the near-lab accuracy applies only to the highest-trust tier.</li>
+<li><strong>Why it matters for you:</strong> note the design. A ranked list plus a calibrated confidence score, with an explicit &ldquo;abstain&rdquo; tier, is often more useful than a single yes/no answer.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">Google DeepMind</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-scikit-learn-110-categorical-splits-in-forests-sparse-poisson-models-and-alpha-replaces-c">6. scikit-learn 1.10: categorical splits in forests, sparse Poisson models, and <code>alpha</code> replaces <code>C</code></h3>
+<ul>
+<li><strong>What happened:</strong> scikit-learn 1.10.0 was released on Dec 10.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Native categorical features</strong> in <code>DecisionTree*</code>, <code>ExtraTree*</code>, <code>RandomForest*</code> and <code>ExtraTrees*</code> via <code>categorical_features="from_dtype"</code>. A split can send any group of categories left or right. In the release example, one native split reaches 1.00 accuracy where one split on ordinal codes gets 0.66.</li>
+<li><strong>Lasso and Elastic-Net for GLMs:</strong> <code>PoissonRegressor</code>, <code>GammaRegressor</code> and <code>TweedieRegressor</code> gain <code>l1_ratio</code>, with new <code>"newton-cd"</code> solvers and <code>solver="auto"</code> (existing models are unchanged by default).</li>
+<li><strong><code>LogisticRegression(alpha=...)</code></strong> replaces <code>C</code>, with <code>alpha = 1/C</code>, matching Ridge and Lasso. <code>C</code> and <code>Cs</code> are deprecated and will be removed in 1.14.</li>
+<li><strong>Speed:</strong> <code>HistGradientBoosting*</code> fits up to 20x faster on many-core machines; parallel k-means++ makes <code>KMeans</code> up to 5x faster.</li>
+<li><strong>The catch / Caveats:</strong> if you pass an explicit grid to <code>LogisticRegressionCV</code>, invert it: <code>Cs=[0.1, 1, 10]</code> becomes <code>alphas=[10, 1, 0.1]</code>. Metadata routing (now with automatic <code>sample_weight</code> requests) is still experimental and off by default.</li>
+<li><strong>Why it matters for you:</strong> run <code>pip install -U scikit-learn</code> and check your notebooks for <code>C=</code> warnings. Today&rsquo;s ML concept walks through Poisson regression, which just got the L1 penalty.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_10_0.html">scikit-learn release highlights</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-us-house-bill-would-require-id-checks-to-download-some-open-weight-ai-models">7. US House bill would require ID checks to download some open-weight AI models</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 9, Reps. Josh Gottheimer (D-N.J.) and John Moolenaar (R-Mich.) introduced the TRACE Act, which would make platforms like Hugging Face and GitHub verify the identity of people who upload or download &ldquo;covered&rdquo; AI models.</li>
+<li><strong>Key details:</strong></li>
+<li>Covered models: those tied to &ldquo;countries of concern&rdquo; (China, Iran, North Korea) and any model above size or capability thresholds the Commerce Department would set.</li>
+<li>Reported penalties: up to $50,000 for non-compliant platforms and up to $10,000 for users.</li>
+<li>Bill text hadn&rsquo;t been published as of Dec 10. Hugging Face&rsquo;s CEO asked to meet the sponsors; a crypto policy group called the approach &ldquo;constitutionally suspect.&rdquo;</li>
+<li>A day earlier, Microsoft proposed identity checks at cloud providers for frontier-scale computing, but not download registration.</li>
+<li><strong>Background:</strong> &ldquo;KYC&rdquo; (know your customer) is a banking term for verifying who a customer is before serving them.</li>
+<li><strong>The catch / Caveats:</strong> a newly introduced bill is far from law, and how much of open AI it touches depends entirely on thresholds that don&rsquo;t exist yet.</li>
+<li><strong>Why it matters for you:</strong> many students download Qwen or DeepSeek weights for projects. Watch whether this moves; it could add sign-up friction to tools you use every week.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.tao.media/trace-act-would-impose-identity-checks-on-covered-ai-model-uploads-and-downloads/">TAO Media</a> · <a target="_blank" rel="noopener" href="https://www.yahoo.com/news/politics/articles/trace-act-put-kyc-open-140724835.html">Yahoo News</a></li>
+</ul>
+<h3 id="8-uk-appeals-court-stable-diffusions-weights-are-not-an-infringing-copy-of-gettys-photos">8. UK appeals court: Stable Diffusion&rsquo;s weights are not an infringing copy of Getty&rsquo;s photos</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 10, the Court of Appeal of England and Wales unanimously dismissed Getty Images&rsquo; appeal against Stability AI ([2026] EWCA Civ 1599).</li>
+<li><strong>Key details:</strong></li>
+<li>The law Getty relied on covers importing or distributing an infringing &ldquo;article.&rdquo; The court held that means a physical object, so downloaded weights don&rsquo;t qualify.</li>
+<li>Getty accepted the weights store no copy of its images (the v1.x weights file is 3.44 GB vs 220 TB for the LAION-5B training set). The court said a model isn&rsquo;t an infringing copy just because infringement happened while making it.</li>
+<li>Left open: models that memorize and store works, and whether training on copyrighted work in the UK needs a license. Getty&rsquo;s separate US case continues.</li>
+<li><strong>Background:</strong> &ldquo;model weights&rdquo; are the learned numbers inside a trained network, as opposed to the training data itself.</li>
+<li><strong>Why it matters for you:</strong> the ruling turns on the technical fact that weights don&rsquo;t store training images. That is why memorization research (can a model reproduce its training data?) matters for law, not just for ML.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.unite.ai/getty-images-loses-uk-copyright-appeal-over-model-weights/">Unite.AI</a> · <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/uk-court-of-appeal-rejects-gettys-copyright-claim-against-st-660762cc">Let&rsquo;s Data Science</a></li>
+</ul>
+<h3 id="9-deepseek-reportedly-targets-a-250-billion-valuation-in-a-shanghai-ipo">9. DeepSeek reportedly targets a $250 billion valuation in a Shanghai IPO</h3>
+<ul>
+<li><strong>What happened:</strong> Reuters reported on Dec 10 that DeepSeek is weighing a valuation of about $250 billion for a listing on Shanghai&rsquo;s Nasdaq-style STAR Market.</li>
+<li><strong>Key details:</strong></li>
+<li>That is nearly triple its October funding round, which valued it at over 600 billion yuan (about $90 billion).</li>
+<li>It reportedly aims to file by around Feb 6, with a debut possibly by mid-2027.</li>
+<li>Revenue figures and the amount to be raised weren&rsquo;t disclosed.</li>
+<li><strong>The catch / Caveats:</strong> based on unnamed sources; both the valuation and the timeline are preliminary.</li>
+<li><strong>Why it matters for you:</strong> DeepSeek&rsquo;s open models are widely used in coursework and startups. A listing would force more financial disclosure, and links to story 7, since its models are exactly the kind the TRACE Act targets.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.investing.com/news/stock-market-news/deepseek-eyes-250-billion-valuation-for-planned-shanghai-ipo-reuters-reports-5079795">Investing.com (Reuters report)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-poisson-regression-generalized-linear-models-for-counts">Machine Learning: Poisson Regression (Generalized Linear Models for Counts)</h3>
+<p><strong>In one sentence:</strong> Poisson regression models a count (0, 1, 2, &hellip;) by predicting the <em>log</em> of its expected value as a linear function of the features.</p>
+<p><strong>Intuition:</strong> Counting support tickets per day is not like predicting a temperature. Counts can&rsquo;t go negative, and effects tend to multiply (&ldquo;a busy day has 30% more tickets&rdquo;) rather than add. The log link builds that in.</p>
+<p><strong>Formula / Tiny example:</strong> log(μ) = b₀ + b₁x, so μ = e^(b₀ + b₁x). With b₀ = 0.5, b₁ = 0.3 and x = 2: μ = e^1.1 ≈ <strong>3.00</strong> expected tickets. Each +1 in x multiplies μ by e^0.3 ≈ <strong>1.35</strong> (+35%). The chance of zero tickets is e^(−3.00) ≈ <strong>0.05</strong>.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import PoissonRegressor
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 4, size=(2000, 1))
+y = rng.poisson(np.exp(0.5 + 0.3 * x[:, 0]))
+m = PoissonRegressor(alpha=0).fit(x, y)   # 1.10 adds l1_ratio for sparsity
+print(m.intercept_, m.coef_, m.predict([[2.0]]))  # ~0.49, [0.30], [2.98]
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> insurance claim counts, website visits, disease cases, goals per match, items bought per customer.</p>
+<p><strong>Common pitfalls:</strong> (1) Overdispersion: Poisson assumes variance equals the mean. If the variance is much larger, standard errors come out too small; try a Tweedie or negative binomial model. (2) Ignoring exposure: 10 claims over 5 years isn&rsquo;t 10 claims over 1 year. Model the rate, using exposure as sample weights or an offset.</p>
+<p><strong>In today&rsquo;s news:</strong> scikit-learn 1.10 (story 6) adds Lasso and Elastic-Net penalties to <code>PoissonRegressor</code>, so it can now set unhelpful coefficients to exactly zero.</p>
+<h3 id="llms-diffusion-language-models">LLMs: Diffusion Language Models</h3>
+<p><strong>In one sentence:</strong> A diffusion language model starts from a block of masked (blank) tokens and fills them in over several refinement steps, many positions at a time, instead of writing strictly left to right.</p>
+<p><strong>Intuition:</strong> Normal (autoregressive) LLMs are like typing one word after another. A diffusion LLM is like a crossword: sketch in the answers you&rsquo;re most sure of, then use them to fill the rest.</p>
+<p><strong>Formula / Tiny example:</strong> The speed knob is <em>tokens per forward pass</em>. FLUNG 8B denoises 128-token blocks: at 64 steps that&rsquo;s 128 / 64 = <strong>2</strong> tokens per pass; at 32 steps, <strong>4</strong> (up to 6.5 with early stopping). Pseudocode:</p>
+<pre><code>block = [MASK] * 128
+for step in range(num_steps):
+    probs = model(prompt + block)          # predict every masked slot at once
+    fill the most confident masked slots   # keep the rest masked
+</code></pre>
+<p>Zyphra&rsquo;s hybrid (story 1) drafts with diffusion, then <em>checks</em> the draft left to right, keeping about 3.2 tokens per pass while matching ordinary decoding&rsquo;s output.</p>
+<p><strong>When it&rsquo;s used:</strong> fast code generation, editing or infilling the middle of text, and high-throughput agent subtasks.</p>
+<p><strong>Common pitfalls:</strong> (1) Fewer steps aren&rsquo;t free: tokens filled in the same step can&rsquo;t see each other, so &ldquo;New York&rdquo; and &ldquo;Los Angeles&rdquo; can blend into &ldquo;New Angeles.&rdquo; (2) Tokens per pass isn&rsquo;t wall-clock speedup. Each pass does more work, which is why 3.2 tokens per pass gave about 2.1x, not 3.2x.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 1 (ZAYA1.5-8B-Diffusion) and the FLUNG 8B &ldquo;Also noted&rdquo; item.</p>
+<h3 id="deep-learning-spectrograms-how-neural-networks-hear-audio">Deep Learning: Spectrograms (How Neural Networks Hear Audio)</h3>
+<p><strong>In one sentence:</strong> A spectrogram turns a raw audio waveform into a 2D grid of <em>time × frequency</em> energy, which neural networks can process much like an image.</p>
+<p><strong>Intuition:</strong> Sheet music doesn&rsquo;t record every air vibration; it records which notes (frequencies) play when (time). A spectrogram is automatic sheet music for any sound.</p>
+<p><strong>Formula / Tiny example:</strong> Speech models commonly use 16,000 samples per second, slice audio into 25 ms windows (400 samples) every 10 ms (160 samples), and take a Fourier transform of each slice. With edge padding (<code>center=True</code>, the PyTorch default), 1 second gives 1 + 16000 // 160 = <strong>101 frames</strong>. Mapping the 201 frequency bins onto <strong>80 mel bands</strong> (spaced like human hearing) gives an <strong>80 × 101</strong> &ldquo;image&rdquo; per second.</p>
+<pre><code class="language-python">import torchaudio, torch
+mel = torchaudio.transforms.MelSpectrogram(
+    sample_rate=16000, n_fft=400, hop_length=160, n_mels=80)
+spec = torch.log(mel(torch.randn(1, 16000)) + 1e-6)   # shape: (1, 80, 101)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> speech recognition, speaker identification, music tagging, detecting machine faults or bird calls from sound.</p>
+<p><strong>Common pitfalls:</strong> (1) Mismatched sample rates: a model trained on 16 kHz audio fed 44.1 kHz audio sees the wrong frequencies; resample first. (2) Forgetting the log: raw energies span many orders of magnitude, so models train poorly without log-scaling.</p>
+<p><strong>In today&rsquo;s news:</strong> Story 2&rsquo;s Gemini Transcribe models turn audio into text; a time-frequency representation like this is the classic first step in speech pipelines.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/">MarkTechPost: Zyphra Releases ZAYA1.5-8B-Diffusion</a></li>
+<li><a target="_blank" rel="noopener" href="https://x.com/vllm_project/status/2131079983548506307">vLLM on X: Day-0 support for ZAYA1.5-8B-Diffusion</a></li>
+<li><a target="_blank" rel="noopener" href="https://techjacksolutions.com/ai-brief/black-forest-labs-flung-8b-flow-matching-language-model/">Tech Jacks Solutions: Black Forest Labs FLUNG 8B flow matching language model</a></li>
+<li><a target="_blank" rel="noopener" href="https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/">The Decoder: Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.15599">arXiv: Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening (2612.15599)</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/anthropic-interviews-490074-claude-users-and-nearly-half-rai-e3c09e9e">Let&rsquo;s Data Science: Anthropic Interviews 490,074 Claude Users</a></li>
+<li><a target="_blank" rel="noopener" href="https://aicoder.com/news/news-20261210-anthropic-institute-your-thoughts-on-ai-490074-interviews-180-countries-187098-public-transcripts-cc-by">AICoder: Anthropic publishes results from nearly half a million AI interviews</a></li>
+<li><a target="_blank" rel="noopener" href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">Google DeepMind: AlphaFold Kinome: Mapping the internal wiring of the cell</a></li>
+<li><a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_10_0.html">scikit-learn: Release Highlights for scikit-learn 1.10</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.tao.media/trace-act-would-impose-identity-checks-on-covered-ai-model-uploads-and-downloads/">TAO Media: TRACE Act Would Impose Identity Checks on Covered AI Model Uploads and Downloads</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.yahoo.com/news/politics/articles/trace-act-put-kyc-open-140724835.html">Yahoo News: TRACE Act Would Put KYC on Open-Weight AI Downloads</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/getty-images-loses-uk-copyright-appeal-over-model-weights/">Unite.AI: Getty Images Loses UK Copyright Appeal Over Model Weights</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/uk-court-of-appeal-rejects-gettys-copyright-claim-against-st-660762cc">Let&rsquo;s Data Science: UK Court of Appeal rejects Getty&rsquo;s copyright claim against Stability AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.investing.com/news/stock-market-news/deepseek-eyes-250-billion-valuation-for-planned-shanghai-ipo-reuters-reports-5079795">Investing.com: DeepSeek eyes $250 billion valuation for planned Shanghai IPO, Reuters reports</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

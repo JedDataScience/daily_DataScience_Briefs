@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ant Group open-sourced Ling-3.2-air under MIT | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Ant Group open-sourced Ling-3.2-air under MIT</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, November 27, 2026 · 13 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About a 10-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Gaussian Process Regression · <strong>LLM:</strong> Machine Unlearning · <strong>Deep Learning:</strong> Catastrophic Forgetting</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Ant Group open-sourced Ling-3.2-air under MIT:</strong> a 124B-parameter multimodal model that activates only 5.5B per token and is built for office and browser workflows.</li>
+<li><strong>&ldquo;Chance level&rdquo; is not proof of forgetting:</strong> a new audit of LLM unlearning shows a model retrained from scratch can fail the standard test when the comparison data is mismatched.</li>
+<li><strong>Double precision can quietly give you the wrong Gaussian process:</strong> one paper finds some fits need about 70 bits of precision, not the 53 that a float64 provides.</li>
+<li><strong>Run models bigger than your GPU:</strong> the open-source engine Magnitude streams mixture-of-experts weights from GPU, RAM and SSD, and reports 41 tokens/s for a 66 GB model on a 24 GB RTX 3090.</li>
+<li><strong>Kids&rsquo; AI data in the spotlight:</strong> 42 state attorneys general are fighting Character.AI&rsquo;s plan to auction users&rsquo; private chats on Dec 1, and New York signed a five-year ban on AI chatbot toys.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-ant-groups-ling-32-air-a-big-open-model-that-runs-like-a-small-one">1. Ant Group&rsquo;s Ling-3.2-air: a big open model that runs like a small one</h3>
+<ul>
+<li><strong>What happened:</strong> On Tuesday, Nov 24, Ant Group&rsquo;s inclusionAI team released the weights of Ling-3.2-air, a model that reads text, images and video, under the MIT license.</li>
+<li><strong>Key details:</strong></li>
+<li>124B total parameters, but only 5.5B are <em>active</em> for each token (about 4.4%). The model has 512 routed experts plus 1 shared expert, and picks 8 per token.</li>
+<li>Its attention is mostly <em>linear</em>: 35 Kimi Delta Attention (KDA) layers and 7 Gated MLA layers in a 5:1 pattern. Only the 7 MLA layers keep a growing KV cache, so long contexts are cheaper to hold. The recommended setup serves a 256K-token context on four 141 GB-class GPUs.</li>
+<li>Self-reported gains over its predecessor, Ling-3.0-flash-VL: AutomationBench-AA (office-task automation) rose from 15.7% to 61%, and Terminal-Bench 4.0 from 0% to 27%.</li>
+<li>Day-one serving recipes for SGLang and vLLM (via an inclusionAI fork), and 25 quantized versions are already listed on Hugging Face.</li>
+<li><strong>Background:</strong> &ldquo;MIT license&rdquo; is one of the most permissive open-source licenses: you can use, modify and sell products built on the weights as long as you keep the copyright notice. &ldquo;Active parameters&rdquo; are the ones that actually run for a given token in a mixture-of-experts model, so they set the compute cost, while total parameters set the memory cost.</li>
+<li><strong>The catch:</strong> every benchmark number is Ant&rsquo;s own. Even its own legal-task result looks shaky: on Harvey LAB-AA, the share of tasks fully passed drops from 8.3% to 0.8% once a hallucination check is applied. The model card also lists &ldquo;128B params&rdquo; in its header against 124B in its own table.</li>
+<li><strong>Why it matters for you:</strong> this is a clear example of where open models are going: huge total size, small active size, and hybrid linear attention to keep memory flat. When you read a model card, check active vs total parameters and the KV-cache design before you assume you can (or can&rsquo;t) run it.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://huggingface.co/inclusionAI/Ling-3.2-air">Hugging Face: inclusionAI/Ling-3.2-air</a>, <a target="_blank" rel="noopener" href="https://technode.com/2026/11/25/ant-releases-ling-3-2-air-multimodal-model-under-mit-license/">TechNode</a></li>
+</ul>
+<h3 id="2-cognitions-swe-21-doubles-devins-terminal-score-but-still-trails-the-leaders">2. Cognition&rsquo;s SWE-2.1 doubles Devin&rsquo;s terminal score, but still trails the leaders</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 24, Cognition released SWE-2.1, the coding model behind its Devin agent, trained with reinforcement learning on top of Moonshot&rsquo;s Kimi K3.</li>
+<li><strong>Key details:</strong></li>
+<li>Self-reported, SWE-2.1 vs SWE-2: Terminal-Bench 4.1 went from 24.2 to 50.0 (about 2.1x), and FrontierCode 2.0 from 24.1 to 41.3.</li>
+<li>Cognition&rsquo;s own table still puts others ahead: on Terminal-Bench 4.1, Claude Opus 5.5 scores 65.8, Gemini 4 Neon 65.2 and GPT-6.2 Sol 61.5.</li>
+<li>Speed tiers: an &ldquo;Ultrafast&rdquo; version built with Cerebras is listed at 600 tokens/s, against 60 tokens/s for standard SWE-2.1.</li>
+<li>It is free on Devin Desktop and CLI through Dec 8. There is no public API and no weights. A less restricted &ldquo;Cyber&rdquo; variant is going to Devin&rsquo;s security product.</li>
+<li><strong>The catch:</strong> all scores come from Cognition&rsquo;s own harness. We read them through a secondary summary of Cognition&rsquo;s post, so treat the exact figures as vendor claims.</li>
+<li><strong>Why it matters for you:</strong> a lab that publishes a comparison table where it is <em>not</em> in first place is worth noticing. The pitch is cost and speed, not top accuracy. When you choose models for a project, &ldquo;good enough and 10x faster&rdquo; is often the right trade.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://ultrathink.ai/news/cognition-releases-swe-2-1-kimi-k3">Ultrathink (summarizing Cognition&rsquo;s &ldquo;Introducing SWE-2.1&rdquo;)</a></li>
+</ul>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-chance-level-doesnt-prove-a-model-forgot-your-data-arxiv261133525">3. &ldquo;Chance level&rdquo; doesn&rsquo;t prove a model forgot your data (arXiv:2611.33525)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Deletion You Can Check: Auditing LLM Unlearning,&rdquo; by Mayank Gulati and Gerhard Wunder, listed in cs.LG on Nov 26.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>To check whether a model &ldquo;forgot&rdquo; some records, people often run a <em>membership-inference</em> test: can an attacker tell the deleted records apart from records the model never saw? An ROC-AUC near 0.5 (a coin flip) is read as &ldquo;forgotten.&rdquo;</li>
+<li>The authors point out that this only works if the &ldquo;never seen&rdquo; comparison records really look like the deleted ones. Otherwise the test measures differences between datasets, not memory.</li>
+<li>They test this on two benchmarks (ArxivMIA and BookMIA) and two small models (Llama-3.2-1B and Qwen2.5-1.5B), using an exactly retrained model, which by definition never saw the data, as the reference.</li>
+<li><strong>Results:</strong></li>
+<li>On ArxivMIA, the retrained reference landed inside the chance band, as it should. On BookMIA it scored 0.122, so the same test would wrongly say a model that never saw the data had not forgotten it.</li>
+<li>Swapping in comparison records drawn from the same pool moved that reference from 0.257 to 0.523, which supports the mismatch explanation.</li>
+<li>On ArxivMIA with Llama, none of the tested settings of three popular unlearning methods (gradient ascent with retain descent, NPO-RT and SCRUB) passed a combined check of forgetting, change beyond normal variation, and keeping utility.</li>
+<li><strong>Why it matters for you:</strong> a metric means nothing without the right baseline. Before you trust a &ldquo;0.5 means random&rdquo; reading, ask: random <em>compared to what</em>? The same logic applies to any A/B comparison where the two groups come from different sources.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv cs.LG new submissions, Nov 26</a> (arXiv:2611.33525)</li>
+</ul>
+<h3 id="4-your-gaussian-process-may-need-more-than-double-precision-arxiv261133647">4. Your Gaussian process may need more than double precision (arXiv:2611.33647)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;The Danger of Double Precision: Working Precision as a Hidden Constraint in Gaussian Process Maximum Likelihood,&rdquo; by Thomas A. Scott.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Gaussian processes (GPs) are fitted by tuning kernel settings (hyperparameters) to maximize a likelihood, and that maths needs the inverse of a covariance matrix. With smooth kernels and tightly clustered inputs, that matrix is nearly singular (see today&rsquo;s ML concept).</li>
+<li>The author refits the same GP at many precisions and compares against a high-precision reference. Fits only settle once the number of bits exceeds log2 of the matrix&rsquo;s <em>condition number</em>, about 70 bits in the main example, while a standard float64 carries 53.</li>
+<li>In double precision, the Cholesky factorization fails for some settings, and the optimizer silently avoids them. That hidden constraint, not the data, decides the answer.</li>
+<li><strong>Results:</strong></li>
+<li>Across 43 kernels, designs and settings, the bits needed track the log condition number plus an offset.</li>
+<li>At the loosest tolerance, double precision was enough for a Matérn-1.5 kernel but not for the squared-exponential kernel on clustered designs.</li>
+<li>The double-precision fits overstated uncertainty near the cluster and could stall active learning. Raising the likelihood to 80 bits recovered the reference on every fixed design tested. Adding a fixed &ldquo;jitter&rdquo; to the diagonal avoided crashes but biased the predictions.</li>
+<li><strong>Why it matters for you:</strong> if you use scikit-learn&rsquo;s <code>GaussianProcessRegressor</code> or Bayesian optimization, warnings about ill-conditioning aren&rsquo;t noise. Check the condition number of your kernel matrix and be wary when many points sit very close together.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv cs.LG new submissions, Nov 26</a> (arXiv:2611.33647)</li>
+</ul>
+<h3 id="5-fine-tuning-hides-old-behavior-fast-but-erases-it-slowly-arxiv261133302">5. Fine-tuning hides old behavior fast but erases it slowly (arXiv:2611.33302)</h3>
+<ul>
+<li><strong>What it is:</strong> &ldquo;Two Timescales of Forgetting in Fine-tuning of Language Models: Fast Behavioral Suppression and Slow Representational Drift,&rdquo; by Yilin Luo, Jin Hwa Lee, Andrew M. Saxe and Antonio Sclocchi.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>The authors pretrain transformers on a controlled artificial grammar (the Random Hierarchy Model), then fine-tune them on only some of its rules.</li>
+<li>The model quickly <em>stops producing</em> the dropped rules. Its internal representations of those rules, however, stay intact at first and fade much later, through slow drift in the weights.</li>
+<li>They see the same gap between behavior and representation in a natural-language setup.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;the model no longer does X&rdquo; is not the same as &ldquo;the model no longer knows X.&rdquo; This connects directly to story 3: an output-level test can make forgetting look more complete than it is. See today&rsquo;s deep learning concept.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv cs.LG new submissions, Nov 26</a> (arXiv:2611.33302)</li>
+</ul>
+<p><strong>Also noted:</strong> CovNovBench (arXiv:2611.33732) tests six time-series foundation models on 88,476 series where future covariates fall outside the historical range, and finds no model consistently reliable; a new concept-drift benchmark framework (arXiv:2611.33424) stress-tests 10 drift detectors on 16 datasets (<a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv cs.LG</a>).</p>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-magnitude-runs-mixture-of-experts-models-bigger-than-your-gpu">6. Magnitude runs mixture-of-experts models bigger than your GPU</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 24, the open-source inference engine Magnitude relaunched with a design that splits model weights across three tiers (GPU memory, system RAM and NVMe SSD) and moves them during generation.</li>
+<li><strong>Key details:</strong></li>
+<li>It only works for mixture-of-experts models. In the Qwen model it tests, each token uses 10 of 512 routed experts (about 2%), so the shared layers and most-used experts stay on the GPU and the rest are streamed from RAM or SSD with prefetching.</li>
+<li>Developer-reported decode speeds at 2-bit, 64K context with speculative decoding: 41 tokens/s for a 66 GB model on an RTX 3090 (24 GB) with 64 GB RAM, and 17 tokens/s on an RTX 3060 (12 GB) with 32 GB RAM.</li>
+<li>Written in Rust, runs on CUDA, Vulkan (AMD/Intel), Metal (Apple) or CPU, and offers an OpenAI-compatible API. The README says Apache-2.0, though an open issue flags one component marked &ldquo;UNLICENSED.&rdquo;</li>
+<li><strong>The catch:</strong> these are decode-only numbers. Prompt processing and time to first token aren&rsquo;t covered, and one user on an RTX 5080 reported speeds 1.8–3x <em>slower</em> than Ollama on the same file. Dense models don&rsquo;t benefit.</li>
+<li><strong>Why it matters for you:</strong> it&rsquo;s a hands-on lesson in memory hierarchies. Knowing that only ~2% of experts run per token explains why this works at all, and it&rsquo;s the same reason &ldquo;active parameters&rdquo; matter in story 1.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.theneuron.ai/news/magnitude-uses-your-ssd-to-run-ai-models-bigger-than-your-memory/">The Neuron</a>, <a target="_blank" rel="noopener" href="https://aliteq.com/magnitude-run-big-moe-models-from-ssd">Aliteq</a></li>
+</ul>
+<p><strong>Also noted:</strong> ggml-org and AMD launched a public llama.cpp benchmark dashboard on Hugging Face (Nov 26) that runs weekly llama-bench tests on a Radeon 8060S and a Radeon AI Pro R9700S, with raw results in a public bucket (<a target="_blank" rel="noopener" href="https://dataphoenix.info/news/llama-cpp-amd-benchmark-dashboard-launch">Data Phoenix</a>).</p>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-42-states-move-to-stop-characterai-from-auctioning-users-chats">7. 42 states move to stop Character.AI from auctioning users&rsquo; chats</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 25, a coalition of 42 state attorneys general, led by California, intervened in Character.AI&rsquo;s Chapter 11 bankruptcy to block a planned Dec 1 auction of user data.</li>
+<li><strong>Key details:</strong></li>
+<li>The AGs say the sale covers chat histories from more than 21 million US accounts, including more than 2.1 million belonging to minors, plus data such as IP addresses.</li>
+<li>The only disclosed bidder, Smirks and Pangs Acquisition LLC, was formed in Delaware on Nov 13 and picked as the base bid the next day. Its plans for the data are unknown.</li>
+<li>Objections: no protections after the sale, possible resale, and buyers not bound by Character.AI&rsquo;s privacy policy, even though the company had told users their data would not be sold.</li>
+<li>Chatbot safety laws in California, Colorado, New York and Connecticut take effect Jan 1, 2027, and the AGs say a sale could break them. The court has not ruled.</li>
+<li><strong>Why it matters for you:</strong> conversation logs are training data, and bankruptcy is a moment when privacy promises can quietly lapse. If you ever build a product on user data, design deletion and data-minimization in from the start, and read the &ldquo;what happens if we&rsquo;re acquired&rdquo; part of privacy policies.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/">TechCrunch</a></li>
+</ul>
+<h3 id="8-new-york-bans-ai-chatbot-toys-for-five-years">8. New York bans AI chatbot toys for five years</h3>
+<ul>
+<li><strong>What happened:</strong> On Nov 24, Governor Kathy Hochul signed bill S.9408A/A.11144B, a five-year moratorium on making, distributing and selling toys with built-in AI chatbots in New York.</li>
+<li><strong>Key details:</strong></li>
+<li>It covers talking stuffed animals, dolls and robots that hold conversations over the internet.</li>
+<li>It takes effect 90 days after signing (around late February 2027), so it does not cover this holiday season.</li>
+<li>The Attorney General enforces it, with civil penalties up to $15,000 per day per violation.</li>
+<li>It follows an October New York law restricting chatbot features for minors, such as claiming to be human or building emotional dependency.</li>
+<li><strong>Why it matters for you:</strong> regulators are moving from rules about <em>what models say</em> to rules about <em>where models can be deployed</em>. Product and compliance roles for data scientists increasingly start with &ldquo;who is the user, and are they a child?&rdquo;</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot">New York State Governor&rsquo;s Office</a></li>
+</ul>
+<p><strong>Also noted:</strong> from December, ChatGPT Plus, Pro and Business subscribers will share one token-based allowance across ChatGPT and Codex, with Instant chats exempt; OpenAI hasn&rsquo;t published the limits (<a target="_blank" rel="noopener" href="https://www.techrepublic.com/article/news-chatgpt-codex-shared-usage-limits/">TechRepublic</a>).</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-gaussian-process-regression">Machine Learning: Gaussian Process Regression</h3>
+<p><strong>In one sentence:</strong> Gaussian process (GP) regression predicts a value at a new point as a weighted blend of nearby training points, and also gives an uncertainty for every prediction.</p>
+<p><strong>Intuition:</strong> imagine guessing the temperature in a town between two weather stations. You trust the nearer station more, and you&rsquo;re more confident when you&rsquo;re close to a station than when you&rsquo;re far from both. A GP formalizes that &ldquo;nearby points are similar&rdquo; idea with a <em>kernel</em>, a function that scores how similar two inputs are.</p>
+<p><strong>Formula / Tiny example:</strong> a common kernel is the squared-exponential (RBF): k(x, x&rsquo;) = exp(−(x − x&rsquo;)² / (2ℓ²)), where ℓ is the length scale. Take ℓ = 1, training points x = 0 and 1 with y = 1 and 2, no noise.
+- Kernel matrix K = [[1, 0.607], [0.607, 1]], since exp(−0.5) ≈ 0.607.
+- At x<em> = 0.5, the similarities are k</em> = [0.882, 0.882].
+- Mean = k<em>ᵀ K⁻¹ y ≈ 1.648, and variance = 1 − k</em>ᵀ K⁻¹ k<em> ≈ 0.030 (small, because x</em> is close to both points).</p>
+<pre><code class="language-python">from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import RBF
+gp = GaussianProcessRegressor(kernel=RBF(1.0), optimizer=None).fit([[0],[1]], [1,2])
+mean, std = gp.predict([[0.5]], return_std=True)   # mean ≈ 1.648
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> small-data regression, Bayesian optimization (tuning hyperparameters with few, expensive trials), spatial statistics, and active learning.</p>
+<p><strong>Common pitfalls:</strong> (1) Points that are almost identical make K nearly singular. Move the second point from 1 to 0.01 and K&rsquo;s condition number jumps to about 40,000, and in story 4 much worse cases needed ~70 bits of precision. (2) Exact GPs cost O(n³) in the number of points, so they don&rsquo;t scale past a few thousand without approximations.</p>
+<p><strong>In today&rsquo;s news:</strong> story 4 shows that this ill-conditioning can silently change the fitted hyperparameters.</p>
+<h3 id="llms-machine-unlearning">LLMs: Machine Unlearning</h3>
+<p><strong>In one sentence:</strong> machine unlearning means removing the influence of specific training data from a trained model without retraining it from scratch.</p>
+<p><strong>Intuition:</strong> retraining from scratch is like rewriting a whole textbook to remove one paragraph. It&rsquo;s correct but expensive. Unlearning tries to erase that paragraph with targeted edits, and the hard part is proving you really got it all.</p>
+<p><strong>Formula / Tiny example:</strong> the gold standard is a model retrained without the &ldquo;forget set.&rdquo; Approximate methods, such as <em>gradient ascent</em>, instead push the loss on the forget set <em>up</em> while a &ldquo;retain&rdquo; loss keeps everything else working. To audit, you run a membership-inference test: score each record by how &ldquo;familiar&rdquo; the model finds it, then compute the ROC-AUC between forget-set records and records it never saw.
+- Forget-set scores: [0.9, 0.7, 0.6, 0.4]; never-seen scores: [0.8, 0.5, 0.3, 0.2].
+- AUC = share of (forget, never-seen) pairs where the forget record scores higher = (4 + 3 + 3 + 2) / 16 = 0.75. That is well above 0.5, so the model still &ldquo;remembers.&rdquo;</p>
+<p><strong>When it&rsquo;s used:</strong> honoring data-deletion requests (such as GDPR&rsquo;s right to erasure), removing copyrighted or toxic content, and removing hazardous knowledge.</p>
+<p><strong>Common pitfalls:</strong> (1) Treating AUC ≈ 0.5 as proof without checking that the never-seen records come from the same distribution (story 3). (2) Checking only outputs: a model can stop <em>saying</em> something while still <em>representing</em> it internally (story 5).</p>
+<p><strong>In today&rsquo;s news:</strong> stories 3 and 5; story 7 shows why deletion guarantees matter in practice.</p>
+<h3 id="deep-learning-catastrophic-forgetting">Deep Learning: Catastrophic Forgetting</h3>
+<p><strong>In one sentence:</strong> catastrophic forgetting is when a neural network trained on a new task loses much of its ability on an earlier task.</p>
+<p><strong>Intuition:</strong> the same weights store every skill. Fine-tuning moves them toward the new task, and nothing tells gradient descent to protect the old one. It&rsquo;s like repainting a shared wall for a new tenant and covering the previous tenant&rsquo;s mural.</p>
+<p><strong>Formula / Tiny example:</strong> one classic fix is <em>Elastic Weight Consolidation</em> (EWC). It adds a penalty that keeps weights that mattered for the old task near their old values: penalty = (λ/2) Σᵢ Fᵢ (θᵢ − θ<em>ᵢ)², where θ</em> are the old weights and Fᵢ estimates how important weight i was.
+- Two weights with θ* = [1, 1], importance F = [2, 0.1], new θ = [1.5, 3], λ = 1.
+- Penalty = 0.5 × (2 × 0.5² + 0.1 × 2²) = 0.5 × (0.5 + 0.4) = 0.45. The important weight moved only 0.5 but contributes more than the unimportant one that moved 2.</p>
+<pre><code class="language-python">penalty = (lam / 2) * sum((F[n] * (p - old[n])**2).sum() for n, p in model.named_parameters())
+loss = task_loss + penalty
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> continual learning, fine-tuning LLMs on narrow data, and on-device models that keep learning. The simplest fix is often <em>replay</em>: mix some old-task data into the new training batches.</p>
+<p><strong>Common pitfalls:</strong> (1) Evaluating only on the new task after fine-tuning, so you never see what broke. Always keep a held-out test set from the original task. (2) Assuming that low old-task accuracy means the knowledge is gone. Story 5 shows it can still sit in the representations.</p>
+<p><strong>In today&rsquo;s news:</strong> story 5 splits forgetting into a fast behavioral stage and a slow representational stage.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/inclusionAI/Ling-3.2-air">Hugging Face: inclusionAI/Ling-3.2-air model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://technode.com/2026/11/25/ant-releases-ling-3-2-air-multimodal-model-under-mit-license/">TechNode: Ant releases Ling-3.2-air multimodal model under MIT license</a></li>
+<li><a target="_blank" rel="noopener" href="https://ultrathink.ai/news/cognition-releases-swe-2-1-kimi-k3">Ultrathink: Cognition releases SWE-2.1</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/list/cs.LG/new">arXiv: cs.LG new submissions, Nov 26, 2026 (2611.33525, 2611.33647, 2611.33302, 2611.33732, 2611.33424)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.theneuron.ai/news/magnitude-uses-your-ssd-to-run-ai-models-bigger-than-your-memory/">The Neuron: Magnitude uses your SSD to run AI models bigger than your memory</a></li>
+<li><a target="_blank" rel="noopener" href="https://aliteq.com/magnitude-run-big-moe-models-from-ssd">Aliteq: Can Magnitude run a 552B AI model on your PC?</a></li>
+<li><a target="_blank" rel="noopener" href="https://dataphoenix.info/news/llama-cpp-amd-benchmark-dashboard-launch">Data Phoenix: ggml-org launches llama.cpp benchmark dashboard for AMD</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/">TechCrunch: State AGs fight Character.AI&rsquo;s plan to auction off users&rsquo; private chats</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot">New York State Governor&rsquo;s Office: Governor Hochul signs five-year ban on AI chatbot toys</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.techrepublic.com/article/news-chatgpt-codex-shared-usage-limits/">TechRepublic: ChatGPT and Codex will share usage limits in December</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic says pretraining loss can&#x27;t be the speed limit for AI | The Daily JED</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Data Science Brief</p>
+      <h1>Anthropic says pretraining loss can&#x27;t be the speed limit for AI</h1>
+      
+      <p class="byline"><span class="by">The Daily JED</span> · Sunday, December 6, 2026 · 13 min read</p>
+      
+    </header>
+    <div class="article-body">
+<blockquote>
+<p><strong>About an 11-minute read</strong> · 8 stories · 3 concepts
+Today&rsquo;s concepts: <strong>ML:</strong> Confidence Intervals for a Proportion (When 13 out of 13 Isn&rsquo;t &ldquo;100%&rdquo;) · <strong>LLM:</strong> Pretraining vs Post-Training · <strong>Deep Learning:</strong> Domain Adaptation</p>
+</blockquote>
+<h2 class="section" id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Anthropic says pretraining loss can&rsquo;t be the speed limit for AI:</strong> its own loss curves show models with near-identical loss but very different capability, because reinforcement learning gains don&rsquo;t show up in loss.</li>
+<li><strong>OpenAI and Anthropic say their models found weaknesses in some internet cryptography:</strong> both will finish moving to post-quantum encryption by mid-2027, and Chrome will stop trusting P-256 certificate-authority keys on March 15, 2027.</li>
+<li><strong>A Cambridge AI flagged all 13 kidney cancers in a ~4,000-person screening trial</strong> using CT scans taken without contrast dye. Thirteen is a small number, and today&rsquo;s ML concept shows why.</li>
+<li><strong>MiniMax M4 is a 2.74-trillion-parameter model built to run on Huawei chips,</strong> with third-party leaderboards putting it at the top of open-weight models.</li>
+<li><strong>Nvidia missed an SEC filing deadline,</strong> citing &ldquo;material weaknesses&rdquo; in its controls tied to an investigation of CEO Jensen Huang.</li>
+</ul>
+<hr />
+<h2 class="section" id="ai-machine-learning">AI &amp; Machine Learning</h2>
+<h3 id="1-anthropic-pretraining-loss-alone-cant-decide-when-ai-is-moving-too-fast">1. Anthropic: pretraining loss alone can&rsquo;t decide when AI is moving too fast</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4 (updated Dec 5), Anthropic Chief Science Officer Jared Kaplan published a reply to OpenAI Chief Scientist Jakub Pachocki, who proposed last month that labs agree on shared limits partly based on pretraining loss.</li>
+<li><strong>Key details:</strong></li>
+<li>Anthropic published its own pretraining loss curve next to OpenAI&rsquo;s. The two use different data and code, so only the trends compare, not the heights.</li>
+<li>Kaplan&rsquo;s main point: reinforcement learning (RL) raised capability a lot with almost no change in loss. OpenAI&rsquo;s GPT-4o and o1 both sit at a loss of about 0.904, but score 127 vs 142.5 on Anthropic&rsquo;s capability index (AECI). Claude 3.5, 3.6 and 3.7 Sonnet had near-identical loss but scored 130, 133 and 140.</li>
+<li>He also argues loss can be &ldquo;Goodharted&rdquo;: a lab could make its loss look worse through choices like the learning-rate schedule or data formatting without weakening the final model.</li>
+<li>His alternative tracks three things together: overall capability after all training, models&rsquo; ability to evade monitoring, and how much AI is speeding up AI research itself.</li>
+<li><strong>Background:</strong> &ldquo;Pretraining loss&rdquo; is how badly a model predicts the next token on held-out text (lower is better). &ldquo;Goodhart&rsquo;s law&rdquo; says that once a measure becomes a target, people optimize the measure instead of the thing it was meant to track.</li>
+<li><strong>The catch / Caveats:</strong> AECI is Anthropic&rsquo;s own index, and Claude was scored at its best internal settings while OpenAI models were scored at public settings. Kaplan calls the alignment data in the post &ldquo;suggestive&rdquo; only.</li>
+<li><strong>Why it matters for you:</strong> it&rsquo;s a high-stakes version of a lesson from every stats class: one summary metric rarely captures what you care about, and a metric used as a rule invites gaming.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic</a></li>
+</ul>
+<h3 id="2-minimax-m4-a-274-trillion-parameter-model-built-for-chinese-chips">2. MiniMax M4: a 2.74-trillion-parameter model built for Chinese chips</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 3, Shanghai-based MiniMax launched M4 through its API, saying it was designed to run on Huawei&rsquo;s Ascend chips rather than Nvidia GPUs.</li>
+<li><strong>Key details:</strong></li>
+<li>2.74 trillion total parameters with 66 billion active per token (a mixture-of-experts design), and a 1-million-token context window.</li>
+<li>API price: $0.80 per million input tokens and $3.10 per million output tokens, about five times MiniMax&rsquo;s cheaper M3.1-Flash.</li>
+<li>Third-party leaderboards rank it first among open-weight models: 0.8 points above Kimi K3.1 Pro on the Vals Index, and 1,194 on the Agent Arena Index, 27 points ahead of the next open model.</li>
+<li>MiniMax&rsquo;s technical report claims 1,589 tokens per second per chip on the Ascend 950DT, partly by streaming the KV cache (the model&rsquo;s saved attention memory) from SSD.</li>
+<li><strong>The catch / Caveats:</strong> the weights are &ldquo;promised later&rdquo; with no date, so for now it&rsquo;s an API model. The chip-speed figures are self-reported.</li>
+<li><strong>Why it matters for you:</strong> export controls are pushing Chinese labs to build models around domestic hardware, and the tricks they use (offloading memory to SSD, very sparse models) are worth knowing if you ever serve models on limited GPUs.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/minimax-launches-m4-open-weight-model-aimed-at-chinese-chips-561d7495">Let&rsquo;s Data Science</a></li>
+</ul>
+<p><strong>Also noted:</strong> OpenAI posted six manuscripts (Dec 4) claiming to disprove the smooth four-dimensional Poincaré conjecture, a decades-old problem in topology. Nature reports they are not yet independently verified (<a target="_blank" rel="noopener" href="https://www.ventureatlas.org/news/2026-12-04-openai-smooth-poincare">Venture Atlas summary</a>). Separately, computer scientist Or Zamir pointed out that an intermediate theorem in OpenAI&rsquo;s Nov 24 matrix-multiplication preprint implies a new lower bound for Boolean circuits; it is also unreviewed (<a target="_blank" rel="noopener" href="https://pasqualepillitteri.it/en/news/39219/openai-matrix-preprint-hidden-circuit-lower-bound">summary with sources</a>).</p>
+<hr />
+<h2 class="section" id="research-highlights">Research Highlights</h2>
+<h3 id="3-an-ai-spots-kidney-cancer-on-ct-scans-taken-without-contrast-dye">3. An AI spots kidney cancer on CT scans taken without contrast dye</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, University of Cambridge researchers published RADAR, a deep-learning model for kidney cancer screening, in <em>Nature Health</em>.</li>
+<li><strong>Key details:</strong></li>
+<li>It was tested on almost 4,000 people in the Yorkshire Kidney Screening Trial, who had low-dose CT scans as part of lung cancer screening. Those scans use no contrast dye, which makes kidney tumors harder to see.</li>
+<li>It flagged all 13 confirmed kidney cancers, all 5 benign tumors, and 4 of 8 lesions that needed follow-up. The 4 it missed were all 18 mm or smaller.</li>
+<li>It also flagged a 2.3 cm mass the original trial had missed, which was later found and is under follow-up.</li>
+<li>In a simulation where radiologists only read AI-flagged scans, screening costs fell about 44% and radiation from follow-up scans about 29%.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Kidney tumors are easiest to see on scans with contrast dye. RADAR was trained on 1,300 <em>paired</em> scans of the same patients, with and without dye.</li>
+<li>The pairs teach the model what a tumor looks like in the harder, dye-free images, a form of domain adaptation (see Concepts).</li>
+<li><strong>The catch / Caveats:</strong> 13 cancers is a small test. The cost and radiation savings come from a simulation, not a real program, and the authors say more validation is needed before routine use.</li>
+<li><strong>Why it matters for you:</strong> &ldquo;detected every case&rdquo; sounds perfect, but with 13 cases the honest range for sensitivity is roughly 75–100% (today&rsquo;s ML concept).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://news-medical.net/news/20261204/AI-tool-detects-every-case-of-kidney-cancer-from-CT-scans.aspx">News-Medical</a></li>
+</ul>
+<h3 id="4-higher-learning-rates-pack-the-same-grammar-rule-into-fewer-neurons-arxiv261205505">4. Higher learning rates pack the same grammar rule into fewer neurons (arXiv:2612.05505)</h3>
+<ul>
+<li><strong>What happened:</strong> A paper posted Dec 3 trained 35 small Llama-style language models (90M to 371M parameters) that differ only in peak learning rate and random seed, then counted how many neurons each one uses for a grammar rule.</li>
+<li><strong>Key details:</strong></li>
+<li>For three grammar rules, it finds the fewest neurons that are both necessary and sufficient for half of the behavior.</li>
+<li>At 153M parameters, a 16x higher learning rate cut that count about 25-fold, from 154 neurons per rule on average to 6.</li>
+<li>Even at matched loss, the higher-learning-rate model used 2.7x fewer neurons. Size rankings can flip: larger models used more neurons than small ones at low learning rates but fewer at high ones.</li>
+<li><strong>The idea, simply:</strong></li>
+<li>Interpretability researchers often compare &ldquo;circuit size&rdquo; (how many parts of a network a behavior uses) across models.</li>
+<li>This paper shows the learning rate alone changes that size a lot, so the rule isn&rsquo;t getting simpler; it&rsquo;s being written more compactly.</li>
+<li><strong>The catch / Caveats:</strong> a single-author preprint on small models and three grammar rules; not peer reviewed.</li>
+<li><strong>Why it matters for you:</strong> if you compare two models and they differ in training recipe, the recipe may explain the difference. Report and match your hyperparameters.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.05505">arXiv</a></li>
+</ul>
+<h3 id="5-google-trains-reasoning-models-with-no-worked-examples-commitment-tuning">5. Google trains reasoning models with no worked examples (&ldquo;commitment tuning&rdquo;)</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, Google Research described commitment tuning, a way to train reasoning models from question-answer pairs alone, without step-by-step example solutions.</li>
+<li><strong>Key details:</strong></li>
+<li>Normally you first fine-tune on worked solutions (supervised fine-tuning, SFT), then use reinforcement learning (RL) that rewards correct answers. Without the first step, RL often stalls: a model that never gets an answer right gets no reward to learn from.</li>
+<li>One setting, q (from 0 to 1), blends the two objectives: q = 0 is plain RL with verifiable rewards and q = 1 is the SFT-style likelihood loss. Higher q gives extra weight to questions the model keeps getting wrong.</li>
+<li>Plain GRPO without prompts scored zero on FinQA, HotPotQA and MuSiQue. The new method (GARL) escaped that &ldquo;cold start&rdquo; once q was high enough, for example q ≥ 0.75 on Qwen 3 0.6B.</li>
+<li>Trade-off: with 20% wrong labels, q = 1 lost 29% of its accuracy (21.9 to 15.6 pass@1), while q = 0.75 lost at most 3%.</li>
+<li><strong>The catch / Caveats:</strong> tested only on small open models (Qwen 3, Gemma 4) and text questions, and all results are Google&rsquo;s own. The underlying paper dates from April; this is the public write-up.</li>
+<li><strong>Why it matters for you:</strong> it shows that the line between &ldquo;imitation&rdquo; and &ldquo;trial and error&rdquo; training is a dial, not a wall (see the LLM concept below).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/">Google Research</a>, <a target="_blank" rel="noopener" href="https://thenextweb.com/news/google-commitment-tuning-reasoning-models-without-rationales">The Next Web</a></li>
+</ul>
+<hr />
+<h2 class="section" id="tools-libraries">Tools &amp; Libraries</h2>
+<h3 id="6-aws-adds-copy-on-write-database-branches-and-live-aurora-to-iceberg-copies">6. AWS adds copy-on-write database branches and live Aurora-to-Iceberg copies</h3>
+<ul>
+<li><strong>What happened:</strong> At its re:Invent Data &amp; AI keynote (Dec 2), AWS previewed several data features. Two are useful for anyone who analyzes production data.</li>
+<li><strong>Key details:</strong></li>
+<li><strong>Aurora database branching (preview):</strong> makes an isolated copy of a production database for testing schema changes on real data. Branches are free to create; you pay for compute and for data you change.</li>
+<li><strong>Aurora PostgreSQL to S3 Tables (preview):</strong> chosen tables replicate continuously into Apache Iceberg tables, a few minutes behind, so you can query them with Athena, EMR or Redshift without touching the live database.</li>
+<li><strong>AWS System Tables:</strong> metadata from 20 AWS services is now published as more than 100 read-only Iceberg tables you can query with SQL.</li>
+<li><strong>Background:</strong> &ldquo;Copy-on-write&rdquo; means the branch shares storage with the original until something changes, so making one is fast and cheap. Apache Iceberg is an open table format that lets many engines (Spark, DuckDB, Athena) read the same files in cloud storage.</li>
+<li><strong>The catch / Caveats:</strong> preview features can change before general release; check pricing and region availability.</li>
+<li><strong>Why it matters for you:</strong> running heavy analysis on a copy instead of the production database is basic good practice, and these features make it easier.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">AWS Builder Center</a></li>
+</ul>
+<hr />
+<h2 class="section" id="industry-policy">Industry &amp; Policy</h2>
+<h3 id="7-openai-and-anthropic-say-their-models-found-cryptography-weaknesses-chrome-sets-a-deadline">7. OpenAI and Anthropic say their models found cryptography weaknesses; Chrome sets a deadline</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 5, OpenAI and Anthropic said in a joint statement that researchers testing unreleased models found weaknesses in some of the cryptography that protects the internet. Both reported the findings to the US government.</li>
+<li><strong>Key details:</strong></li>
+<li>They say the flaws are in the underlying math and have always existed, that they are not an immediate threat, and that they do not affect NIST&rsquo;s post-quantum standards. Methods and timelines are not being published.</li>
+<li>Both will finish moving their own systems to post-quantum cryptography by the end of the first half of 2027, much sooner than planned.</li>
+<li>On Dec 3, Google said Chrome will stop trusting certificate-authority keys that use ECDSA P-256 from March 15, 2027. Sites with affected certificate chains will show a full-page warning. BleepingComputer found such chains at Google, Cloudflare, OpenAI and the FBI, among others.</li>
+<li>Bitcoin and other cryptocurrencies sold off sharply on fears they could be exposed.</li>
+<li><strong>Background:</strong> RSA and elliptic-curve cryptography (like P-256) rest on math problems believed to be hard. Post-quantum cryptography uses different math, designed to resist quantum computers, and per the companies it doesn&rsquo;t share these weaknesses.</li>
+<li><strong>The catch / Caveats:</strong> with no technical details public, nobody outside can judge how serious the weaknesses are.</li>
+<li><strong>Why it matters for you:</strong> if you deploy anything with HTTPS, a database connection or an API key, expect certificate and library upgrades in 2027. It&rsquo;s also a live example of AI finding real research results, with the security questions that brings.</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://anthropic.com/news/joint-statement-cryptography">Anthropic</a>, <a target="_blank" rel="noopener" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat">TechCrunch</a>, <a target="_blank" rel="noopener" href="https://bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings">BleepingComputer</a></li>
+</ul>
+<h3 id="8-nvidia-misses-an-sec-deadline-as-its-board-investigates-jensen-huang">8. Nvidia misses an SEC deadline as its board investigates Jensen Huang</h3>
+<ul>
+<li><strong>What happened:</strong> On Dec 4, Nvidia told the SEC its quarterly report (10-Q) would be late because of &ldquo;material weaknesses&rdquo; in its internal controls over financial reporting.</li>
+<li><strong>Key details:</strong></li>
+<li>Nvidia said senior management &ldquo;failed to set an appropriate tone at the top&rdquo; and that managers did not report relationships as company policy requires.</li>
+<li>Outside counsel hired by the board is investigating Huang&rsquo;s relationship with a businesswoman suspected of ties to Chinese intelligence, former executive Ajay Puri, and whether Nvidia chips were illegally diverted to China.</li>
+<li>Nvidia is also reviewing shipments of high-end AI chips in Taiwan for compliance with US export rules. The filing came a day after a Senate hearing where Huang acknowledged its chips had been smuggled to China.</li>
+<li><strong>Background:</strong> A &ldquo;material weakness&rdquo; is a serious gap in a company&rsquo;s financial controls, serious enough that its reported numbers might be wrong. A 10-Q is the quarterly report US public companies must file.</li>
+<li><strong>Why it matters for you:</strong> Nvidia&rsquo;s GPUs run nearly all of today&rsquo;s AI training. Trouble there affects chip supply, cloud prices and the export-control debate behind stories like MiniMax M4 (story 2).</li>
+<li><strong>Source:</strong> <a target="_blank" rel="noopener" href="https://www.ajc.com/news/2026/12/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs/">AP via AJC</a></li>
+</ul>
+<p><strong>Also noted:</strong> California&rsquo;s AB 1609 takes effect Jan 1, 2027. Businesses with over $500M in revenue must disclose when a customer is talking to a chatbot and make a good-faith effort to connect them to a human within 15 minutes of a request (<a target="_blank" rel="noopener" href="https://hlc.com/en/publications/california-enacts-new-human-requirements-for-ai-customer-service">Hogan Lovells summary</a>).</p>
+<hr />
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<h3 id="machine-learning-confidence-intervals-for-a-proportion-when-13-out-of-13-isnt-100">Machine Learning: Confidence Intervals for a Proportion (When 13 out of 13 Isn&rsquo;t &ldquo;100%&rdquo;)</h3>
+<p><strong>In one sentence:</strong> a confidence interval for a proportion gives a range of plausible true rates (like a model&rsquo;s sensitivity) based on how many successes you saw in a limited number of tries.</p>
+<p><strong>Intuition:</strong> a new free-throw shooter makes 13 shots in a row. Impressive, but you wouldn&rsquo;t say they&rsquo;ll never miss. With 13 shots you can rule out a 50% shooter, not a 90% one.</p>
+<p><strong>Formula / Tiny example:</strong> RADAR caught 13 of 13 cancers (story 3). The point estimate is 100%. For the exact (Clopper-Pearson) 95% interval when every trial succeeds, the lower bound is 0.025^(1/n):</p>
+<ul>
+<li>n = 13: 0.025^(1/13) ≈ 0.753, so the true sensitivity is plausibly anywhere from <strong>75% to 100%</strong>.</li>
+<li>n = 130 (all caught): 0.025^(1/130) ≈ 0.972, a much tighter <strong>97% to 100%</strong>.</li>
+</ul>
+<p>A handy shortcut, the &ldquo;rule of three,&rdquo; says that with zero failures in n tries, the failure rate is probably below 3/n. Here 3/13 ≈ 23%, so sensitivity is likely above about 77%.</p>
+<pre><code class="language-python">from statsmodels.stats.proportion import proportion_confint
+low, high = proportion_confint(count=13, nobs=13, alpha=0.05, method=&quot;beta&quot;)  # Clopper-Pearson
+print(round(low, 3), high)   # 0.753 1.0
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> medical test accuracy, A/B test conversion rates, model accuracy on small test sets, survey results.</p>
+<p><strong>Common pitfalls:</strong> using the simple &ldquo;p ± 1.96·√(p(1−p)/n)&rdquo; formula when p is 0 or 1. It gives a width of zero, as if you were certain. Use Wilson or Clopper-Pearson instead. Also, a wide interval isn&rsquo;t a failed study, just an honest one.</p>
+<p><strong>In today&rsquo;s news:</strong> story 3&rsquo;s &ldquo;all 13 cancers detected&rdquo; is consistent with a true sensitivity as low as about 75%.</p>
+<h3 id="llms-pretraining-vs-post-training">LLMs: Pretraining vs Post-Training</h3>
+<p><strong>In one sentence:</strong> pretraining teaches a model general knowledge by predicting the next token over huge amounts of text, and post-training (fine-tuning and reinforcement learning) then shapes that model into a useful assistant or reasoner.</p>
+<p><strong>Intuition:</strong> pretraining is reading a whole library; post-training is an apprenticeship, first copying worked examples from a mentor (supervised fine-tuning), then practicing on real problems and getting feedback (reinforcement learning).</p>
+<p><strong>Formula / Tiny example:</strong> pretraining minimizes the average of −ln(p), where p is the probability the model gave the correct next token. If it gives the right token probability 0.4, that token&rsquo;s loss is −ln(0.4) ≈ 0.92. Lower loss means better next-token prediction.</p>
+<p>Post-training changes what the model <em>does</em> with that knowledge, often without changing this number much. In Anthropic&rsquo;s post (story 1), GPT-4o and o1 both had a loss of about 0.904, but o1, which had heavy RL, scored 142.5 vs 127 on a capability index.</p>
+<pre><code class="language-python"># the three stages, in pseudocode
+model = pretrain(model, web_text, objective=&quot;next-token loss&quot;)
+model = sft(model, worked_examples)          # imitate good answers
+model = rl(model, questions, reward=checker)  # get rewarded for correct answers
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> every chat model you use went through both stages. Open models are often released as a &ldquo;base&rdquo; (pretrained only) and an &ldquo;instruct&rdquo; or &ldquo;it&rdquo; (post-trained) version.</p>
+<p><strong>Common pitfalls:</strong> expecting a base model to follow instructions (it will just continue your text). And assuming lower pretraining loss always means a more capable model, which story 1 shows isn&rsquo;t true.</p>
+<p><strong>In today&rsquo;s news:</strong> story 5&rsquo;s commitment tuning blends the SFT and RL stages into one with a single dial.</p>
+<h3 id="deep-learning-domain-adaptation">Deep Learning: Domain Adaptation</h3>
+<p><strong>In one sentence:</strong> domain adaptation is making a model trained on one kind of data (the source domain) work well on a related but different kind (the target domain).</p>
+<p><strong>Intuition:</strong> a driver who learned in sunny California has to adapt to snowy Minnesota roads. The skill transfers, but the inputs look different enough that some adjustment is needed.</p>
+<p><strong>Formula / Tiny example:</strong> suppose a pixel-intensity feature averages 120 (std 10) in source scans and 80 (std 10) in target scans. A target value of 100 is actually <em>high</em> for its domain:</p>
+<ul>
+<li>Normalized with source statistics: (100 − 120) / 10 = <strong>−2.0</strong> (looks low, so the model is misled).</li>
+<li>Normalized with target statistics: (100 − 80) / 10 = <strong>+2.0</strong> (correct).</li>
+</ul>
+<p>Simple fixes include per-domain normalization, fine-tuning on a small labeled target set, and training on paired examples:</p>
+<pre><code class="language-python">import torch
+for p in model.backbone.parameters():   # keep general features
+    p.requires_grad = False
+opt = torch.optim.Adam(model.head.parameters(), lr=1e-4)
+for x, y in target_loader:              # small labeled target-domain set
+    loss = torch.nn.functional.cross_entropy(model(x), y)
+    opt.zero_grad(); loss.backward(); opt.step()
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> medical images from different scanners or hospitals, models trained on synthetic data and used on real data, speech models for new accents, and sentiment models moved from product reviews to tweets.</p>
+<p><strong>Common pitfalls:</strong> checking accuracy only on source-domain test data, which hides the drop on target data. And tuning on the target test set itself, which leaks information.</p>
+<p><strong>In today&rsquo;s news:</strong> RADAR (story 3) learned from 1,300 paired scans with and without contrast dye so it could work on dye-free screening scans.</p>
+<hr />
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic: Measuring model capabilities for pacing the frontier</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/minimax-launches-m4-open-weight-model-aimed-at-chinese-chips-561d7495">Let&rsquo;s Data Science: MiniMax launches M4 open-weight model aimed at Chinese chips</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ventureatlas.org/news/2026-12-04-openai-smooth-poincare">Venture Atlas: OpenAI posts a claimed disproof of the smooth 4D Poincaré conjecture</a></li>
+<li><a target="_blank" rel="noopener" href="https://pasqualepillitteri.it/en/news/39219/openai-matrix-preprint-hidden-circuit-lower-bound">Pasquale Pillitteri: OpenAI matrix preprint hides a circuit lower bound it never announced</a></li>
+<li><a target="_blank" rel="noopener" href="https://news-medical.net/news/20261204/AI-tool-detects-every-case-of-kidney-cancer-from-CT-scans.aspx">News-Medical: AI tool detects every case of kidney cancer from CT scans</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.05505">arXiv: Language Model Circuits Use Fewer Neurons at Higher Learning Rates</a></li>
+<li><a target="_blank" rel="noopener" href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/">Google Research: Commitment tuning: training reasoning models without annotated rationales</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/google-commitment-tuning-reasoning-models-without-rationales">The Next Web: Google finds a way to train reasoning AI without worked examples</a></li>
+<li><a target="_blank" rel="noopener" href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">AWS Builder Center: AWS re:Invent 2026 Data &amp; AI Keynote: what was announced</a></li>
+<li><a target="_blank" rel="noopener" href="https://anthropic.com/news/joint-statement-cryptography">Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography</a></li>
+<li><a target="_blank" rel="noopener" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat">TechCrunch: OpenAI and Anthropic say newfound cryptography vulnerabilities aren&rsquo;t an immediate threat</a></li>
+<li><a target="_blank" rel="noopener" href="https://bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings">BleepingComputer: Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ajc.com/news/2026/12/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs/">AP via AJC: Nvidia misses an SEC deadline for a quarterly report as it investigates Jensen Huang&rsquo;s affairs</a></li>
+<li><a target="_blank" rel="noopener" href="https://hlc.com/en/publications/california-enacts-new-human-requirements-for-ai-customer-service">Hogan Lovells: California enacts new human requirements for AI customer service</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

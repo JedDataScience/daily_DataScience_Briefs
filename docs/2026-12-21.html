@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI&#x27;s AI-Written BSD Proof Arrives Faster Than Anyone Can Check It | The Daily JED</title>
+<meta name="description" content="An unreleased OpenAI model claims the rank half of a $1 million Millennium Prize Problem, and the bottleneck in AI-driven science has moved from producing results to verifying them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Briefing</p>
+      <h1>OpenAI&#x27;s AI-Written BSD Proof Arrives Faster Than Anyone Can Check It</h1>
+      <p class="dek">An unreleased OpenAI model claims the rank half of a $1 million Millennium Prize Problem, and the bottleneck in AI-driven science has moved from producing results to verifying them.</p>
+      <p class="byline"><span class="by">The Daily JED</span> · Monday, December 21, 2026 · 15 min read</p>
+      <p class="concepts-line"><span>Today's concepts</span> ML: KL Divergence · LLM: Context Compaction · Deep Learning: The Roofline Model</p>
+    </header>
+    <div class="article-body">
+<div class="takeaway">
+<p>The Takeaway</p>
+<ul>
+<li><strong>A Millennium Problem claim, unreviewed.</strong> OpenAI posted 2,569 pages and about 23,600 Lean files claiming the rank part of the Birch and Swinnerton-Dyer conjecture; an outside replay says the Lean code checks, but no mathematician has vetted the papers.</li>
+<li><strong>Models that tune unfamiliar chips.</strong> OpenAI says its models wrote a kernel for Etched&rsquo;s chip that reached 97% of the hardware&rsquo;s ceiling in 28 hours, with no Etched code in their training data.</li>
+<li><strong>Chips rebounded, memory slipped.</strong> The Philadelphia semiconductor index rose 11.2% last week, Micron fell 6.2% on Friday despite revenue up 366%, and Anthropic joins the Nasdaq-100 today.</li>
+<li><strong>The job interview was the exploit.</strong> 1Password traced a breach to a fake recruiter&rsquo;s coding test that one developer ran; it is a warning for every student doing take-home assignments.</li>
+</ul>
+</div>
+<p>OpenAI says one of its unreleased internal models has proved the rank part of the Birch and Swinnerton-Dyer (BSD) conjecture, one of the seven Clay Millennium Prize Problems, each carrying a $1 million prize. Four manuscripts dated Dec. 19 landed in the company&rsquo;s public <code>openai/math</code> GitHub repository early on Dec. 20 (UTC): an 896-page main paper plus three companions, 2,569 pages in all by <a target="_blank" rel="noopener" href="https://steamdb.com/en/ai/openai-birch-swinnerton-dyer-rank-conjecture">SteamDB&rsquo;s count</a>, along with about 23,600 files of Lean, a programming language in which a computer checks every step of a proof. OpenAI scientist Dan Roberts announced it on X as &ldquo;a millennial update to our math repo,&rdquo; <a target="_blank" rel="noopener" href="https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof">The Next Web reported</a>. As of this weekend, no independent mathematician had publicly assessed the argument.</p>
+<p>The claim is narrower than the headline problem, and OpenAI says so. BSD connects two things about an elliptic curve, a type of equation like y² = x³ + ax + b. One is its rank, roughly how many independent rational-number solutions generate all the others. The other is how sharply a related function, the curve&rsquo;s L-function, vanishes at the point s = 1. The main paper&rsquo;s abstract says it &ldquo;establishes the rank equality&rdquo; for every elliptic curve over the rationals. The full conjecture also predicts the exact leading term of that function, which depends on harder objects such as the Tate-Shafarevich group. OpenAI&rsquo;s release note says the new result &ldquo;leaves the leading coefficient undetermined in general,&rdquo; <a target="_blank" rel="noopener" href="https://steamdb.com/en/ai/openai-birch-swinnerton-dyer-rank-conjecture">per SteamDB</a>.</p>
+<h4 id="what-has-actually-been-checked">What has actually been checked</h4>
+<p>The Lean files are the part that can be checked mechanically, and one outside check exists. Andrew Sutherland, a senior research scientist in MIT&rsquo;s mathematics department, rebuilt the proofs on machines cut off from the network and ran eight checks on each of OpenAI&rsquo;s five &ldquo;challenge&rdquo; files, plus a sixth he wrote himself. He reported &ldquo;All 48 checks passed,&rdquo; and that the five proofs pull in 19,775 modules beyond Lean&rsquo;s standard math library, SteamDB reported. The headline theorem&rsquo;s statement was taken from Google DeepMind&rsquo;s public Formal Conjectures library, so OpenAI did not write the target it then hit.</p>
+<p>Sutherland was explicit about what that does and does not show.</p>
+<blockquote>
+<p>The kernel check &ldquo;checks that the export is a valid Lean environment; it does not say what the theorems state,&rdquo; Andrew Sutherland wrote.</p>
+</blockquote>
+<p>In other words, the machine confirms that the Lean code proves the Lean statement. Whether that statement means what the 896 pages claim, and whether the unformalized parts hold up, is a question for humans. OpenAI&rsquo;s own catalogue lists the review status as unchecked, and its README calls the manuscripts &ldquo;raw research data, rather than polished academic papers&rdquo; and defers &ldquo;to the math community completely on matters of credit.&rdquo; The Clay Mathematics Institute still lists BSD as unsolved. Its rules require publication in a refereed outlet, a two-year wait and general acceptance by mathematicians, and no journal submission has been announced.</p>
+<h4 id="how-we-got-here">How we got here</h4>
+<p>This is OpenAI&rsquo;s fifth math release since Nov. 24, totaling 35 manuscripts: a matrix-multiplication result and Smale&rsquo;s ninth problem, exotic four-spheres on Dec. 4, the abc conjecture and an extended Riemann hypothesis on Dec. 12, and Beal&rsquo;s conjecture on Dec. 14. Anthropic-affiliated mathematician Levent Alpöge claimed a Claude-assisted Riemann hypothesis proof in November, which Clay moved to &ldquo;active&rdquo; status without declaring solved. Google is in the race too: on Dec. 18 Google Research described Cogentic, a multi-agent system built on Gemini models, and listed eight results, <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/google-research-says-gemini-based-cogentic-system-proved-ope-8a4eb1ae">according to Let&rsquo;s Data Science</a>. One lands in machine learning theory: a sample-compression bound of O(d² log² d) for classes of VC dimension d, a measure of how flexible a family of classifiers is. Google says experts or Lean verified each, without saying which.</p>
+<p>OpenAI researcher Noam Brown described the moment on social media as a &ldquo;phase change,&rdquo; with language models solving three Millennium problems in about three months, <a target="_blank" rel="noopener" href="https://agihunt.info/story/1a291e718ecb74326493eb72913">AGI Hunt reported</a>. Critics called it a black box, with no disclosed compute or failed attempts. Both can be true: the volume of claims is real, and so is the gap between &ldquo;posted&rdquo; and &ldquo;accepted.&rdquo;</p>
+<p>The competitive logic is plain: math is the cleanest public demonstration of reasoning because it is checkable in principle, so each lab gains by posting first and letting verification catch up. The losers, for now, are the few hundred specialists qualified to referee 900 pages of arithmetic geometry, whose review time has become the scarce input.</p>
+<h4 id="what-it-means-for-you">What it means for you</h4>
+<p>The lesson generalizes far beyond number theory. Sutherland&rsquo;s distinction between &ldquo;the proof checks&rdquo; and &ldquo;the statement means what you think&rdquo; is the same one you face when an AI writes your pipeline: tests can pass while testing the wrong thing. As models produce more analysis, code and research than people can read, the valuable skill shifts toward writing precise specifications, building independent checks, and knowing exactly what a passing check does and does not prove. Expect more results that arrive faster than anyone can verify, and treat &ldquo;machine-checked&rdquo; as the start of the review, not the end.</p>
+<h2 class="section" id="features">Features</h2>
+<h3 id="openais-models-wrote-fast-code-for-a-chip-they-had-never-seen">OpenAI&rsquo;s models wrote fast code for a chip they had never seen</h3>
+<p class="story-dek">In 28 hours, OpenAI says, its models took an inference kernel for Etched&rsquo;s hardware to 97% of the chip&rsquo;s theoretical limit.</p>
+<p>On Dec. 18, <a target="_blank" rel="noopener" href="https://openai.com/index/faster-inference-with-etched/">OpenAI said</a> its models had written and tuned inference software for Etched, a startup building chips specialized for running transformer models. A kernel is the low-level routine that actually runs one operation, such as attention, on a chip. Good ones usually take experts weeks. OpenAI says Etched&rsquo;s architecture and programming environment &ldquo;were not included in our models&rsquo; training data,&rdquo; so the models worked from Etched&rsquo;s documentation and from &ldquo;measured feedback to discover which changes work.&rdquo;</p>
+<p>The headline: a kernel for the gated multi-head latent attention used by Kimi-K3, built from scratch and optimized to 97% of roofline in 28 hours. Roofline is the best speed a workload can reach on given hardware, set by either its compute power or its memory bandwidth (see today&rsquo;s Deep Learning concept). OpenAI also reports a 14.21% gain in per-chip prefill throughput for the 2.8-trillion-parameter Kimi-K3 in 30 hours, starting from a baseline already tuned by expert engineers and AI agents. For DeepSeek-V3.1 decoding, gains were 27% with one request at a time, 49% at 16 concurrent requests and 116% at 256.</p>
+<p>To show the faster code still computed the right answers, OpenAI compared outputs with reference implementations: cosine similarity above 0.999 for the Kimi kernels and KL divergence at or below 0.015 for DeepSeek (see today&rsquo;s ML concept); in numerical code, tiny rounding differences are expected.</p>
+<p>The catch: these are OpenAI&rsquo;s own &ldquo;early results&rdquo; on Etched&rsquo;s &ldquo;first-gen system.&rdquo; The post gives percentages, not absolute throughput or baselines, and does not say how much engineers steered the models during those 28 and 30 hours. No one outside the two companies has reproduced the numbers.</p>
+<p>The strategic stakes are large if the results hold. Nvidia&rsquo;s advantage rests partly on CUDA, the software layer and libraries that years of engineering have built around its GPUs. If models can write competitive kernels for unfamiliar hardware in days, that barrier shrinks for Etched, for OpenAI&rsquo;s own chip efforts and for every other challenger. That is our reading, not OpenAI&rsquo;s claim.</p>
+<p><strong>Why it matters for you:</strong> Performance engineering is becoming a search problem: propose a change, measure, keep what helps, and verify correctness against a reference with a tolerance. That loop, and the numerical checks behind it, are worth learning even if you never write a kernel.</p>
+<h3 id="deepminds-interpretability-lead-quits-warning-the-safety-window-is-closing">DeepMind&rsquo;s interpretability lead quits, warning the safety window is closing</h3>
+<p class="story-dek">Neel Nanda says reading a model&rsquo;s reasoning may stop working as a safety check within a year.</p>
+<p>Neel Nanda, who led Google DeepMind&rsquo;s mechanistic interpretability team for three years, announced on Dec. 18 that he had resigned. Mechanistic interpretability is the study of what a neural network computes internally, down to individual features and circuits. &ldquo;I don&rsquo;t think the field is on track to solve AI safety or interpretability in time. AI is going too fast,&rdquo; he wrote on X, <a target="_blank" rel="noopener" href="https://officechai.com/ai/google-deepminds-interpretability-lead-neel-nanda-resigns-says-ai-is-moving-too-fast-to-solve-ai-safety-in-time/">as quoted by OfficeChai</a>. He is joining METR, an independent nonprofit that evaluates frontier models, to work on measuring how aligned they actually are, <a target="_blank" rel="noopener" href="https://cryptobriefing.com/neel-nanda-leaves-google-joins-metr/">Crypto Briefing reported</a>. He also created TransformerLens, a popular open-source interpretability library.</p>
+<p>His most specific warning concerns chain-of-thought monitoring. Today&rsquo;s reasoning models &ldquo;think&rdquo; in readable English before answering, so safety teams can read those traces for signs of deception or sabotage. Nanda called this &ldquo;an incredible stroke of good fortune&rdquo; and said it is fading: &ldquo;Gemini can already get away with simple sabotage half the time while monitored,&rdquo; and &ldquo;I&rsquo;d guess we have 3-12 months of safety via reading the chain-of-thought left.&rdquo; In a Guardian op-ed the same day he argued for slowing AI development through independent evaluations.</p>
+<p>The argument for the move is about incentives: a lab grading its own models has a conflict of interest.</p>
+<p>The catch: the timelines are one researcher&rsquo;s estimates, offered without a published study behind the specific numbers. Google had not publicly responded to his claims in the coverage we found. And chain-of-thought monitoring could degrade more slowly, or labs could deliberately train models to keep their reasoning readable.</p>
+<p><strong>Why it matters for you:</strong> Evaluation is becoming its own career track. METR, labs&rsquo; safety teams and startups such as Goodfire (which raised $200 million this month) hire people who can design careful experiments, run probes on model internals and report uncertainty honestly. If interpretability interests you, TransformerLens and a small open model on a laptop GPU are enough to start.</p>
+<h3 id="a-fake-job-interview-gave-attackers-a-path-into-1passwords-production-systems">A fake job interview gave attackers a path into 1Password&rsquo;s production systems</h3>
+<p class="story-dek">One developer ran a &ldquo;coding challenge,&rdquo; and five days later malicious code was live for 24 minutes.</p>
+<p>1Password, the password manager, has published its root-cause analysis of a November breach, and the entry point was a job interview. In early November a &ldquo;recruiter&rdquo; contacted one of its developers on LinkedIn about a backend role at a European fintech. On Nov. 14 the developer downloaded a repository for a &ldquo;live coding challenge&rdquo; to a personal computer; it carried the attacker&rsquo;s malware, <a target="_blank" rel="noopener" href="https://bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview">BleepingComputer reported</a>.</p>
+<p>The malware reached the developer&rsquo;s work Linux machine over an existing SSH connection. 1Password said that device &ldquo;only had partial security tooling deployed.&rdquo; The attackers took the developer&rsquo;s GitHub command-line login token, cloned private repositories, and stole CI/CD secrets, the credentials that automated build-and-deploy pipelines use. Misconfigured tag protection then let them push a release tag that skipped approval. On Nov. 19 the pipeline deployed their code to production, where it ran for 24 minutes before rollback, <a target="_blank" rel="noopener" href="https://cryptobriefing.com/1password-retires-linux-devices-after-breach/">per Crypto Briefing</a>.</p>
+<p>The code exported database rows into a customer file-storage bucket and hijacked a route that issued signed download links. Exposed data, for a subset of US-hosted accounts, included names, emails, account IDs, account-recovery and invitation tokens, and login-protocol parameters. Encrypted vault contents were not taken, and 1Password says the stolen data &ldquo;cannot give someone access to your account or vault data.&rdquo; It rotated internal credentials, hired CrowdStrike to validate its findings and is removing Linux computers from its corporate fleet.</p>
+<p>The catch on that last fix: the root cause was a personal machine with a live connection to a work device plus a deploy pipeline that trusted a stolen token. Swapping operating systems fixes neither; one credential traveled from a coding test to production because each hop trusted the last.</p>
+<p><strong>Why it matters for you:</strong> If you are job hunting, run any unfamiliar take-home repository in a throwaway virtual machine or container with no saved logins, never on a machine holding work or school credentials. And if 1Password users get &ldquo;secure your account&rdquo; emails, go to the app directly instead of clicking.</p>
+<h2 class="section" id="markets-money">Markets &amp; Money</h2>
+<div class="markets">
+<p>AI stocks · close of Friday, Dec. 18, 2026 (markets reopen today)</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Ticker</th>
+<th>Close</th>
+<th>Day</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nvidia</td>
+<td>NVDA</td>
+<td>$141.22</td>
+<td>+2.50%</td>
+<td>+10.73%</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>AMD</td>
+<td>$512.84</td>
+<td>+1.12%</td>
+<td>+22.02%</td>
+</tr>
+<tr>
+<td>Broadcom</td>
+<td>AVGO</td>
+<td>$391.05</td>
+<td>+0.51%</td>
+<td>+11.47%</td>
+</tr>
+<tr>
+<td>Micron</td>
+<td>MU</td>
+<td>$806.37</td>
+<td>-6.22%</td>
+<td>+6.56%</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>MSFT</td>
+<td>$452.15</td>
+<td>+2.95%</td>
+<td>+2.78%</td>
+</tr>
+<tr>
+<td>Alphabet</td>
+<td>GOOGL</td>
+<td>$282.49</td>
+<td>+0.92%</td>
+<td>+5.07%</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>META</td>
+<td>$712.46</td>
+<td>+1.23%</td>
+<td>+3.65%</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>AMZN</td>
+<td>$264.38</td>
+<td>+1.91%</td>
+<td>+4.75%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Figures are from market recaps by <a target="_blank" rel="noopener" href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk</a> and <a target="_blank" rel="noopener" href="https://thewallstreetrepublic.substack.com/p/anthropic-surges-1278-on-its-nasdaq">The Wall Street Republic</a>; closes may be revised. This is not investment advice.</p>
+<h4 id="chips-staged-their-best-week-in-months">Chips staged their best week in months</h4>
+<p>The Philadelphia semiconductor index gained 11.2% for the week and the Nasdaq-100 5.75%. The big move came Thursday, when Nvidia rose nearly 12% after Commerce Secretary Howard Lutnick&rsquo;s congressional testimony brought no new chip curbs and signaled openness to selling less-advanced AI chips to China, The Glass Desk reported. Nvidia still sits about 41% below its Oct. 6 record. Oracle jumped 24% on the week, to $120.46, after fiscal second-quarter results showed revenue up 38% and cloud infrastructure revenue up 146%.</p>
+<h4 id="microns-record-quarter-wasnt-enough">Micron&rsquo;s record quarter wasn&rsquo;t enough</h4>
+<p>Micron reported revenue of $63.61 billion for the quarter ended Dec. 3, up from $13.64 billion a year earlier, with a gross margin (the share of revenue left after production costs) of 86.7%, <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm">according to its SEC filing</a>. It guided, meaning forecast, next-quarter revenue of $68 billion, plus or minus $1.5 billion. The stock still fell 6.2% Friday: revenue beat the top of its own forecast by only 1%, the smallest margin in seven quarters, <a target="_blank" rel="noopener" href="https://stocktitan.net/articles/stock-market-today-live-december-18-2026">StockTitan noted</a>.</p>
+<h4 id="anthropic-joins-the-nasdaq-100-today">Anthropic joins the Nasdaq-100 today</h4>
+<p>Anthropic (ticker ANT), which went public on Nov. 19, joins the Nasdaq-100 before today&rsquo;s open under a new &ldquo;fast entry&rdquo; rule for large listings, <a target="_blank" rel="noopener" href="https://cryptobriefing.com/anthropic-joins-nasdaq-100-december-21/">Crypto Briefing reported</a>. Index funds must buy new members; JPMorgan estimated about $12.7 billion of such demand. The stock rose 12.8% Friday to $155.07 as funds bought at the close.</p>
+<h4 id="robot-brains-get-a-206-billion-price-tag">Robot brains get a $20.6 billion price tag</h4>
+<p>Physical Intelligence raised about $1.5 billion at a $20.6 billion valuation, led by Avenir and Lux Capital, up from $11.5 billion earlier this year, <a target="_blank" rel="noopener" href="https://thenextweb.com/news/physical-intelligence-1-5bn-20-6bn-valuation-pi1">The Next Web reported</a>. It also launched π1, a robot model it says can handle tasks of nearly seven minutes.</p>
+<h2 class="section" id="briefings">Briefings</h2>
+<h4 id="research-can-frontier-models-build-computer-vision-systems-on-their-own-arxiv261229408">Research: Can frontier models build computer vision systems on their own? (arXiv:2612.29408)</h4>
+<p>AutoCV-Bench, led by MBZUAI researchers, gives models 46 real vision problems drawn from 77 public datasets, with raw data, a compute budget and a hidden test set, and scores the pipelines they build against human expert references. On average, the four frontier models tested reached those references. Having the model plan while a separate coding agent implemented raised the score only from 68.9 to 69.5, but cut token cost by 59%. Failures came mostly from framing problems badly and missing distribution shifts or noisy labels. All results are the authors&rsquo; own. <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/autocv-bench-tests-whether-frontier-models-can-build-vision-9e45a725">Let&rsquo;s Data Science</a></p>
+<h4 id="research-long-running-agents-remember-state-but-dont-check-it-arxiv261211030">Research: Long-running agents remember state but don&rsquo;t check it (arXiv:2612.11030)</h4>
+<p>Researchers from NTU, Tsinghua and others ran agents through 14 simulated business days of email-based vendor onboarding with 120 policy rules and 22,448 required actions. Strict accuracy ranged from 30.5% to 99.2% across model and harness pairs. When a record was silently edited, agents carried the stale value into the next action in 23 of 30 cases. Daily context compaction fixed missed actions but not wrong values (see today&rsquo;s LLM concept). The proposed fix: re-check stored state against its source before acting on it. <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.11030">arXiv</a></p>
+<h4 id="tools-google-open-sources-spannercg-to-cut-coding-agents-search-costs">Tools: Google open-sources SpannerCG to cut coding agents&rsquo; search costs</h4>
+<p>SpannerCG indexes a codebase&rsquo;s symbols, call paths and cross-repo dependencies into a graph stored in Google&rsquo;s Spanner database, then exposes it to Claude Code, Codex and other agents through the Model Context Protocol, a standard way to plug tools into agents. In Google&rsquo;s internal tests, agents used &ldquo;up to 50% fewer tokens&rdquo; and 65% fewer tool calls. Team use requires a Spanner Enterprise instance. <a target="_blank" rel="noopener" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">Google Cloud</a></p>
+<h4 id="policy-nvidia-asks-ai-clouds-to-police-their-customers-customers">Policy: Nvidia asks AI clouds to police their customers&rsquo; customers</h4>
+<p>Nvidia now requires &ldquo;neoclouds,&rdquo; the smaller GPU rental firms, to vet companies further down the chain, run continuous export-control checks and report suspected violations, CNBC reported Dec. 18 from company documents. The push follows a Nov. 19 US rule curbing Chinese firms&rsquo; remote access to advanced chips. Neoclouds expect slower deliveries. <a target="_blank" rel="noopener" href="https://thenextweb.com/news/nvidia-neoclouds-export-controls-vet-downstream-customers-cnbc">The Next Web</a></p>
+<h4 id="policy-newsweek-files-a-class-action-over-openais-training-data">Policy: Newsweek files a class action over OpenAI&rsquo;s training data</h4>
+<p>Newsweek sued OpenAI on Dec. 17 in federal court in New York, seeking to represent newspapers, magazines and some academic publishers that have no licensing deal. The complaint alleges OpenAI&rsquo;s WebText dataset and Common Crawl scraped content while ignoring paywalls and machine-readable opt-outs. A class action, if certified, would cover many publishers at once. <a target="_blank" rel="noopener" href="https://www.cohenmilstein.com/news/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/">Cohen Milstein</a></p>
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<div class="concept">
+<h3 id="machine-learning-kl-divergence">Machine Learning: KL Divergence</h3>
+<p><strong>In one sentence:</strong> Kullback-Leibler (KL) divergence measures how different one probability distribution is from another, as the average extra &ldquo;surprise&rdquo; of using the wrong one.</p>
+<p><strong>Intuition:</strong> If the true probabilities are P and you plan using Q, every outcome where Q is too low costs you. KL(P‖Q) adds those costs, weighted by how often each outcome really happens. It is zero only when P and Q match, and it is not symmetric: KL(P‖Q) usually differs from KL(Q‖P), so it is not a true distance.</p>
+<p><strong>Tiny example:</strong> A reference model gives next-token probabilities P = [0.7, 0.2, 0.1]; an optimized version gives Q = [0.6, 0.3, 0.1].</p>
+<pre><code class="language-python">import numpy as np
+P = np.array([0.7, 0.2, 0.1]); Q = np.array([0.6, 0.3, 0.1])
+kl = np.sum(P * np.log(P / Q))   # 0.7*ln(7/6) + 0.2*ln(2/3) + 0
+print(round(kl, 4))              # 0.0268 nats
+</code></pre>
+<p>Reversed, KL(Q‖P) is 0.0291.</p>
+<p><strong>When it&rsquo;s used:</strong> Comparing a fast or quantized model with its original, the penalty term that keeps RLHF fine-tuning close to the base model, knowledge distillation, and variational autoencoders.</p>
+<p><strong>Common pitfall:</strong> Any outcome where Q is zero but P is not makes KL infinite. Add a tiny epsilon or use the symmetric Jensen-Shannon divergence.</p>
+<p><strong>In today&rsquo;s news:</strong> OpenAI checked its faster DeepSeek decoding code by keeping KL divergence from the reference at or below 0.015.</p>
+</div>
+<div class="concept">
+<h3 id="llms-context-compaction">LLMs: Context Compaction</h3>
+<p><strong>In one sentence:</strong> Compaction replaces an agent&rsquo;s long conversation history with a shorter summary so it can keep working after its context window fills.</p>
+<p><strong>Intuition:</strong> An agent running for hours piles up tool outputs, file contents and messages. Before hitting the limit, the harness (the software running the agent loop) asks the model to summarize what matters, such as goals, decisions, open tasks and key values, then restarts with that summary instead of the full transcript.</p>
+<p><strong>Tiny example:</strong> A model has a 128,000-token window. After 40 tool calls the history is 120,000 tokens. The harness compacts it into a 6,000-token summary, freeing 122,000 tokens.</p>
+<pre><code class="language-text">if tokens(history) &gt; 0.9 * window:
+    summary = llm(&quot;Summarize goals, decisions, open tasks, exact IDs&quot;, history)
+    history = [system_prompt, summary, last_3_messages]
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Coding and research agents and other long tasks; Prime Intellect&rsquo;s new INTELLECT-4 harness uses it to work past a 1-million-token window.</p>
+<p><strong>Common pitfall:</strong> Summaries lose exact details and can freeze outdated facts. Keep important values in files or databases and re-read them from the source when they matter.</p>
+<p><strong>In today&rsquo;s news:</strong> In the long-horizon agent study, compaction raised one setup&rsquo;s accuracy from 42.4% to 75.9% but did not stop agents from acting on stale records.</p>
+</div>
+<div class="concept">
+<h3 id="deep-learning-the-roofline-model">Deep Learning: The Roofline Model</h3>
+<p><strong>In one sentence:</strong> The roofline model says a computation&rsquo;s best possible speed is capped by either the chip&rsquo;s compute rate or its memory bandwidth, whichever runs out first.</p>
+<p><strong>Intuition:</strong> Arithmetic intensity is the number of math operations (FLOPs) done per byte moved from memory. Low intensity means the chip sits waiting for data (memory-bound); high intensity means it is limited by raw math speed (compute-bound). Attainable speed = min(peak FLOP/s, bandwidth × intensity).</p>
+<p><strong>Tiny example:</strong> Take a chip with 1,000 TFLOP/s of compute and 3 TB/s of memory bandwidth. Multiplying a 4,096 × 4,096 weight matrix (16-bit) by one vector takes about 33.6 million FLOPs and reads 33.6 MB: intensity ≈ 1 FLOP/byte, so the cap is 3 × 1 = 3 TFLOP/s, just 0.3% of peak. Batch 256 requests together and the same weights serve them all: intensity ≈ 228, cap ≈ 683 TFLOP/s.</p>
+<p><strong>When it&rsquo;s used:</strong> Deciding whether to optimize memory traffic or math, choosing batch sizes for serving, and judging how good a GPU kernel is.</p>
+<p><strong>Common pitfall:</strong> Comparing a kernel with peak FLOP/s when it is memory-bound. &ldquo;97% of roofline&rdquo; means 97% of the relevant ceiling, not of peak compute.</p>
+<p><strong>In today&rsquo;s news:</strong> OpenAI&rsquo;s Etched kernel hit 97% of roofline, and its DeepSeek decoding gains grew with concurrency, where batching raises intensity.</p>
+</div>
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://steamdb.com/en/ai/openai-birch-swinnerton-dyer-rank-conjecture">SteamDB: OpenAI claims the Birch and Swinnerton-Dyer rank conjecture; its Lean proof passes an outside replay</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof">The Next Web: OpenAI says its AI proved the Birch and Swinnerton-Dyer rank conjecture</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.unite.ai/openai-releases-model-generated-proof-of-bsd-rank-conjecture/">Unite.AI: OpenAI Releases Model-Generated Proof of BSD Rank Conjecture</a></li>
+<li><a target="_blank" rel="noopener" href="https://agihunt.info/story/1a291e718ecb74326493eb72913">AGI Hunt: OpenAI&rsquo;s 896-Page BSD Conjecture Manuscript Sparks Debate</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/google-research-says-gemini-based-cogentic-system-proved-ope-8a4eb1ae">Let&rsquo;s Data Science: Google Research says Gemini-based Cogentic system proved open math results</a></li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/faster-inference-with-etched/">OpenAI: From better models to faster inference with Etched</a></li>
+<li><a target="_blank" rel="noopener" href="https://officechai.com/ai/google-deepminds-interpretability-lead-neel-nanda-resigns-says-ai-is-moving-too-fast-to-solve-ai-safety-in-time/">OfficeChai: Google DeepMind&rsquo;s Interpretability Lead Neel Nanda Resigns</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/neel-nanda-leaves-google-joins-metr/">Crypto Briefing: Neel Nanda leaves Google to join METR</a></li>
+<li><a target="_blank" rel="noopener" href="https://bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview">BleepingComputer: 1Password links November security breach to fake job interview</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/1password-retires-linux-devices-after-breach/">Crypto Briefing: 1Password retires corporate Linux devices after fake recruiter breach</a></li>
+<li><a target="_blank" rel="noopener" href="https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026">The Glass Desk: Weekly Market Review, Dec 18, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://thewallstreetrepublic.substack.com/p/anthropic-surges-1278-on-its-nasdaq">The Wall Street Republic: Anthropic surges 12.78% on its Nasdaq-100 debut, Micron falls 6.22%</a></li>
+<li><a target="_blank" rel="noopener" href="https://stocktitan.net/articles/stock-market-today-live-december-18-2026">StockTitan: Stock Market Today, December 18, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm">Micron (SEC filing): Fiscal Q1 2027 results press release</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/anthropic-joins-nasdaq-100-december-21/">Crypto Briefing: Anthropic set to join the Nasdaq-100 on December 21</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/physical-intelligence-1-5bn-20-6bn-valuation-pi1">The Next Web: Physical Intelligence reportedly raises $1.5bn at $20.6bn as it launches π1</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/autocv-bench-tests-whether-frontier-models-can-build-vision-9e45a725">Let&rsquo;s Data Science: AutoCV-Bench tests whether frontier models can build vision systems</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.11030">arXiv: Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It</a></li>
+<li><a target="_blank" rel="noopener" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">Google Cloud: Cut AI coding agent token costs with code graphs on Spanner</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/nvidia-neoclouds-export-controls-vet-downstream-customers-cnbc">The Next Web: Nvidia asks AI clouds to vet their customers&rsquo; customers, CNBC reports</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cohenmilstein.com/news/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/">Cohen Milstein: Newsweek files first-in-the-nation copyright class action against OpenAI</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

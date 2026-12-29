@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic Admits a Hidden Claude Desktop Check Reached Too Far | The Daily JED</title>
+<meta name="description" content="A fraud test that quietly profiled users&#x27; computers for 12 days has been pulled, and the episode shows how much access desktop AI apps now hold and how little users are told about it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Briefing</p>
+      <h1>Anthropic Admits a Hidden Claude Desktop Check Reached Too Far</h1>
+      <p class="dek">A fraud test that quietly profiled users&#x27; computers for 12 days has been pulled, and the episode shows how much access desktop AI apps now hold and how little users are told about it.</p>
+      <p class="byline"><span class="by">The Daily JED</span> · Tuesday, December 29, 2026 · 14 min read</p>
+      <p class="concepts-line"><span>Today's concepts</span> ML: The Hashing Trick (Feature Hashing) · LLM: Continued Pretraining (Adapting a Base Model to Your Domain) · Deep Learning: The Update-to-Weight Ratio (How Big a Step Really Is)</p>
+    </header>
+    <div class="article-body">
+<div class="takeaway">
+<p>The Takeaway</p>
+<ul>
+<li><strong>A device check backfires.</strong> Anthropic says a hidden fraud test in Claude Desktop ran on under 10% of personal accounts from Dec. 15 to 27 and that its code &ldquo;was broader than the test required.&rdquo;</li>
+<li><strong>Nvidia wants its own models.</strong> Jensen Huang says Nvidia will be &ldquo;a frontier AI model company&rdquo; and will rent some chips instead of selling them, putting it closer to competing with its biggest customers.</li>
+<li><strong>Data centers meet the neighbors.</strong> SpaceX&rsquo;s $50 billion Arizona campus faces four appeals, and OpenAI and Anthropic are paying up to $295,000 for staff whose job is to calm local opposition.</li>
+<li><strong>NumPy 2.6 is out.</strong> The Dec. 28 release adds <code>np.top_k</code> and a one-pass <code>np.minmax</code>, speeds up small reductions and requires Python 3.12 or newer.</li>
+</ul>
+</div>
+<p>Anthropic has switched off and is removing a hidden device-inspection module from its Claude apps after an independent developer published a teardown showing what it could read from users&rsquo; computers. In a <a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">support article</a>, the company said the &ldquo;fraud prevention test&rdquo; ran in Claude Desktop from Dec. 15 to Dec. 27 on fewer than 10% of Free, Pro, Max and Ultra accounts, and that a similar test in its iOS and Android apps has also been turned off. Anthropic said the test did not read chats, documents or anything users typed, and that the collected data is being deleted except where the law requires it to be kept.</p>
+<p>The admission that drew the most attention was about scope rather than intent:</p>
+<blockquote>
+<p>Anthropic wrote that &ldquo;this code was broader than the test required, and could have allowed for access to data that we did not collect.&rdquo;</p>
+</blockquote>
+<h4 id="what-the-module-did">What the module did</h4>
+<p>The code shipped as an encrypted file named <code>umber-finch.bin</code>. According to <a target="_blank" rel="noopener" href="https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174">Gizmodo</a>, a pseudonymous developer who works on the unofficial LiteLoaderCC project went looking after several of their own Claude accounts were banned earlier this month. On Christmas Day they inspected the Windows client&rsquo;s network traffic and found that the file was decrypted using Anthropic&rsquo;s servers about 30 seconds after login. Their analysis, run on an offline Windows machine, found the module could make 153 system queries and assemble a 136-field report. It covered hardware identifiers, keys from the TPM (a security chip on the motherboard), antivirus and BitLocker status, listening network ports, checks for virtual machines and proxies, and a count of keyboard and mouse events over five seconds, though not which keys were pressed.</p>
+<p>The capability was wider than what was actually requested. In one live session, the server asked for 26 checks, <a target="_blank" rel="noopener" href="https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic">The Next Web reported</a>. Anthropic&rsquo;s own list of what it collected is narrower still: hashed machine IDs, serial numbers and TPM public keys; processor, memory, graphics card and disk model; operating system, disk encryption and antivirus status; connection type, including VPN or proxy use; time zone, language and country; whether the device is remotely accessed or managed by an employer or school; and the presence of tools used to disguise a device. Team, Enterprise and API accounts, and Claude Code in the terminal, were not included.</p>
+<p>The timeline was fast once the teardown went public. Addy Osmani, who works on Claude Code, confirmed the test on X on Sunday, Dec. 27, describing it as a way &ldquo;to help us catch account farms.&rdquo; On Monday, Desktop versions 20.3155.2 and 19.39161.8 shipped without the file. Osmani later said he had not been involved and had pushed for the checks to be turned off, <a target="_blank" rel="noopener" href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/">according to Digital Trends</a>. On Tuesday, <a target="_blank" rel="noopener" href="https://officechai.com/ai/anthropic-reveals-its-spyware-code-was-also-present-in-its-ios-and-android-apps/">OfficeChai reported</a> that the support page had been updated to disclose the mobile test, whose code stays on phones until users install an update.</p>
+<h4 id="why-anthropic-built-it">Why Anthropic built it</h4>
+<p>The stated target is a real problem. Anthropic says a spike in abuse came from bulk-created fake accounts resold to people it had banned or to users in regions it does not serve. Device fingerprinting, which combines many small hardware and software traits into an identifier that is hard to fake, is a standard way to link thousands of accounts back to a few machines. Banks and ticketing sites use it routinely.</p>
+<p>The trouble is how it was done. The test was not described in the app, there was no setting to turn it off, and Anthropic&rsquo;s privacy policy mentions device identifiers and fraud prevention but not antivirus checks or input counting, as Digital Trends noted. Eligibility was based on a user&rsquo;s plan, not their device, so a personal account used on a work laptop could have been inspected. Critics went further: cryptographer Nadim Kobeissi called the app malware, and Gary Marcus described keystroke collection that the original teardown says did not happen. It is also not the first incident this year. In July, Anthropic removed undisclosed code from Claude Code that looked for users in China, TNW noted.</p>
+<h4 id="who-wins-who-loses">Who wins, who loses</h4>
+<p>The immediate cost is trust, at a delicate moment. Anthropic&rsquo;s newest models are pitched as agents that can operate a user&rsquo;s computer, and that pitch depends on users believing the software does only what it says. Competitors gain an easy talking point, and Hacker News threads were full of users describing moves to Mistral, DeepSeek and local models, though such anecdotes say little about actual churn. Legitimate users caught in earlier ban waves also have a new question: Anthropic has not said whether any bans relied on this data. Another Anthropic employee acknowledged on Dec. 16 that &ldquo;some legit accounts got caught&rdquo; in a recent round.</p>
+<p>There is a regulatory angle too. European privacy rules generally require consent before an app reads information stored on a user&rsquo;s device unless that access is strictly necessary for the service, and fraud prevention sits in a gray zone. No regulator has said anything publicly.</p>
+<p>The caveats matter. The 136-field figure comes from an independent analysis that Anthropic has not confirmed, and not every command in the module could be decoded. Anthropic&rsquo;s statement about what it did not collect cannot be independently verified, and the company has not said how many accounts were actually profiled.</p>
+<h4 id="what-it-means-for-you">What it means for you</h4>
+<p>If you use AI desktop apps for school or work, treat them like any software with broad system access: update promptly, read what permissions they request and keep sensitive work on managed accounts with clear data agreements. If you build ML systems, the episode is a case study in data minimization, the principle of collecting only what a model needs. A fraud classifier may perform best with 136 features, but every extra field is a liability if users never agreed to it. Being able to say exactly what you collect, why and for how long is part of the job.</p>
+<h2 class="section" id="features">Features</h2>
+<h3 id="nvidia-says-it-will-build-frontier-models-and-rent-chips-instead-of-selling-them">Nvidia says it will build frontier models, and rent chips instead of selling them</h3>
+<p class="story-dek">Jensen Huang&rsquo;s new plan would make the world&rsquo;s biggest chip supplier a model maker and a landlord, which puts it closer to its own customers.</p>
+<p>Nvidia will be &ldquo;a frontier AI model company,&rdquo; chief executive Jensen Huang said on the No Priors podcast released Dec. 22, remarks widely reported over the weekend. &ldquo;With the exception of language, we are the frontier,&rdquo; he said, <a target="_blank" rel="noopener" href="https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html">according to TechSpot</a>, pointing to Nvidia&rsquo;s open models for physical AI (Cosmos), humanoid robots (GR00T), self-driving (Alpamayo) and biology (BioNeMo).</p>
+<p>Language is where Nvidia trails, and the plan there is a division of labor. Nvidia trains a strong open base model and partners such as Mistral, Perplexity and Cognition fine-tune it for their products. &ldquo;We build the fundamental core, they fine-tune it,&rdquo; Huang said. Mistral&rsquo;s 422-billion-parameter Mistral 5 Flash, released Dec. 17, was pre-trained jointly with Nvidia&rsquo;s Nemotron team, <a target="_blank" rel="noopener" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers">Tom&rsquo;s Hardware reported</a>, and Huang expects the next Nemotron to bring Nvidia &ldquo;very close to the frontier.&rdquo; He did not claim Nvidia would overtake OpenAI, Anthropic, Google or xAI in general-purpose models.</p>
+<p>The second change is commercial. &ldquo;Rather than selling the product, we are essentially going to be renting the product,&rdquo; Huang said, adding that Nvidia would keep ownership of its technology &ldquo;wherever there are questions&rdquo; and monitor some assets for decades, through disposal. The idea answers Washington&rsquo;s worry about chips being diverted to China, a worry now written into the export-control law taking effect Jan. 1. Nvidia is hiring intelligence-community veterans and adding a chief compliance officer who reports to the board. Huang called renting a route to &ldquo;one of the largest recurring revenues businesses in the world.&rdquo; Recurring revenue means predictable income from ongoing contracts, which investors usually value more than one-off sales.</p>
+<p>The tension is with customers. Cloud providers that rent out Nvidia GPUs could find Nvidia renting the same chips against them, and labs buying Nvidia hardware now face a supplier that also ships competing models. The biggest case is SpaceX, which owns xAI: the New York Times reported Dec. 23 that SpaceX is on track to buy about $250 billion of Nvidia chips in 2027, <a target="_blank" rel="noopener" href="https://finance.yahoo.com/technology/ai/articles/jensen-huang-nvidia-going-frontier-155126937.html">as summarized by Yahoo Finance</a>, about 34% of the $727 billion analysts expect Nvidia to earn in the fiscal year ending January 2028. That figure is a reported projection, not a disclosed order.</p>
+<p>The catch is that this is a stated intention, not a product. No Nemotron release date or rental pricing was given, and Nvidia&rsquo;s pending $12.93 billion purchase of Hugging Face is still under antitrust review in the US and Europe.</p>
+<p><strong>Why it matters for you:</strong> If Nvidia keeps funding strong open base models, the default starting point for fine-tuning projects gets better and stays free to download. Learning to adapt a base model to a narrow task, the skill Huang is betting partners will pay for, is becoming more valuable than training from scratch.</p>
+<h3 id="the-ai-build-outs-new-bottleneck-is-the-county-meeting">The AI build-out&rsquo;s new bottleneck is the county meeting</h3>
+<p class="story-dek">Four appeals against SpaceX&rsquo;s Arizona campus and six-figure &ldquo;community engagement&rdquo; jobs show that local permission now gates AI computing.</p>
+<p>SpaceX&rsquo;s proposed $50 billion Colossus 3 data center near Willcox, Arizona, now faces four appeals, <a target="_blank" rel="noopener" href="https://www.ibtimes.co.uk/elon-musks-50b-spacex-data-centre-faces-four-appeals-after-proposing-expansion-1351-acres-1841102">IBTimes UK reported</a>. Cochise County&rsquo;s planning commission approved the project 7-2 on Dec. 9, with 13 conditions, for a 747-acre site. SpaceX has since proposed expanding to 1,351 acres. Filed on Dec. 22 and 23, the appeals come from local residents and a coalition including the Sierra Club, the Center for Biological Diversity and the Tucson Bird Alliance. They challenge the commission&rsquo;s authority, the public-notice process, round-the-clock construction and the threat to wintering sandhill cranes at nearby Willcox Playa.</p>
+<p>The scale explains the fight. The campus could draw up to six gigawatts, and Arizona&rsquo;s attorney general estimated peak demand at nearly 20% of the state&rsquo;s generating capacity. A county staff review said some dust and noise impacts &ldquo;are incapable of being fully mitigated.&rdquo; A petition against the project has more than 22,000 signatures. SpaceX points to about 1,000 permanent jobs, $34 million to $103 million a year in added property tax and $3.6 billion it would fund in electrical infrastructure. The county board may hear the appeals around Jan. 15.</p>
+<p>The labs are responding by hiring. Anthropic is advertising community engagement managers in Ohio, Texas, Montana and other states at $265,000 to $295,000 a year, <a target="_blank" rel="noopener" href="https://www.ibtimes.com/anthropic-openai-data-center-community-engagement-jobs-3811311">IBTimes reported</a>, roughly four times the average US wage. OpenAI&rsquo;s Texas posting pays $177,000 to $251,000 plus equity, and lists a goal to &ldquo;reduce risk of opposition.&rdquo; Citing Modo Energy, the <a target="_blank" rel="noopener" href="https://www.aiaffairs.com/audio/2026-12-28/">AI Affairs briefing</a> said community opposition and local moratoriums accounted for 62% of the 232 US data center projects halted, cancelled or withdrawn this year. A moratorium is a temporary local ban on new projects of a given type.</p>
+<p>The catch: a delayed permit is not a cancelled project, and Modo&rsquo;s count includes projects that may have stalled for financing reasons too. Appeals rarely overturn approvals outright; the IBTimes UK report notes these have not yet shown the commission acted unlawfully.</p>
+<p><strong>Why it matters for you:</strong> Computing capacity is the input every AI product depends on, and it is increasingly limited by power, water and politics, not only by chips. That shapes what models cost to run, and it creates analytical work: grid-demand forecasting, site selection and environmental modeling are growing data science niches.</p>
+<h2 class="section" id="markets-money">Markets &amp; Money</h2>
+<h4 id="chips-edge-up-while-the-broader-market-slips">Chips edge up while the broader market slips</h4>
+<p>On Monday, Dec. 28, the VanEck Semiconductor ETF (SMH), a fund that tracks a basket of chip stocks, rose 0.72% to $451.88, even as the Nasdaq fell 0.38%, <a target="_blank" rel="noopener" href="https://whateversignal.substack.com/p/whatever-signal-closing-wrap-monday-87f">Whatever Signal&rsquo;s closing wrap reported</a>. AMD gained 0.6%, Micron fell 1.8% and Nvidia closed essentially flat at $141.85, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/nvda/">per StockAnalysis</a>. Chips had opened lower on worries about the export-control law, so the close marked a recovery. For scale, Nvidia has lost $2.9 trillion in market value, the total worth of its shares, since the market peaked on Oct. 6, <a target="_blank" rel="noopener" href="https://qz.com/global-merger-deal-value-tops-5-trillion-ai-deals-lead-122826">Quartz noted</a>.</p>
+<h4 id="dealmaking-hits-51-trillion-led-by-ai">Dealmaking hits $5.1 trillion, led by AI</h4>
+<p>Global mergers and acquisitions passed $5.1 trillion in 2026 through Dec. 23, the second-highest total since 2002 after 2021, according to LSEG data cited by <a target="_blank" rel="noopener" href="https://qz.com/global-merger-deal-value-tops-5-trillion-ai-deals-lead-122826">Quartz</a>. The two biggest AI deals were both SpaceX&rsquo;s: $250 billion for xAI, the largest acquisition on record, and $60 billion for coding startup Cursor. Technology deals rose 31% to $1.09 trillion, and software deal value rose 48% to $562 billion.</p>
+<h4 id="an-ai-companion-app-doubles-its-valuation">An AI companion app doubles its valuation</h4>
+<p>Tipsy, a two-year-old Chinese app where users chat with AI characters in interactive romance stories, raised about $30 million at a valuation above $1 billion, double its previous mark, Bloomberg reported, <a target="_blank" rel="noopener" href="https://ca.finance.yahoo.com/news/chinese-ai-app-tipsy-doubles-043010154.html">via Yahoo Finance</a>. 5Y Capital led the round. Sensor Tower estimates users spent more than $12.4 million a month on the app in the third quarter, more than twice its nearest rivals, despite Apple removing it from the App Store in several markets in October over sexually suggestive content.</p>
+<h2 class="section" id="briefings">Briefings</h2>
+<h4 id="tools-numpy-26-adds-top-k-and-one-pass-minmax">Tools: NumPy 2.6 adds top-k and one-pass min/max</h4>
+<p>NumPy 2.6.0, released Dec. 28, adds <code>np.top_k</code>, which returns the k largest or smallest values along an axis with their indices, and <code>np.minmax</code>, which finds both extremes in one pass. Reductions such as <code>sum</code> and <code>max</code> on plain arrays are 30% to 50% faster in micro-benchmarks, mostly by cutting per-call overhead, and descending sorts got up to 9 times faster. The release requires Python 3.12 or newer, ships official Android, iOS and browser (Pyodide) wheels and removes the old <code>mypy</code> plugin, so check your pins before upgrading. <a target="_blank" rel="noopener" href="https://fosspost.org/news/numpy-2-6-0-released-with-android-and-ios-wheels-plus-new-array-functions/">FOSS Post</a></p>
+<h4 id="research-muons-hidden-slowdown-made-explicit-arxiv261234357">Research: Muon&rsquo;s hidden slowdown, made explicit (arXiv:2612.34357)</h4>
+<p>Muon is an optimizer that fixes the size of each weight-matrix update. The authors observe that weights keep growing while updates stay the same size, so each step changes the weights proportionally less over time, an &ldquo;implicit step decay.&rdquo; Angle-Scheduled Muon instead sets each update as a fixed fraction of the current weight size. In the submitters&rsquo; own tests, a 170M-parameter language model reached Muon&rsquo;s final validation loss in about 28% less time. The numbers come from a page comment, not peer review. <a target="_blank" rel="noopener" href="https://huggingface.co/papers/2612.34357">Hugging Face Papers</a></p>
+<h4 id="research-cheaper-error-bars-for-comparing-two-llms-arxiv261240927">Research: Cheaper error bars for comparing two LLMs (arXiv:2612.40927)</h4>
+<p>Rerunning a full benchmark many times to see whether one model really beats another is expensive. This paper re-evaluates only a small random subset of problems and uses each problem&rsquo;s variance and skew to correct the usual bell-curve approximation. The authors report intervals that hit their stated coverage while being narrower than baselines at the same budget. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.40927">arXiv</a></p>
+<h4 id="policy-china-puts-its-first-ai-law-before-legislators">Policy: China puts its first AI law before legislators</h4>
+<p>China&rsquo;s State Council submitted an 81-article, six-chapter draft Artificial Intelligence Law to the National People&rsquo;s Congress Standing Committee for a first reading on Dec. 28. It sets up a tiered system that regulates AI applications by category and risk, defines liability for safety failures and calls for a &ldquo;fair and inclusive&rdquo; global governance structure. The full text is not yet public, and drafts typically change through further readings. <a target="_blank" rel="noopener" href="https://cryptobriefing.com/china-draft-ai-law-top-legislature/">Crypto Briefing</a></p>
+<h4 id="policy-hinton-wants-drug-style-approval-for-ai">Policy: Hinton wants drug-style approval for AI</h4>
+<p>Geoffrey Hinton told ABC News on Dec. 27 that AI companies should have to show regulators a product does more good than harm before release, as drug makers do. &ldquo;You&rsquo;re not allowed to just produce a drug and put it on the market,&rdquo; he said, warning it may take a Chernobyl-scale disaster to prompt action. <a target="_blank" rel="noopener" href="https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111">ABC News</a></p>
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<div class="concept">
+<h3 id="machine-learning-the-hashing-trick-feature-hashing">Machine Learning: The Hashing Trick (Feature Hashing)</h3>
+<p><strong>In one sentence:</strong> Feature hashing turns an open-ended set of categorical values into a fixed-length vector by running each value through a hash function, a function that maps any text to a number, and using that number as a column index.</p>
+<p><strong>Intuition:</strong> One-hot encoding needs a dictionary of every possible value. With millions of device models or browser strings, that dictionary is huge and keeps growing. Hashing skips the dictionary: each value lands in one of a fixed number of buckets, and new values need no retraining of the encoder.</p>
+<p><strong>Tiny example:</strong> With 8 buckets:</p>
+<pre><code class="language-python">from sklearn.feature_extraction import FeatureHasher
+h = FeatureHasher(n_features=8, input_type=&quot;string&quot;, alternate_sign=False)
+X = h.transform([[&quot;os=win11&quot;, &quot;gpu=rtx4070&quot;, &quot;tz=America/Chicago&quot;],
+                 [&quot;os=macos&quot;, &quot;gpu=m3&quot;, &quot;tz=Europe/Berlin&quot;]]).toarray()
+# row 1 -&gt; buckets 1, 2, 7; row 2 -&gt; buckets 4, 5, 7
+</code></pre>
+<p>Both operating systems land in bucket 7: a collision. The model can no longer tell Windows from macOS using that column.</p>
+<p><strong>When it&rsquo;s used:</strong> Fraud and ad-click models, text classification, anywhere categories are numerous or keep changing.</p>
+<p><strong>Common pitfall:</strong> Too few buckets causes collisions that silently blur features. Use 2^18 or more for large vocabularies, and remember hashed features are hard to interpret.</p>
+<p><strong>In today&rsquo;s news:</strong> Anthropic says Claude Desktop hashed device identifiers on the machine before sending them, a related use of hashing to fingerprint devices for fraud detection.</p>
+</div>
+<div class="concept">
+<h3 id="llms-continued-pretraining-adapting-a-base-model-to-your-domain">LLMs: Continued Pretraining (Adapting a Base Model to Your Domain)</h3>
+<p><strong>In one sentence:</strong> Continued pretraining takes an already-trained base model and keeps training it with the same next-word-prediction objective on a large body of domain text, before any instruction tuning.</p>
+<p><strong>Intuition:</strong> A base model has read the general internet. Fine-tuning on a few thousand question-answer pairs teaches it a format, but not a field&rsquo;s vocabulary. Continued pretraining on, say, millions of pages of oil-well reports teaches the field first; instruction tuning then teaches the behavior.</p>
+<p><strong>Tiny example:</strong> A 7-billion-parameter model trained on 2 trillion general tokens gets 10 billion tokens of legal filings, half a percent of its original diet, at a lower learning rate (for example 1e-5 instead of 3e-4). Its perplexity, a measure of how surprised it is by text, on held-out filings might drop from 12 to 7, while general-benchmark scores should barely move. If they fall sharply, mix in some general text.</p>
+<p><strong>When it&rsquo;s used:</strong> Medicine, law, finance, code in a company&rsquo;s own languages, or languages underrepresented in the original data.</p>
+<p><strong>Common pitfall:</strong> Catastrophic forgetting. Train only on domain data at a high learning rate and the model loses general skills. Replay a slice of general data.</p>
+<p><strong>In today&rsquo;s news:</strong> Huang&rsquo;s plan is for Nvidia to supply the base model while partners, and possibly companies like Walmart or Ford, adapt it with their own data.</p>
+</div>
+<div class="concept">
+<h3 id="deep-learning-the-update-to-weight-ratio-how-big-a-step-really-is">Deep Learning: The Update-to-Weight Ratio (How Big a Step Really Is)</h3>
+<p><strong>In one sentence:</strong> The update-to-weight ratio is the size of one optimizer step divided by the size of the weights it changes, and it tells you how much each step really moves the model.</p>
+<p><strong>Intuition:</strong> A step of 0.5 is huge for weights near 1 and tiny for weights near 500. The learning rate alone doesn&rsquo;t tell you which. Practitioners often aim for ratios near 0.001 per step, and log this number per layer to spot layers that are frozen (ratio near zero) or thrashing (ratio near 0.1).</p>
+<p><strong>Tiny example:</strong></p>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(0)
+W = rng.normal(size=(512, 512))   # weight norm ~ 512.6
+G = rng.normal(size=(512, 512))   # gradient
+lr = 1e-3
+ratio = np.linalg.norm(lr * G) / np.linalg.norm(W)   # ~ 0.0010
+</code></pre>
+<p>If training doubles the weight norm while the update stays the same size, the ratio halves to about 0.0005, even with the same learning rate.</p>
+<p><strong>When it&rsquo;s used:</strong> Debugging stalled training, tuning learning rates per layer and designing optimizers.</p>
+<p><strong>Common pitfall:</strong> Reading the learning-rate schedule as the whole story. Weight growth, weight decay and normalization layers all change the effective step.</p>
+<p><strong>In today&rsquo;s news:</strong> Angle-Scheduled Muon fixes exactly this ratio instead of letting it shrink as weights grow.</p>
+</div>
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic Help Center: Removing a fraud prevention test from Claude</a></li>
+<li><a target="_blank" rel="noopener" href="https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174">Gizmodo: Anthropic removes a module accused of being &lsquo;spyware&rsquo; from Claude Desktop</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic">The Next Web: Anthropic removes hidden Claude Desktop device check after criticism</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/">Digital Trends: Anthropic quietly spied on Claude Desktop accounts to hunt resellers</a></li>
+<li><a target="_blank" rel="noopener" href="https://officechai.com/ai/anthropic-reveals-its-spyware-code-was-also-present-in-its-ios-and-android-apps/">OfficeChai: Anthropic reveals its &ldquo;spyware&rdquo; code was also present in its iOS and Android apps</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html">TechSpot: Nvidia&rsquo;s Jensen Huang says the company will be a &ldquo;frontier AI model company&rdquo;</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers">Tom&rsquo;s Hardware: Nvidia plans to become a frontier model company, will rent out AI hardware</a></li>
+<li><a target="_blank" rel="noopener" href="https://finance.yahoo.com/technology/ai/articles/jensen-huang-nvidia-going-frontier-155126937.html">Yahoo Finance: Jensen Huang: Nvidia is going to be a &ldquo;frontier AI model company&rdquo;</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ibtimes.co.uk/elon-musks-50b-spacex-data-centre-faces-four-appeals-after-proposing-expansion-1351-acres-1841102">IBTimes UK: Elon Musk&rsquo;s $50B SpaceX data centre faces four appeals</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ibtimes.com/anthropic-openai-data-center-community-engagement-jobs-3811311">IBTimes: OpenAI and Anthropic offer community managers large salaries</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.aiaffairs.com/audio/2026-12-28/">AI Affairs: Briefing, 28 December 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://whateversignal.substack.com/p/whatever-signal-closing-wrap-monday-87f">Whatever Signal: Closing wrap, Monday</a></li>
+<li><a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/nvda/">StockAnalysis: NVIDIA (NVDA) stock price</a></li>
+<li><a target="_blank" rel="noopener" href="https://qz.com/global-merger-deal-value-tops-5-trillion-ai-deals-lead-122826">Quartz: Global merger value tops $5.1 trillion in 2026, AI deals lead</a></li>
+<li><a target="_blank" rel="noopener" href="https://ca.finance.yahoo.com/news/chinese-ai-app-tipsy-doubles-043010154.html">Yahoo Finance: Chinese AI app Tipsy doubles valuation to over $1 billion</a></li>
+<li><a target="_blank" rel="noopener" href="https://fosspost.org/news/numpy-2-6-0-released-with-android-and-ios-wheels-plus-new-array-functions/">FOSS Post: NumPy 2.6.0 released with Android and iOS wheels plus new array functions</a></li>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/papers/2612.34357">Hugging Face Papers: Angle-Scheduled Muon</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.40927">arXiv: Higher-Order Confidence Intervals for Large Language Model Evaluation</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/china-draft-ai-law-top-legislature/">Crypto Briefing: China submits draft AI law to top legislature for review</a></li>
+<li><a target="_blank" rel="noopener" href="https://abcnews.com/Politics/godfather-ai-warns-world-risks-bleak-future-ai/story?id=139072111">ABC News: &lsquo;Godfather of AI&rsquo; warns world risks a &lsquo;very bleak future&rsquo;</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

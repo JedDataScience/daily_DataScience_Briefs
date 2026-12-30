@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackers Copy Gemini Code in the First Known Theft From a Frontier Lab | The Daily JED</title>
+<meta name="description" content="Google says an intruder used an employee credential to take code from two Gemini 4 models over Christmas, and the unanswered question of whether weights left the building matters more than the breach itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Briefing</p>
+      <h1>Hackers Copy Gemini Code in the First Known Theft From a Frontier Lab</h1>
+      <p class="dek">Google says an intruder used an employee credential to take code from two Gemini 4 models over Christmas, and the unanswered question of whether weights left the building matters more than the breach itself.</p>
+      <p class="byline"><span class="by">The Daily JED</span> · Wednesday, December 30, 2026 · 15 min read</p>
+      <p class="concepts-line"><span>Today's concepts</span> ML: Spearman Rank Correlation (Agreement in Order, Not Size) · LLM: Model Extraction (Copying a Model Through Its API) · Deep Learning: The Transformer&#x27;s Feedforward (MLP) Block</p>
+    </header>
+    <div class="article-body">
+<div class="takeaway">
+<p>The Takeaway</p>
+<ul>
+<li><strong>A frontier lab gets robbed.</strong> Google says an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon from a testing environment on Dec. 24 and 25, the first publicly known code theft from a leading AI company.</li>
+<li><strong>Coding agents still lack taste.</strong> A new benchmark built from senior engineers&rsquo; real work finds the best agent passes only 34.6% of tasks once code quality counts alongside correctness.</li>
+<li><strong>Chips slide again.</strong> The Philadelphia Semiconductor Index fell 1.94% on Tuesday, Alphabet dropped 1.59% after the breach disclosure, and Ant Group&rsquo;s robotics arm raised about $840 million.</li>
+<li><strong>Check your Python environment.</strong> Nine backdoored releases of the AdalFlow prompt-optimization library stole API keys on import; 1.1.4 is the last clean version.</li>
+</ul>
+</div>
+<p>Google disclosed on Tuesday, Dec. 29, that an unknown attacker broke into a standalone cloud testing environment over Christmas and copied code from two of its flagship AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. In a post signed by security executives Heather Adkins and Chris Betz, the company said the intruder &ldquo;exploited a vulnerability involving an employee credential&rdquo; during Dec. 24 and 25, and that it has since cut off the access and is working with law enforcement, <a target="_blank" rel="noopener" href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News reported</a>. Reuters called it the first publicly known theft of code from a leading AI company. Alphabet also reported the incident to the Securities and Exchange Commission under the heading reserved for material cybersecurity incidents, <a target="_blank" rel="noopener" href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach">according to The Next Web</a>. Alphabet&rsquo;s Class A shares fell 1.59% to $285.55 that day.</p>
+<p>Google said it found &ldquo;no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data,&rdquo; and no evidence that the attacker reached other models, including unreleased ones. What it did not say is the part that matters most: which code was taken.</p>
+<h4 id="code-weights-and-the-crown-jewels">Code, weights and the crown jewels</h4>
+<p>&ldquo;Code&rdquo; can mean very different things at an AI lab. It might be the inference stack, the software that loads a model and serves its answers. It might be training scripts. Or it might include the weights, the billions of learned numbers that are the model. Juan Andres Guerrero-Saade of SentinelOne told Reuters that inference code would be a lesser worry, but that stolen weights would be &ldquo;a different level of concern altogether,&rdquo; since weights are &ldquo;considered the crown jewels of the AI trade,&rdquo; <a target="_blank" rel="noopener" href="https://futurism.com/artificial-intelligence/google-hacker-stole-ai-models">as quoted by Futurism</a>.</p>
+<p>The difference is practical. With weights and enough GPUs, anyone can run a working copy of a model. Google DeepMind&rsquo;s own research has noted that access to weights lets someone strip out most safety training, a point The Next Web raised in its coverage. Carbon is not a minor product. Its <a target="_blank" rel="noopener" href="https://deepmind.google/models/model-cards/gemini-4-carbon/">model card</a>, published Nov. 10, describes a closed-weight frontier model for long-running agent work in coding, data analysis and cybersecurity, with a context window of up to 1 million tokens. Hydrogen, a faster and cheaper sibling, launched in November and was replaced by a successor, Helium, on Dec. 18. Google has not said which versions the attacker reached.</p>
+<p>The timing sharpens the stakes. On Sunday, Dec. 27, Google said it was starting to block Carbon from helping users break common encryption. A model capable enough to need that restriction is exactly the kind whose weights governments worry about.</p>
+<blockquote>
+<p>Google said the theft fits &ldquo;a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies.&rdquo;</p>
+</blockquote>
+<h4 id="a-pattern-not-a-one-off">A pattern, not a one-off</h4>
+<p>Google framed the break-in as one of many. It said it counters such attempts with automated detection, &ldquo;anti-distillation sampling,&rdquo; which alters outputs to make them less useful for training a copycat, rapid account bans and its Secure AI Framework. Distillation means training a cheaper model on a stronger one&rsquo;s answers, and the fight over it is not new. In February, Anthropic published evidence that three Chinese labs used about 24,000 fraudulent accounts to generate more than 16 million exchanges with Claude, and in April the White House accused China of &ldquo;industrial-scale&rdquo; distillation in a nonbinding memo, <a target="_blank" rel="noopener" href="https://thenextweb.com/news/us-white-house-ai-model-distillation-china-theft">The Next Web reported</a>.</p>
+<p>Other labs have had a rough December too. Mistral emailed users of its Vibe coding sandboxes on Dec. 24 to say an intruder had reached sandboxes created on Nov. 3 and 4, possibly exposing connected GitHub code, uploaded files and stored secrets, about 50 days after the fact, <a target="_blank" rel="noopener" href="https://letsdatascience.com/blog/mistral-vibe-sandboxes-intruder-users-told-50-days-later">Let&rsquo;s Data Science reported</a>. And Anthropic this week pulled a hidden device-profiling module from Claude Desktop, as covered in yesterday&rsquo;s issue.</p>
+<p>Google&rsquo;s breach differs in kind. Mistral&rsquo;s incident exposed customers&rsquo; secrets; Google&rsquo;s exposed the company&rsquo;s own product. Isaac Evans, chief executive of the security firm Semgrep, offered a sobering read: Google&rsquo;s strong security may make it &ldquo;more likely to detect a leak like this than other players,&rdquo; which implies others may have been hit without knowing it.</p>
+<h4 id="who-wins-who-loses">Who wins, who loses</h4>
+<p>The immediate loser is Google, which now has to persuade enterprise buyers and regulators that its controls work, while lacking, so far, a full account of what left. The broader loser may be the case for light-touch oversight. On the same day, incoming House Energy and Commerce chair Frank Pallone announced a Feb. 9 hearing at which Sundar Pichai, Sam Altman, Dario Amodei, Mark Zuckerberg and Elon Musk are slated to testify, <a target="_blank" rel="noopener" href="https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing">Axios reported</a>. Lab security will now be on the agenda alongside safeguards and jobs.</p>
+<p>Security vendors are the clearest winners. Cybersecurity stocks rose on Tuesday even as chips fell, with Okta up 4.99%, <a target="_blank" rel="noopener" href="https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026">per StockTitan</a>.</p>
+<h4 id="the-caveats">The caveats</h4>
+<p>Almost everything here comes from Google&rsquo;s own account. The company has not named a suspect, said whether a government was involved, described the vulnerability or put a cost on the incident. &ldquo;No signs of tampering&rdquo; is a statement about what Google has found so far, not proof of a negative. Reuters noted that Google had not described the scope of the theft, and until it does, both the alarmed and the reassuring readings are guesses.</p>
+<h4 id="what-it-means-for-you">What it means for you</h4>
+<p>The entry point was a credential, not an exotic exploit. That is the lesson for anyone who works with models and data. Your API keys, cloud tokens and Hugging Face tokens are credentials too, and this week&rsquo;s <a target="_blank" rel="noopener" href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">AdalFlow backdoor</a> (see Briefings) shows attackers hunting for exactly those on developer machines. Keep secrets out of notebooks and sandboxes, use short-lived or narrowly scoped keys, and treat a test environment as production if it holds anything valuable.</p>
+<p>Today&rsquo;s LLM concept card covers the extraction side of the story.</p>
+<h2 class="section" id="features">Features</h2>
+<h3 id="the-best-coding-agent-passes-about-a-third-of-senior-level-tasks">The best coding agent passes about a third of senior-level tasks</h3>
+<p class="story-dek">A benchmark built from real pull requests scores agents on code quality as well as correctness, and the leaderboard shrinks.</p>
+<p>Most coding benchmarks test a junior engineer&rsquo;s job: follow a detailed bug report until hidden tests pass. <a target="_blank" rel="noopener" href="https://alphaxiv.org/abs/2612.35119">Senior SWE-bench</a>, posted to arXiv on Dec. 21 by researchers from Snorkel AI, Princeton, the University of Wisconsin-Madison and Washington State University, tries to test a senior one.</p>
+<p>Its 100 tasks come from merged pull requests in 12 open-source repositories across five programming languages. Half are public and half are held back to limit contamination, meaning models that saw the answers during training. Tasks fall into two families: &ldquo;design-and-build&rdquo; features and &ldquo;investigate-and-fix&rdquo; bugs and performance problems. Instructions are deliberately thin, with a median length about 26% of the comparable SWE-Bench Pro benchmark, so agents must work out what is actually wanted.</p>
+<p>Scoring has two halves. A verification agent writes tests tailored to each submitted patch, guided by a hidden expert recipe, to check behavior. A &ldquo;taste&rdquo; judge then grades the code against the repository&rsquo;s conventions and a reference solution on two five-part rubrics. The overall score multiplies correctness by taste.</p>
+<p>The results, averaged over three runs across 46 agent configurations of 18 models, are humbling. Claude Opus 5 at its highest effort setting led on correctness alone at 60.7%, but its taste score was 52.1%, for an overall score of 31.6%. The best overall result, 34.6%, came from Claude Fable 5, which was less often correct (54.1%) but wrote cleaner code (64.0% on taste).</p>
+<p>Two caveats matter. First, the taste judge is itself an LLM. The authors validated it against expert engineers and report a Spearman rank correlation of 0.76 between the judge and expert consensus, close to the 0.82 the experts reached with each other, but an automated judge can share blind spots with the models it grades. Second, the authors dropped five tasks for solution leakage and note the benchmark does not test clarifying requirements, code review or multi-session projects. The project&rsquo;s own leaderboard uses a different metric and ranks models differently, <a target="_blank" rel="noopener" href="https://letsdatascience.com/news/senior-swe-bench-shows-coding-agents-top-out-at-346-overall-e05f08c8">Let&rsquo;s Data Science noted</a>, so compare numbers only within one scoring scheme.</p>
+<p><strong>Why it matters for you:</strong> The gap between &ldquo;it runs&rdquo; and &ldquo;a senior engineer would merge it&rdquo; is where human judgment still earns its pay. When you use an agent for analysis code, review it for fit with your codebase, unnecessary complexity and bloat, not just for whether it executes. Those are the skills this benchmark finds agents weakest at.</p>
+<h3 id="ai-agents-are-quietly-changing-how-scientists-do-statistics">AI agents are quietly changing how scientists do statistics</h3>
+<p class="story-dek">A study of 1.4 million preprints finds AI-favored methods spreading through papers and peer review, while one safeguard weakens.</p>
+<p>When researchers hand analysis to an AI agent, does the agent change the science? A paper posted to arXiv this month, <a target="_blank" rel="noopener" href="https://www.emergentmind.com/papers/2612.31175">&ldquo;Converging Evidence for AI&rsquo;s Role in Reshaping Empirical Research Practices&rdquo;</a> (arXiv:2612.31175), by Manuel Tonneau, Paul Röttger and six co-authors, says it already has.</p>
+<p>The authors combined an observational study of about 1.4 million preprints from 2022 to 2026 and more than 500,000 peer reviews with two experiments in which AI agents analyzed data and reviewed papers. The methods agents favor, such as hypothesis tests, confidence intervals and Holm&rsquo;s correction for running many tests at once, rose sharply in 2026 and were more common in preprints showing signs of AI use. Mentions of multiple-testing corrections on arXiv rose 3.85-fold, from 1.06% of papers to 4.08%. When agents reanalyzed the same data as human authors, 43.8% of their reports used hypothesis tests, against 3.0% of the original papers.</p>
+<p>Some practices improved, such as handling paired data. The worrying trend is preregistration, the practice of publishing an analysis plan before seeing results so that researchers cannot quietly change their hypotheses afterward. Claims of preregistration on arXiv rose 16.2-fold in 2026, from 0.09% of papers in January to 1.40% in November. But the share of those claims backed by a plan anyone could actually find fell from 73% in 2024 to 21% in late 2026, and the share of plans dated before results went public fell from 96% to 30%. The phrase is spreading faster than the practice.</p>
+<p>The catch: this is correlation. Field, venue and author background could explain some patterns, AI-use detectors are imperfect, and the six models in the experiments behaved very differently from one another. The authors also do not check whether Holm&rsquo;s correction was applied correctly, only that it was mentioned.</p>
+<p><strong>Why it matters for you:</strong> An agent will happily add a p-value or a &ldquo;preregistered&rdquo; label to your analysis. Knowing whether that test fits your data, and whether a claim of rigor is backed by evidence, is the judgment no tool supplies. A separate paper this month argues ML courses should teach exactly that (see Briefings).</p>
+<h2 class="section" id="markets-money">Markets &amp; Money</h2>
+<div class="markets">
+<p>AI stocks · Close of Tuesday, Dec. 29, 2026</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Ticker</th>
+<th>Close</th>
+<th>Day</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nvidia</td>
+<td>NVDA</td>
+<td>$140.11</td>
+<td>-1.23%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Alphabet</td>
+<td>GOOGL</td>
+<td>$285.55</td>
+<td>-1.59%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Micron</td>
+<td>MU</td>
+<td>$712.35</td>
+<td>-4.54%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Broadcom</td>
+<td>AVGO</td>
+<td>n/a</td>
+<td>-1.52%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>AMD</td>
+<td>n/a</td>
+<td>-1.48%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Phila. Semiconductor Index</td>
+<td>SOX</td>
+<td>9,634.80</td>
+<td>-1.94%</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>Weekly changes and some closing prices could not be verified and are left blank.</p>
+</div>
+<h4 id="chips-lead-a-second-down-day">Chips lead a second down day</h4>
+<p>The S&amp;P 500 fell 0.34% to 7,393.40 and the Nasdaq fell 0.62% on Tuesday, as the 10-year Treasury yield rose to 5.07% after weak demand at a seven-year note auction, <a target="_blank" rel="noopener" href="https://avaloncapitalresearch.substack.com/p/closing-bell-dec-29-2026">Avalon Capital Research reported</a>. Higher yields hurt growth stocks because future profits are worth less when safe bonds pay more. The chip index fell 1.94%, <a target="_blank" rel="noopener" href="https://news.vocofm.com/en/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/227648/">per Voco FM</a>, with 29 of 30 members lower, <a target="_blank" rel="noopener" href="https://www.heygotrade.com/en/news/why-is-the-stock-market-down-chip-stocks-treasury-yields/">Gotrade noted</a>. Micron led losses on worries about Chinese memory rival CXMT, while export-control fears weighed on the rest. Alphabet, Nvidia, Micron, Broadcom and Meta accounted for 78% of the S&amp;P 500&rsquo;s drop.</p>
+<h4 id="ant-groups-robotics-arm-raises-about-840-million">Ant Group&rsquo;s robotics arm raises about $840 million</h4>
+<p>Robbyant, founded by Ant Group in December 2024, raised 6 billion yuan, about $840 million, in a Series A round from more than 20 investors, Reuters reported, <a target="_blank" rel="noopener" href="https://www.brecorder.com/news/40455794/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round">via Business Recorder</a>. It did not disclose a valuation. The money will fund &ldquo;embodied-native foundation models,&rdquo; AI meant to control physical robots, two weeks after Physical Intelligence raised $1.5 billion for similar work.</p>
+<h4 id="investors-sue-cerebras-over-how-long-its-chips-last">Investors sue Cerebras over how long its chips last</h4>
+<p>A shareholder filed a class action against Cerebras on Dec. 22 in federal court in California, alleging its IPO filing overstated the useful life of its wafer-scale chips at three to five years, <a target="_blank" rel="noopener" href="https://cryptobriefing.com/cerebras-disputes-lawsuit-ai-chip-lifespan/">Crypto Briefing reported</a>. The suit cites estimates of 1.5 to 2.5 years. That matters because of depreciation, the accounting practice of spreading a machine&rsquo;s cost over its expected life: a longer assumed life means a smaller yearly expense and fatter reported margins. Cerebras disputes the claims. Its shares, priced at $185 in a May IPO, have since fallen more than 55%.</p>
+<h4 id="security-deals-keep-closing">Security deals keep closing</h4>
+<p>Proofpoint completed its $6.3 billion all-cash purchase of data-security firm Varonis on Dec. 28, months ahead of schedule, <a target="_blank" rel="noopener" href="https://www.globenewswire.com/news-release/2026/12/28/3427723/0/en/proofpoint-completes-acquisition-of-varonis.html">per the companies&rsquo; announcement</a>. Proofpoint says the combined company has about $3.5 billion in annual recurring revenue, the yearly value of its subscription contracts.</p>
+<h2 class="section" id="briefings">Briefings</h2>
+<h4 id="tools-a-popular-llm-library-ships-a-credential-stealer">Tools: A popular LLM library ships a credential stealer</h4>
+<p>Attackers published nine malicious versions of AdalFlow, a Python library for automatically optimizing LLM prompts with about 4,200 GitHub stars, to PyPI on Dec. 24 within two hours. Versions 1.1.5 through 1.1.13 start a background thread on import that collects environment variables, cloud, Git and SSH credentials and AI API keys, and installs a startup file that survives uninstalling the package. None of the versions exist in the project&rsquo;s GitHub repository, and how the attacker got publishing rights is unknown. Pin <code>adalflow==1.1.4</code>, and if you imported a bad version, rotate every credential from a clean machine. <a target="_blank" rel="noopener" href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">StepSecurity</a>, <a target="_blank" rel="noopener" href="https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html">The Hacker News</a></p>
+<h4 id="tools-amazon-runs-openais-agent-loop-as-a-managed-service">Tools: Amazon runs OpenAI&rsquo;s agent loop as a managed service</h4>
+<p>AWS on Dec. 28 previewed Bedrock Managed Agents for OpenAI, which runs OpenAI&rsquo;s Codex agent loop on Bedrock: you define a model, instructions, tools and permissions, and the service calls the model, runs tools and repeats until a task is done. Inference and session state stay on AWS while tools execute on your own compute, and sessions can persist for days with automatic context compaction and <code>SKILL.md</code> skills. There is no separate charge during the preview beyond model and AWS usage. <a target="_blank" rel="noopener" href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/">AWS</a></p>
+<h4 id="research-what-should-ml-students-still-learn-arxiv261228743">Research: What should ML students still learn? (arXiv:2612.28743)</h4>
+<p>Jörg Frochte argues that with agents now able to write and run analyses, ML education should shift from producing code toward judging results: setting an analysis&rsquo;s goal, checking outputs and taking responsibility for them. His survey of 224 introductory ML and AI modules at 134 German public institutions found that 59% of modules naming a product as an aim never ask students to evaluate or interpret a result, and none lists comparison against a naive baseline as an outcome. He proposes giving every student the same agent and making passing depend on a discussion held without it. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.28743">arXiv</a></p>
+<h4 id="policy-ai-chiefs-called-to-testify-on-feb-9">Policy: AI chiefs called to testify on Feb. 9</h4>
+<p>Five CEOs, Amodei, Altman, Musk, Pichai and Zuckerberg, are slated to appear before the House Energy and Commerce Committee on Feb. 9, after Democrats take control of Congress on Jan. 3. Incoming chair Frank Pallone promised &ldquo;strong, enforceable guardrails,&rdquo; and lawmakers may also press on July&rsquo;s Hugging Face breach and AI-assisted cyberattacks that have hit unemployment systems in at least 17 states. <a target="_blank" rel="noopener" href="https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing">Axios</a>, <a target="_blank" rel="noopener" href="https://www.pbs.org/newshour/nation/top-ai-leaders-are-set-to-testify-before-congress-as-security-fears-grow">PBS NewsHour</a></p>
+<h4 id="policy-playstation-data-can-now-train-sonys-ai-with-no-opt-out">Policy: PlayStation data can now train Sony&rsquo;s AI, with no opt-out</h4>
+<p>Sony&rsquo;s updated PlayStation privacy policy says personal information may be used for &ldquo;developing and training artificial intelligence and machine learning models.&rdquo; The change took effect Sept. 29, but emails telling users went out around Christmas, and the policy offers no specific opt-out for AI training. <a target="_blank" rel="noopener" href="https://www.neowin.net/news/playstation-policy-change-lets-sony-train-ai-on-your-data-with-no-opt-out/">Neowin</a></p>
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<div class="concept">
+<h3 id="machine-learning-spearman-rank-correlation-agreement-in-order-not-size">Machine Learning: Spearman Rank Correlation (Agreement in Order, Not Size)</h3>
+<p><strong>In one sentence:</strong> Spearman&rsquo;s correlation, written ρ (rho), measures how well two variables agree in their ordering, by computing an ordinary correlation on their ranks instead of their raw values.</p>
+<p><strong>Intuition:</strong> Pearson correlation asks whether points fall on a straight line. Often you only care whether &ldquo;higher on one&rdquo; means &ldquo;higher on the other.&rdquo; Converting to ranks throws away the spacing and keeps the order, so ρ is 1 for any perfectly increasing relationship, curved or not, and outliers lose most of their pull.</p>
+<p><strong>Tiny example:</strong> An LLM judge and an expert score five patches. Judge scores 4.5, 3.0, 4.0, 2.0, 1.5 become ranks 5, 3, 4, 2, 1. Expert ranks are 5, 2, 4, 3, 1. Rank differences are 0, 1, 0, -1, 0, so the squared differences sum to 2. With no ties, ρ = 1 − 6·2 / (5·(25 − 1)) = 1 − 12/120 = 0.9.</p>
+<pre><code class="language-python">from scipy.stats import spearmanr
+rho, p = spearmanr([4.5, 3.0, 4.0, 2.0, 1.5], [5, 2, 4, 3, 1])
+print(round(rho, 2))  # 0.9
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Validating automated judges against humans, comparing leaderboards, checking whether a feature moves monotonically with a target, and evaluating ranking models.</p>
+<p><strong>Common pitfall:</strong> A high ρ says the order matches, not that the values do. A judge that scores everything two points too high can still have ρ = 1. With five items, ρ is also very noisy.</p>
+<p><strong>In today&rsquo;s news:</strong> Senior SWE-bench reports ρ = 0.76 between its LLM taste judge and expert consensus, against 0.82 among the experts themselves.</p>
+</div>
+<div class="concept">
+<h3 id="llms-model-extraction-copying-a-model-through-its-api">LLMs: Model Extraction (Copying a Model Through Its API)</h3>
+<p><strong>In one sentence:</strong> Model extraction is building a cheaper copy of someone else&rsquo;s model by sending it many queries and training your own model to reproduce its answers, without ever touching its weights.</p>
+<p><strong>Intuition:</strong> It is knowledge distillation done by an outsider. The target model becomes an unwilling teacher: every prompt and response pair is a free training example. You never get the original, but with enough well-chosen prompts, the student can learn much of the teacher&rsquo;s behavior on the tasks you care about.</p>
+<p><strong>Tiny example:</strong> In February, Anthropic said about 24,000 fraudulent accounts generated more than 16 million exchanges with Claude. That is roughly 16,000,000 / 24,000 ≈ 667 exchanges per account, small enough per account to look like normal use. In pseudocode:</p>
+<pre><code>for prompt in diverse_prompts:          # millions
+    answer = target_api(prompt)         # teacher output
+    dataset.append((prompt, answer))
+student.fine_tune(dataset)              # supervised imitation
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Mostly as a threat model. Labs defend with rate limits, account bans, anomaly detection and output perturbation, which Google calls &ldquo;anti-distillation sampling.&rdquo; Legitimate distillation of your own models uses the same mechanics.</p>
+<p><strong>Common pitfall:</strong> Assuming extraction and weight theft are equivalent. A distilled copy is usually weaker and narrower; stolen weights are the full model.</p>
+<p><strong>In today&rsquo;s news:</strong> Google placed the Gemini theft among &ldquo;a number of attempts to access, distill, or exfiltrate&rdquo; AI models.</p>
+</div>
+<div class="concept">
+<h3 id="deep-learning-the-transformers-feedforward-mlp-block">Deep Learning: The Transformer&rsquo;s Feedforward (MLP) Block</h3>
+<p><strong>In one sentence:</strong> Each transformer layer pairs an attention step, which mixes information between tokens, with a feedforward block, a small two-layer neural network applied to each token on its own.</p>
+<p><strong>Intuition:</strong> Attention decides what each token should look at; the feedforward block then processes what it gathered. It expands each token&rsquo;s vector to a wider hidden size, applies a nonlinearity, then projects back down. Researchers think much of a model&rsquo;s stored factual knowledge lives in these blocks.</p>
+<p><strong>Tiny example:</strong> With model width d = 4,096 and the classic 4× expansion, the block has two weight matrices of 4,096 × 16,384, about 134 million weights. The attention block&rsquo;s four projection matrices of 4,096 × 4,096 total about 67 million. So the feedforward block holds roughly two-thirds of each layer&rsquo;s weights.</p>
+<pre><code class="language-python">import torch.nn as nn
+d = 4096
+ffn = nn.Sequential(nn.Linear(d, 4*d), nn.GELU(), nn.Linear(4*d, d))
+print(sum(p.numel() for p in ffn.parameters()) / 1e6)  # ~134.2 (incl. biases)
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> In every transformer. Variants include gated versions such as SwiGLU and mixture-of-experts layers, which replace one feedforward block with many and route each token to a few.</p>
+<p><strong>Common pitfall:</strong> Thinking attention is where most parameters live. In standard designs it is the feedforward blocks, which is why they dominate memory and are the main target for pruning and expert routing.</p>
+<p><strong>In today&rsquo;s news:</strong> Those matrices make up much of what &ldquo;weights&rdquo; means, the asset security experts said would make the Gemini breach far more serious if it was taken.</p>
+</div>
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News: Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach">The Next Web: Google says an attacker stole code from two Gemini AI models</a></li>
+<li><a target="_blank" rel="noopener" href="https://futurism.com/artificial-intelligence/google-hacker-stole-ai-models">Futurism: Google Says Hacker Broke Into a Testing Environment and Stole the Source Code to Two Advanced AI Models</a></li>
+<li><a target="_blank" rel="noopener" href="https://deepmind.google/models/model-cards/gemini-4-carbon/">Google DeepMind: Gemini 4 Carbon model card</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/us-white-house-ai-model-distillation-china-theft">The Next Web: White House accuses China of industrial-scale AI model distillation</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/blog/mistral-vibe-sandboxes-intruder-users-told-50-days-later">Let&rsquo;s Data Science: Mistral Vibe sandboxes intruder, users told 50 days later</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing">Axios: Amodei, Altman, Musk and Zuckerberg to testify to Congress at a Feb. 9 hearing on AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.pbs.org/newshour/nation/top-ai-leaders-are-set-to-testify-before-congress-as-security-fears-grow">PBS NewsHour: Top AI leaders are set to testify before Congress as security fears grow</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026">StockTitan: Stock Market Today, December 29, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphaxiv.org/abs/2612.35119">alphaXiv: Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers (arXiv:2612.35119)</a></li>
+<li><a target="_blank" rel="noopener" href="https://letsdatascience.com/news/senior-swe-bench-shows-coding-agents-top-out-at-346-overall-e05f08c8">Let&rsquo;s Data Science: Senior SWE-bench Shows Coding Agents Top Out at 34.6% Overall</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.emergentmind.com/papers/2612.31175">Emergent Mind: Converging Evidence for AI&rsquo;s Role in Reshaping Empirical Research Practices (arXiv:2612.31175)</a></li>
+<li><a target="_blank" rel="noopener" href="https://avaloncapitalresearch.substack.com/p/closing-bell-dec-29-2026">Avalon Capital Research: Closing Bell, Dec. 29, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://news.vocofm.com/en/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/227648/">Voco FM: US Stocks Close Lower Across the Board as Nvidia Drops</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.heygotrade.com/en/news/why-is-the-stock-market-down-chip-stocks-treasury-yields/">Gotrade: Why Is the Stock Market Down? Nasdaq Dips as Chips Fall 1.9%</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.brecorder.com/news/40455794/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round">Business Recorder: Ant Group-founded AI firm Robbyant raises $840 million in funding round</a></li>
+<li><a target="_blank" rel="noopener" href="https://cryptobriefing.com/cerebras-disputes-lawsuit-ai-chip-lifespan/">Crypto Briefing: Cerebras disputes lawsuit claiming its IPO filing overstated AI chip lifespan</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.globenewswire.com/news-release/2026/12/28/3427723/0/en/proofpoint-completes-acquisition-of-varonis.html">GlobeNewswire: Proofpoint Completes Acquisition of Varonis</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">StepSecurity: AdalFlow PyPI supply chain attack</a></li>
+<li><a target="_blank" rel="noopener" href="https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html">The Hacker News: Nine backdoored AdalFlow releases on PyPI</a></li>
+<li><a target="_blank" rel="noopener" href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/">AWS: Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.28743">arXiv: What Should Students of Machine Learning Still Learn? (arXiv:2612.28743)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.neowin.net/news/playstation-policy-change-lets-sony-train-ai-on-your-data-with-no-opt-out/">Neowin: PlayStation policy change lets Sony train AI on your data with no opt-out</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>

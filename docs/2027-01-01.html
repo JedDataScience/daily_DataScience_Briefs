@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washington Names the Encryption AI Has Weakened, and Starts the Clock | The Daily JED</title>
+<meta name="description" content="Five federal agencies have finally said which public-key algorithms frontier AI labs&#x27; discoveries put at risk, and NIST has pulled forward deadlines that touch almost every secure connection a data scientist uses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">The Daily <span>JED</span></a>
+    <nav><a href="index.html">Archive</a></nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="article">
+    <header class="article-header">
+      <p class="kicker">Daily Briefing</p>
+      <h1>Washington Names the Encryption AI Has Weakened, and Starts the Clock</h1>
+      <p class="dek">Five federal agencies have finally said which public-key algorithms frontier AI labs&#x27; discoveries put at risk, and NIST has pulled forward deadlines that touch almost every secure connection a data scientist uses.</p>
+      <p class="byline"><span class="by">The Daily JED</span> · Friday, January 1, 2027 · 14 min read</p>
+      <p class="concepts-line"><span>Today's concepts</span> ML: Statistical Power (How Many Runs Do You Need?) · LLM: Model Cards (Documenting What a Model Does) · Deep Learning: Batch Size and the Linear Scaling Rule</p>
+    </header>
+    <div class="article-body">
+<div class="takeaway">
+<p>The Takeaway</p>
+<ul>
+<li><strong>The encryption list is out.</strong> Five U.S. agencies named DSA, old Diffie-Hellman groups, pairing-based curves and most elliptic curves, including P-256 and Ed25519, as at risk from AI labs&rsquo; findings, and NIST now disallows the smaller curves after 2027.</li>
+<li><strong>New AI rules start today.</strong> Laws taking effect Jan. 1 in California, Colorado, New York and Illinois cover automated decisions, customer-service chatbots and the largest model developers.</li>
+<li><strong>Nvidia&rsquo;s rough year.</strong> Nvidia ended 2026 down 27.7% even as the chip index rose 31.9%, and a law barring its top chips from China took effect today.</li>
+<li><strong>Check your seeds.</strong> An audit finds only 31 of 292 RL post-training papers retrained their models to confirm a gain, and the median reported gain is about the size of run-to-run noise.</li>
+</ul>
+</div>
+<p>Five U.S. agencies on Wednesday, Dec. 30, named the public-key encryption algorithms they consider most exposed to mathematical discoveries made by American frontier AI labs, and told industry to move off them with &ldquo;an increased sense of urgency and prioritization.&rdquo; The <a target="_blank" rel="noopener" href="https://www.nist.gov/node/1927576">follow-up joint statement</a>, from the Office of the Director of National Intelligence (ODNI), the Office of the National Cyber Director (ONCD), the NSA, CISA and NIST, says &ldquo;mathematical discoveries by US frontier SI labs have revealed novel findings&rdquo; that pose a risk to some public-key cryptography. The same day, NIST <a target="_blank" rel="noopener" href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">rewrote its transition schedule</a>: elliptic curves smaller than 384 bits, including the P-256 curve behind most web certificates and the Ed25519 curve behind most new SSH keys, are deprecated now and disallowed after Dec. 31, 2027.</p>
+<p>That is a big change. NIST&rsquo;s previous roadmap projected retiring P-256 and its peers around 2035, <a target="_blank" rel="noopener" href="https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027">Tom&rsquo;s Hardware noted</a>. The agencies repeated that the threat is not &ldquo;immediate and widespread,&rdquo; but they now say which systems to fix first.</p>
+<h4 id="what-the-agencies-named">What the agencies named</h4>
+<p>The statement sorts four families of algorithms into two tiers. Three should be &ldquo;mitigated immediately&rdquo;: DSA, an older signature scheme NIST already dropped for new signatures in 2023; deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24, used to set up some VPN connections; and pairing-based elliptic-curve cryptography, used in some blockchain signatures and zero-knowledge proofs. The fourth family, prime-field elliptic curves other than P-384 and P-521, should be transitioned &ldquo;quickly.&rdquo; The statement names ECDH and ECDSA on P-256 and Ed25519 as examples, <a target="_blank" rel="noopener" href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/">SiliconANGLE reported</a>.</p>
+<p>Public-key cryptography is the part of encryption that lets two strangers agree on a secret or verify a signature without meeting. Its security rests on math problems believed to be very hard, such as recovering a private key from a public one on an elliptic curve. If a new method makes that problem easier, every key built on it loses strength at once, no matter how carefully it was generated.</p>
+<p>NIST&rsquo;s new schedule, which supersedes its earlier guidance, has four steps. Curves under 384 bits are deprecated immediately, and finite-field Diffie-Hellman with older parameters is disallowed. After Dec. 31, 2027, those small curves are disallowed except to verify old signatures or recover data already protected. After Dec. 31, 2028, RSA and the larger curves are deprecated. After Dec. 31, 2032, quantum-vulnerable public-key algorithms are generally disallowed. NIST said it remains confident in its post-quantum standards, ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), which rest on different math.</p>
+<p>Officials gave a rough sense of the gap between tiers. Attacks on the three most vulnerable families would be &ldquo;low-resource,&rdquo; while attacks on elliptic curves would need much more computing power, officials told CBS News, <a target="_blank" rel="noopener" href="https://techaeris.com/2026/12/31/nsa-post-quantum-cryptography-algorithms/">as Techaeris summarized</a>. They did not say whether China or other adversaries have made similar discoveries.</p>
+<h4 id="how-we-got-here">How we got here</h4>
+<p>The statement caps a month of unusual disclosures. On Dec. 2, ONCD, the NSA and CISA said frontier AI companies had disclosed discoveries affecting &ldquo;some cryptography in use,&rdquo; <a target="_blank" rel="noopener" href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">without naming algorithms</a>. On Dec. 5, Anthropic and OpenAI said their researchers had found weaknesses in the underlying mathematics while testing unreleased models, that NIST&rsquo;s post-quantum standards were unaffected and that they would not publish their methods. Google then said Chrome would stop trusting certificate authorities&rsquo; P-256 keys on March 15, 2027, and Cloudflare moved its full post-quantum target from 2029 to 2027, <a target="_blank" rel="noopener" href="https://hardshell.ai/did-ai-break-encryption">according to a timeline compiled by Hardshell</a>. Tom&rsquo;s Hardware reports Edge and Firefox are following Chrome&rsquo;s date.</p>
+<p>Cryptographers guessed the target early. Filippo Valsorda argued on Dec. 2 that 256-bit curves were probably broken or significantly weakened. The Max Planck Institute&rsquo;s Peter Schwabe told <a target="_blank" rel="noopener" href="https://sciencenews.org/article/ai-internet-security-encryption-data">Science News</a> on Dec. 9 that it was &ldquo;pretty clear&rdquo; elliptic curve cryptography was affected, adding: &ldquo;How badly? Unclear.&rdquo;</p>
+<blockquote>
+<p>&ldquo;We just suddenly know that we were insecure the whole time,&rdquo; Schwabe told Science News.</p>
+</blockquote>
+<h4 id="who-wins-who-loses">Who wins, who loses</h4>
+<p>The winners are the companies that already bet on post-quantum cryptography: Cloudflare, the browser makers and vendors of hybrid TLS, which pairs a classical key exchange with ML-KEM so a connection stays safe if either holds. So are cryptography auditors and consultancies, which now have a federal deadline to sell against.</p>
+<p>The losers are owners of hardware that cannot easily change. P-256 is built into phones, laptops, car keys and headphones at the chip level, Tom&rsquo;s Hardware notes. Pairing-based systems face a harder problem: <a target="_blank" rel="noopener" href="https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/">Symbolic Software</a>, a Paris cryptography consultancy, names Ethereum&rsquo;s BN254 and BLS12-381 curves and Zcash&rsquo;s Sapling pool as affected designs, and blockchains cannot swap signature schemes with a software update. Regulators, insurers and contract partners may treat the guidance as the new benchmark for &ldquo;reasonable security,&rdquo; law firm Foley noted.</p>
+<h4 id="the-caveats">The caveats</h4>
+<p>Nothing has been shown to be broken in public. No attack on P-256 or Ed25519 has been published, no agency has said how many bits of security any algorithm lost, and the labs&rsquo; research remains unpublished, so outsiders cannot check the link between the findings and the list. Symbolic Software calls the absence of a cost estimate the statement&rsquo;s biggest gap. The NSA&rsquo;s earlier warning still applies, though: adversaries &ldquo;are already collecting encrypted information to decrypt once the capabilities become available,&rdquo; which matters most for data that must stay secret for years.</p>
+<h4 id="what-it-means-for-you">What it means for you</h4>
+<p>You touch these algorithms daily. The SSH key you use to push to GitHub is probably Ed25519, OpenSSH&rsquo;s default for new keys since 2023. Connections to cloud databases, notebooks and APIs run over TLS, often with P-256 certificates, and many API tokens are signed with ECDSA. Most fixes will arrive through software updates, so the practical steps are modest: keep OpenSSH, Python&rsquo;s <code>cryptography</code> package and your database drivers current; prefer hybrid post-quantum key exchange where your tools offer it; and if you handle health, financial or other long-lived data, ask your team where its keys live. Writing code that treats the algorithm as a setting rather than a hard-coded choice, sometimes called crypto agility, is the skill this rewards.</p>
+<h2 class="section" id="features">Features</h2>
+<h3 id="a-batch-of-state-ai-laws-takes-effect-today">A batch of state AI laws takes effect today</h3>
+<p class="story-dek">California, Colorado, New York and Illinois start enforcing rules on automated decisions, chatbots and frontier models, and most of them reach the models data scientists build.</p>
+<p>Several state AI laws took effect on Friday, Jan. 1, the biggest single batch of AI rules yet in the U.S. The ones most relevant to data scientists govern automated decision-making technology (ADMT): software that makes or heavily influences decisions about people&rsquo;s jobs, loans, housing, education or health care.</p>
+<p>California&rsquo;s privacy regulator now requires businesses using ADMT for such &ldquo;significant&rdquo; decisions without meaningful human involvement to notify people before use, explain on request and, in many cases, let them opt out or appeal to a human, <a target="_blank" rel="noopener" href="https://www.alston.com/en/insights/publications/2026/12/ai-automated-decision-making-chatbot-regulations">Alston &amp; Bird wrote</a>. Risk assessments for processing that began before 2026 are due by Dec. 31, 2027. Colorado&rsquo;s SB 26-189, which replaced its never-enforced 2024 AI Act, covers systems that &ldquo;materially influence&rdquo; a consequential decision, adds insurance and public benefits, and requires developers to give deployers model-card-style documentation (see today&rsquo;s LLM concept). After an adverse decision, deployers must offer people a chance to see and correct their data and, where commercially reasonable, human review.</p>
+<p>Other laws are narrower. California&rsquo;s AB 1609 requires companies with more than $500 million in revenue to disclose when a customer is talking to a chatbot and to try in good faith to connect a human within 15 minutes, with fines up to $5,000 for a first violation. New York&rsquo;s RAISE Act and Illinois&rsquo;s SB 315 target developers who have trained a model with more than 10²⁶ computing operations, requiring safety plans from the largest and incident reports within 72 hours, or 24 hours if there is an imminent risk of death or serious injury, <a target="_blank" rel="noopener" href="https://aistockwire.com/blog/which-ai-laws-start-january-1-2027-california-colorado-new-york-illinois">according to AI Stock Wire</a>. New York&rsquo;s fines reach $1 million for a first violation and $3 million after that. California also now requires mass-layoff notices to say how many job cuts are tied to AI or automation.</p>
+<p>The catch is enforcement, which will start slowly. Colorado Attorney General Phil Weiser said in a Dec. 11 letter that his office will not enforce the law for its first three months and that detailed rules take effect Jan. 14; after that, companies get 60 days to fix a problem before being sued, unless a violation is knowing or repeated. None of these laws lets individuals sue under the AI provisions, and federal challenges remain possible: xAI and the Justice Department dropped suits against Colorado&rsquo;s old law only because it was repealed.</p>
+<p><strong>Why it matters for you:</strong> If you build a credit, hiring or triage model for a company operating in these states, its documentation is now a legal deliverable. Record training data sources, known limitations, subgroup performance and how a human can override the model. Teams that already keep model cards and error analyses by slice will find compliance mostly a matter of formatting.</p>
+<h3 id="most-rl-papers-for-llms-never-check-whether-their-gains-survive-a-retrain">Most RL papers for LLMs never check whether their gains survive a retrain</h3>
+<p class="story-dek">An audit of 300 papers finds the typical reported improvement is about as large as the noise from training the same model twice.</p>
+<p>Reinforcement learning (RL) post-training, in which a language model is rewarded for correct answers and updated to produce more of them, has been the hottest area of LLM research this year. A preprint posted Dec. 29 asks a blunt question of it: do the reported gains exceed seed noise? Often, the answer is no, <a target="_blank" rel="noopener" href="https://scienceunderway.com/articles/only-1-in-10-reinforcement-learning-papers-on-llms-retrains-to-check-gains">Science Underway reported</a>.</p>
+<p>Ziyuan Wang, Genliang Zhu, Xiaobo Chen and colleagues sampled 300 papers at random from a public list of RL methods for LLMs published between July 2025 and June 2026 (<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.47345">arXiv:2612.47345</a>). Only 31 of 292 eligible papers, about 11%, trained their model more than once for the main comparison. Of 189 papers that reported any repetition, 145 repeated only the evaluation, running the same trained model on the test set several times.</p>
+<p>That distinction matters. A &ldquo;seed&rdquo; is the number that fixes a run&rsquo;s random choices, such as the order of training examples and which answers get sampled. Change it and the same recipe produces a somewhat different model. From 823 measurements in 30 papers, the authors estimate typical seed noise at about 0.6 to 3.3 accuracy points, higher on agent tasks than on math. The median reported gain over the strongest competitor was 1.9 points. Of 117 gains they could match to a noise estimate, about 38% cleared their threshold at median noise. They estimate that about 15 of every 100 positive gains would flip sign if the model were retrained once.</p>
+<p>A separate preprint from Dec. 27 shows what careful testing looks like (see Briefings): with three fresh seeds, it could not tell RL and plain fine-tuning apart on a 28-label classification task.</p>
+<p>The catch: the audit does not show that any particular result is wrong, and it reran none of the methods. AI models, not people, coded the papers, and the noise estimates are borrowed from other studies, often based on just three runs.</p>
+<p><strong>Why it matters for you:</strong> The same trap appears in every class project and Kaggle notebook. If your new feature improves validation accuracy by one point on one run, train again with a different seed before believing it. Today&rsquo;s ML concept shows how to work out how many runs you need.</p>
+<h2 class="section" id="markets-money">Markets &amp; Money</h2>
+<div class="markets">
+<p>AI stocks · Close of Thursday, Dec. 31, 2026 (markets closed Jan. 1)</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Ticker</th>
+<th>Close</th>
+<th>Day</th>
+<th>2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nvidia</td>
+<td>NVDA</td>
+<td>$134.85</td>
+<td>-1.33%</td>
+<td>-27.7%</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>AMD</td>
+<td>$466.37</td>
+<td>-1.41%</td>
+<td>+117.8%</td>
+</tr>
+<tr>
+<td>Micron</td>
+<td>MU</td>
+<td>$680.03</td>
+<td>-2.61%</td>
+<td>+138.5%</td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>INTC</td>
+<td>$55.52</td>
+<td>-1.86%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>MSFT</td>
+<td>$457.31</td>
+<td>-1.1%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Alphabet</td>
+<td>GOOG</td>
+<td>$277.68</td>
+<td>-0.3%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>META</td>
+<td>$703.13</td>
+<td>-0.3%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>ANT</td>
+<td>$144.70</td>
+<td>-5.7%</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Phila. Semiconductor Index</td>
+<td>SOX</td>
+<td>9,339.92</td>
+<td>-1.60%</td>
+<td>+31.9%</td>
+</tr>
+</tbody>
+</table>
+<p>Last column is the full-year change. Weekly changes could not be verified.</p>
+</div>
+<h4 id="nvidia-ends-a-losing-year-as-memory-and-amd-soar">Nvidia ends a losing year as memory and AMD soar</h4>
+<p>Stocks fell for a fourth straight session on Thursday but finished 2026 higher: the S&amp;P 500 dropped 0.90% to 7,265.61 and gained 6.1% for the year, its weakest since 2022, <a target="_blank" rel="noopener" href="https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html">Yahoo Finance reported</a>. Nvidia slipped 1.33% to $134.85, <a target="_blank" rel="noopener" href="https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/">per The Motley Fool</a>, leaving it 27.7% below its 2025 close of $186.50. It began the year as America&rsquo;s most valuable company and ended it fourth, about $1.2 trillion lighter in market value, the total worth of its shares. The rest of the chip sector did the opposite: the chip index rose 31.9%, Micron 138.5% and AMD 117.8%, <a target="_blank" rel="noopener" href="https://longbridge.com/en/news/310220830">according to Longbridge</a>, as buyers chased memory and alternatives to Nvidia.</p>
+<h4 id="china-chip-curbs-become-law-huawei-books-a-record-year">China chip curbs become law; Huawei books a record year</h4>
+<p>The Export Controls Modernization Act became law today without President Trump&rsquo;s signature, writing the ban on selling Nvidia&rsquo;s top Blackwell chips to China into statute. Penalties rise to $1.2 million per violation or four times the deal&rsquo;s value, and Commerce must write rules within about 60 days requiring licenses for remote cloud access to covered chips, <a target="_blank" rel="noopener" href="https://chipdispatch.com/articles/nvidia-s-china-ai-chip-curbs-harden-into-federal-law">Chip Dispatch reported</a>. Huawei, the main beneficiary, said in a New Year letter that 2026 revenue will top a record 1 trillion yuan, about $149 billion, up roughly 14%, with its Ascend 950 AI chips shipping at scale, <a target="_blank" rel="noopener" href="https://www.yicaiglobal.com/news/chinas-huawei-expects-record-revenue-of-over-usd149-billion-in-2026">Yicai reported</a>. Rotating chairman Eric Xu warned that advanced chipmaking supplies will stay tight.</p>
+<h4 id="nrg-signs-a-1-gigawatt-ai-power-deal">NRG signs a 1-gigawatt AI power deal</h4>
+<p>NRG Energy signed a 15-year agreement to supply about 1 gigawatt to an unnamed investment-grade cloud and AI company from a planned $3.2 billion gas plant near Donie, Texas, with full capacity expected in early 2030, <a target="_blank" rel="noopener" href="https://unite.ai/nrg-energy-signs-deal-to-serve-about-1-gw-of-texas-ai-data-center-load">Unite.AI reported</a>. NRG expects about $500 million a year in adjusted EBITDA, a measure of operating profit, once it is running.</p>
+<h2 class="section" id="briefings">Briefings</h2>
+<h4 id="research-rl-fails-to-beat-matched-fine-tuning-on-a-small-classifier-arxiv261243771">Research: RL fails to beat matched fine-tuning on a small classifier (arXiv:2612.43771)</h4>
+<p>Independent researcher Amirhossein Yousefiramandi pre-registered a test of whether RL post-training beats supervised fine-tuning given the same starting model and prompts. On Qwen3-1.7B classifying 28 emotion labels, RL scored 0.426 macro-F1 and matched fine-tuning 0.433, with seeds disagreeing on which was better, so the result is undecided. The author recommends more than three seeds for small models. <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.43771">arXiv</a></p>
+<h4 id="tools-unsloth-adds-local-image-video-and-audio-generation">Tools: Unsloth adds local image, video and audio generation</h4>
+<p>Unsloth, best known for cheap LLM fine-tuning, released Creative Studio in beta, a free desktop app for Mac, Windows and Linux that runs image models such as FLUX, video models such as Wan and LTX, and text-to-speech and transcription locally, with OpenAI-compatible endpoints. Its speed claims come from a top-end B200 GPU. <a target="_blank" rel="noopener" href="https://alphasignal.ai/news/unsloth-s-creative-studio-runs-image-video-and-audio-models-locally-for-free">AlphaSignal</a></p>
+<h4 id="policy-anthropic-reportedly-fended-off-hackers-around-googles-breach">Policy: Anthropic reportedly fended off hackers around Google&rsquo;s breach</h4>
+<p>Anthropic detected and stopped attempts to break into its systems around the time an attacker copied Gemini code from Google on Dec. 24 and 25, Reuters reported, citing one source who said nothing was taken. Reuters could not establish whether the same attacker was behind both. <a target="_blank" rel="noopener" href="https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters">The Next Web</a></p>
+<h4 id="policy-south-korea-will-hand-out-compute-worth-33000-gpus">Policy: South Korea will hand out compute worth 33,000 GPUs</h4>
+<p>South Korea&rsquo;s science ministry said it will allocate compute equal to 33,000 Nvidia B200-class GPUs to local companies in 2027, about 3.7 times this year&rsquo;s amount, and cut fees for startups and small firms by about 38%. <a target="_blank" rel="noopener" href="https://koreatimes.co.kr/economy/20261230/korea-to-distribute-33000-gpus-next-year-to-support-ai-development">The Korea Times</a></p>
+<h2 class="section" id="concepts-of-the-day">Concepts of the Day</h2>
+<div class="concept">
+<h3 id="machine-learning-statistical-power-how-many-runs-do-you-need">Machine Learning: Statistical Power (How Many Runs Do You Need?)</h3>
+<p><strong>In one sentence:</strong> Statistical power is the probability that an experiment detects a real effect of a given size, and it depends on the effect&rsquo;s size, the noise and the number of repetitions.</p>
+<p><strong>Intuition:</strong> A small improvement hidden in big run-to-run noise is like a faint signal on a crackly radio. Listening longer (more runs) averages out the crackle. Power tells you, before you start, whether you will be listening long enough.</p>
+<p><strong>Tiny example:</strong> Suppose a method truly adds 1.9 points and seed noise has a standard deviation of 1.5 points. With 3 runs of each method, the standard error of the difference is 1.5 × √(2/3) ≈ 1.22, and a standard two-sided test at the 5% level detects the gain only about 34% of the time. You need about 10 runs of each for 80% power.</p>
+<pre><code class="language-python">from scipy.stats import norm
+sd, gain, n = 1.5, 1.9, 3
+se = sd * (2 / n) ** 0.5
+print(1 - norm.cdf(1.96 - gain / se))  # ≈ 0.34
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Planning A/B tests, clinical trials and model comparisons, especially deciding how many seeds or users are enough.</p>
+<p><strong>Common pitfall:</strong> Treating &ldquo;not significant&rdquo; as &ldquo;no effect.&rdquo; With low power, a real gain will often fail the test.</p>
+<p><strong>In today&rsquo;s news:</strong> The RL audit found median gains of 1.9 points against seed noise of up to 3.3 points, while most papers trained once.</p>
+</div>
+<div class="concept">
+<h3 id="llms-model-cards-documenting-what-a-model-does">LLMs: Model Cards (Documenting What a Model Does)</h3>
+<p><strong>In one sentence:</strong> A model card is a short, structured document that records what a model is for, what data trained it, how well it performs for different groups and where it should not be used.</p>
+<p><strong>Intuition:</strong> It is a nutrition label for a model. The people deploying or affected by a model rarely see its code, so the card tells them what it was built to do and where it is known to fail.</p>
+<p><strong>Tiny example:</strong> A minimal card for a loan-screening model:</p>
+<pre><code class="language-python">card = {
+  &quot;intended_use&quot;: &quot;rank applications for human review&quot;,
+  &quot;not_for&quot;: &quot;automatic denial&quot;,
+  &quot;training_data&quot;: &quot;2019-2025 applications, 412,000 rows&quot;,
+  &quot;metrics&quot;: {&quot;AUC_overall&quot;: 0.81, &quot;AUC_age_under_25&quot;: 0.74},
+  &quot;limitations&quot;: &quot;weaker on thin credit files&quot;,
+}
+</code></pre>
+<p>The gap between 0.81 and 0.74 is the kind of fact a deployer needs.</p>
+<p><strong>When it&rsquo;s used:</strong> Hugging Face model pages, open-weight releases such as Llama and Gemma, and internal model reviews at banks and hospitals.</p>
+<p><strong>Common pitfall:</strong> Writing the card once and never updating it. Retrain on new data and the numbers on the card go stale.</p>
+<p><strong>In today&rsquo;s news:</strong> Colorado&rsquo;s new law requires developers to give deployers model-card-style documentation for systems that influence consequential decisions.</p>
+</div>
+<div class="concept">
+<h3 id="deep-learning-batch-size-and-the-linear-scaling-rule">Deep Learning: Batch Size and the Linear Scaling Rule</h3>
+<p><strong>In one sentence:</strong> When you multiply the batch size by k, the linear scaling rule says to multiply the learning rate by k too, so each epoch moves the weights about as far as before.</p>
+<p><strong>Intuition:</strong> A bigger batch averages more examples, so each gradient is less noisy but you take fewer steps per epoch. Taking proportionally bigger steps compensates. It works up to a point, and a short warmup, starting with a small learning rate and ramping up, keeps early training stable.</p>
+<p><strong>Tiny example:</strong> A common ImageNet recipe uses learning rate 0.1 at batch size 256. Spread over many GPUs with a batch of 8,192 (k = 32), the rule gives 0.1 × 32 = 3.2. One epoch of about 1.28 million images then takes roughly 157 steps instead of about 5,000.</p>
+<pre><code class="language-python">base_lr, base_bs, bs = 0.1, 256, 8192
+print(base_lr * bs / base_bs)  # 3.2
+</code></pre>
+<p><strong>When it&rsquo;s used:</strong> Scaling training across many GPUs, where larger batches keep every chip busy.</p>
+<p><strong>Common pitfall:</strong> Pushing past the &ldquo;critical batch size.&rdquo; Beyond it, extra examples per batch stop helping, and accuracy drops no matter how you tune the learning rate.</p>
+<p><strong>In today&rsquo;s news:</strong> As South Korea hands companies far more GPUs, teams will train with bigger batches, and this rule is the first adjustment they make.</p>
+</div>
+<h2 class="section" id="sources">Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.nist.gov/node/1927576">NIST: USG Follow-Up Joint Statement on Post Quantum Cryptography</a></li>
+<li><a target="_blank" rel="noopener" href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">NIST CSRC: Accelerating Cryptographic Algorithm Transition Timelines</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">White House: Joint Statement on Encryption (Dec. 2, 2026)</a></li>
+<li><a target="_blank" rel="noopener" href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/">SiliconANGLE: US agencies name the cryptographic algorithms most at risk from AI lab discoveries</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027">Tom&rsquo;s Hardware: NSA, CISA, and NIST confirm AI discovered weaknesses in public-key cryptography</a></li>
+<li><a target="_blank" rel="noopener" href="https://techaeris.com/2026/12/31/nsa-post-quantum-cryptography-algorithms/">Techaeris: NSA Names Four Algorithms for Fast Post-Quantum Migration</a></li>
+<li><a target="_blank" rel="noopener" href="https://hardshell.ai/did-ai-break-encryption">Hardshell: Did AI Break Encryption? Anthropic, OpenAI and the NSA</a></li>
+<li><a target="_blank" rel="noopener" href="https://sciencenews.org/article/ai-internet-security-encryption-data">Science News: AI found a weakness in internet security. Here&rsquo;s what that could mean</a></li>
+<li><a target="_blank" rel="noopener" href="https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/">Symbolic Software: How to Interpret the NSA&rsquo;s Followup Guidance on Post-Quantum Migration</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.foley.com/insights/publications/2026/12/what-the-new-federal-joint-statement-on-ai-driven-cryptographic-advances-means-for-your-business/">Foley: What the New Federal Joint Statement on AI-Driven Cryptographic Advances Means for Your Business</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.alston.com/en/insights/publications/2026/12/ai-automated-decision-making-chatbot-regulations">Alston &amp; Bird: AI, Automated Decision-Making and Chatbot Regulations</a></li>
+<li><a target="_blank" rel="noopener" href="https://aistockwire.com/blog/which-ai-laws-start-january-1-2027-california-colorado-new-york-illinois">AI Stock Wire: Which AI laws start Jan. 1, 2027?</a></li>
+<li><a target="_blank" rel="noopener" href="https://scienceunderway.com/articles/only-1-in-10-reinforcement-learning-papers-on-llms-retrains-to-check-gains">Science Underway: Only 1 in 10 reinforcement learning papers on LLMs reports retraining to check gains</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.47345">arXiv: Do Reported Gains Exceed Seed Noise in RL Post-Training of LLMs? (arXiv:2612.47345)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.43771">arXiv: Matched Supervision Is a Hard Bar (arXiv:2612.43771)</a></li>
+<li><a target="_blank" rel="noopener" href="https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-notch-single-digit-gains-in-2026-despite-late-year-slump-210149147.html">Yahoo Finance: Dow, S&amp;P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/">The Motley Fool: Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout</a></li>
+<li><a target="_blank" rel="noopener" href="https://longbridge.com/en/news/310220830">Longbridge: U.S. Stocks Close 2026: Micron Surges Over 138% for the Year</a></li>
+<li><a target="_blank" rel="noopener" href="https://kavimarketbrief.substack.com/p/market-brief-dec-31-2026-priced-for">Kavi Market Brief: Market Brief, Dec. 31, 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://chipdispatch.com/articles/nvidia-s-china-ai-chip-curbs-harden-into-federal-law">Chip Dispatch: Nvidia&rsquo;s China AI Chip Curbs Become Federal Law on 1 January</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.yicaiglobal.com/news/chinas-huawei-expects-record-revenue-of-over-usd149-billion-in-2026">Yicai Global: Huawei to Invest More in AI in 2027 as Annual Revenue Tops CNY1 Trillion</a></li>
+<li><a target="_blank" rel="noopener" href="https://unite.ai/nrg-energy-signs-deal-to-serve-about-1-gw-of-texas-ai-data-center-load">Unite.AI: NRG Energy signs deal to serve about 1 GW of Texas AI data center load</a></li>
+<li><a target="_blank" rel="noopener" href="https://alphasignal.ai/news/unsloth-s-creative-studio-runs-image-video-and-audio-models-locally-for-free">AlphaSignal: Unsloth&rsquo;s Creative Studio Runs Image, Video and Audio Models Locally for Free</a></li>
+<li><a target="_blank" rel="noopener" href="https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters">The Next Web: Hackers also tried to break into Anthropic and failed, Reuters reports</a></li>
+<li><a target="_blank" rel="noopener" href="https://koreatimes.co.kr/economy/20261230/korea-to-distribute-33000-gpus-next-year-to-support-ai-development">The Korea Times: Korea to distribute 33,000 GPUs next year to support AI development</a></li>
+</ul>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="wordmark small">The Daily <span>JED</span></span>
+    <span>AI and data science, every morning.</span>
+  </div>
+</footer>
+</body>
+</html>
